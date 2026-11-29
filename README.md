@@ -89,3 +89,9 @@ Educational establishment trace model with separate request receipt and acknowle
 Covered RFC 37; next RFC 38. [Go source, tests, and run instructions](cmd/registry37/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc37/).
 
 Educational checker for duplicate codes, lifecycle ranges, and reserved space in an 8-bit toy registry. Exact allocations are teaching choices, not an RFC protocol implementation. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation, the CLI is signed out, and the browser requires GitHub sign-in.
+
+## RFC 38 — Multiplexing and pause scope
+
+Covered RFC 38; next RFC 39. [Go source, tests, and run instructions](cmd/multiplex38/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc38/).
+
+Educational inspector for shared-link destination ambiguity and whole-link versus per-connection pause scope. Implements no historical protocol or live backend. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation, the CLI is signed out, and the browser requires GitHub sign-in.

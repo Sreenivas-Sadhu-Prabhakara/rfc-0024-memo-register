@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 38 · Multiplexing and pause scope</title>
+<style>body{font:18px system-ui;max-width:1100px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}article{padding:1rem 1.3rem;margin:1rem 0;background:white;border:1px solid #ccd6df;border-radius:10px}dt{font-weight:600}dd{margin:0 0 .6rem}a{color:#075fa3}</style>
+<h1>RFC 38 · Multiplexing and pause scope</h1>
+<p>Multiple connections can share a symbolic link. Destination tags distinguish them. Each probe independently compares pausing an entire link with pausing one named connection.</p>
+<article><h2>Missing tag on shared link</h2><dl>
+<dt>Routing candidates</dt><dd>balance-api, batch-payments</dd><dt>Route</dt><dd>ambiguous</dd>
+<dt>Link pause affects</dt><dd>balance-api, batch-payments</dd>
+<dt>Connection pause affects</dt><dd>batch-payments</dd>
+<dt>Result with link pause</dt><dd>ambiguous</dd>
+<dt>Result with connection pause</dt><dd>ambiguous</dd>
+</dl></article><article><h2>Balance traffic during batch pause</h2><dl>
+<dt>Routing candidates</dt><dd>balance-api</dd><dt>Route</dt><dd>unique</dd>
+<dt>Link pause affects</dt><dd>balance-api, batch-payments</dd>
+<dt>Connection pause affects</dt><dd>batch-payments</dd>
+<dt>Result with link pause</dt><dd>blocked</dd>
+<dt>Result with connection pause</dt><dd>deliverable</dd>
+</dl></article><article><h2>Paused batch destination</h2><dl>
+<dt>Routing candidates</dt><dd>batch-payments</dd><dt>Route</dt><dd>unique</dd>
+<dt>Link pause affects</dt><dd>balance-api, batch-payments</dd>
+<dt>Connection pause affects</dt><dd>batch-payments</dd>
+<dt>Result with link pause</dt><dd>blocked</dd>
+<dt>Result with connection pause</dt><dd>blocked</dd>
+</dl></article><article><h2>Unrelated audit link</h2><dl>
+<dt>Routing candidates</dt><dd>audit-export</dd><dt>Route</dt><dd>unique</dd>
+<dt>Link pause affects</dt><dd>balance-api, batch-payments</dd>
+<dt>Connection pause affects</dt><dd>batch-payments</dd>
+<dt>Result with link pause</dt><dd>deliverable</dd>
+<dt>Result with connection pause</dt><dd>deliverable</dd>
+</dl></article><article><h2>Unknown destination tag</h2><dl>
+<dt>Routing candidates</dt><dd>none</dd><dt>Route</dt><dd>unmapped</dd>
+<dt>Link pause affects</dt><dd>none</dd>
+<dt>Connection pause affects</dt><dd>none</dd>
+<dt>Result with link pause</dt><dd>unmapped</dd>
+<dt>Result with connection pause</dt><dd>unmapped</dd>
+</dl></article>
+<p>Ambiguous or unmapped destinations are never delivered. Pausing a candidate does not supply a missing destination tag. “Deliverable” means only the supplied mapping and pause checks pass.</p>
+<p>This deterministic model does not transmit packets or implement historical command formats, scheduling, capacity, fairness, buffering, or a complete protocol. It illustrates a design question from RFC 38 without claiming its unresolved alternatives were standardized.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc38.html">Official RFC 38</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/multiplex38">Source, tests and instructions</a></p></html>

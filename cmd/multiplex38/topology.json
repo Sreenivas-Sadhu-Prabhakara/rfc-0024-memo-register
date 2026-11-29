@@ -1,0 +1,49 @@
+{
+  "connections": [
+    {
+      "name": "batch-payments",
+      "link": 7,
+      "socket": 100
+    },
+    {
+      "name": "balance-api",
+      "link": 7,
+      "socket": 200
+    },
+    {
+      "name": "audit-export",
+      "link": 8,
+      "socket": 300
+    }
+  ],
+  "probes": [
+    {
+      "name": "Missing tag on shared link",
+      "link": 7,
+      "pause_target": "batch-payments"
+    },
+    {
+      "name": "Balance traffic during batch pause",
+      "link": 7,
+      "destination_socket": 200,
+      "pause_target": "batch-payments"
+    },
+    {
+      "name": "Paused batch destination",
+      "link": 7,
+      "destination_socket": 100,
+      "pause_target": "batch-payments"
+    },
+    {
+      "name": "Unrelated audit link",
+      "link": 8,
+      "destination_socket": 300,
+      "pause_target": "batch-payments"
+    },
+    {
+      "name": "Unknown destination tag",
+      "link": 7,
+      "destination_socket": 999
+    }
+  ]
+}
