@@ -95,3 +95,9 @@ Educational checker for duplicate codes, lifecycle ranges, and reserved space in
 Covered RFC 38; next RFC 39. [Go source, tests, and run instructions](cmd/multiplex38/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc38/).
 
 Educational inspector for shared-link destination ambiguity and whole-link versus per-connection pause scope. Implements no historical protocol or live backend. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation, the CLI is signed out, and the browser requires GitHub sign-in.
+
+## RFC 39 — Error diagnostics lab
+
+Covered RFC 39; next RFC 40. [Go source, tests, and run instructions](cmd/diagnostics39/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc39/).
+
+Educational classifier for content, status, and resource errors in independent connection snapshots. Implements no historical wire protocol or live backend. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation, the CLI is signed out, and the browser requires GitHub sign-in.

@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "Send to an unconnected destination",
+      "operation": "send",
+      "snapshot": {
+        "connected": false,
+        "blocked": false
+      }
+    },
+    {
+      "name": "Send while paused",
+      "operation": "send",
+      "snapshot": {
+        "connected": true,
+        "blocked": true
+      }
+    },
+    {
+      "name": "Resume an active connection",
+      "operation": "resume",
+      "snapshot": {
+        "connected": true,
+        "blocked": false
+      }
+    },
+    {
+      "name": "Missing program",
+      "operation": "connect",
+      "snapshot": {
+        "connected": false,
+        "program_exists": false,
+        "table_used": 1,
+        "table_capacity": 4
+      }
+    },
+    {
+      "name": "Connection table exhausted",
+      "operation": "connect",
+      "snapshot": {
+        "connected": false,
+        "program_exists": true,
+        "table_used": 4,
+        "table_capacity": 4
+      }
+    },
+    {
+      "name": "Send with valid supplied state",
+      "operation": "send",
+      "snapshot": {
+        "connected": true,
+        "blocked": false
+      }
+    },
+    {
+      "name": "Connect with a free slot",
+      "operation": "connect",
+      "snapshot": {
+        "connected": false,
+        "program_exists": true,
+        "table_used": 3,
+        "table_capacity": 4
+      }
+    }
+  ]
+}
