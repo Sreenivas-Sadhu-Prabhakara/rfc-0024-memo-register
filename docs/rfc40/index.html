@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 40 · Error envelope inspector</title>
+<style>body{font:18px system-ui;max-width:1150px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.7rem;border:1px solid #ccd6df}a{color:#075fa3}</style>
+<h1>RFC 40 · Error envelope inspector</h1>
+<p>Check an 8-bit error code and a 16-bit command-length field against a supplied string of command bits. Code inputs are decimal integers; the report renders hexadecimal.</p>
+<p><strong>Checks pass: 5 · Need review: 2</strong></p>
+<table><thead><tr><th>Envelope</th><th>Hex code</th><th>Class / meaning</th><th>Declared / actual bits</th><th>Issues</th></tr></thead><tbody>
+<tr><td>Invalid resource</td><td>01</td><td>resource / resource does not exist</td><td>8 / 8</td><td>none</td></tr><tr><td>Resource exhausted</td><td>02</td><td>resource / resource capacity exhausted; source suggests a later attempt</td><td>8 / 8</td><td>none</td></tr><tr><td>Blocked-link status</td><td>13</td><td>status / traffic arrived while blocked</td><td>7 / 7</td><td>none</td></tr><tr><td>Unknown-command content</td><td>20</td><td>content / operation code is unrecognized</td><td>4 / 4</td><td>none</td></tr><tr><td>Declared length mismatch</td><td>21</td><td>content / traffic arrived without a connection</td><td>16 / 8</td><td>declared bit length differs from supplied command</td></tr><tr><td>Unassigned code</td><td>FF</td><td>unassigned / no assignment in the specific-value list</td><td>0 / 0</td><td>unassigned code</td></tr><tr><td>Unspecified with zero command bits</td><td>00</td><td>unspecified / no error subtype supplied</td><td>0 / 0</td><td>none</td></tr></tbody></table>
+<p>Source caveat: the resource summary range is printed as “10-0F”, inconsistent with the specific entries. This lab uses only the specific-value list; it does not silently treat the summary as corrected.</p>
+<p>Passing means only code assignment and bit-count checks pass. Zero-length commands are accepted for this exercise, without claiming a historical command is valid. The retry wording for code 02 describes the source; no retry is scheduled or recommended automatically.</p>
+<p>Educational inspector, not an NCP implementation or standards-compliance claim. It neither encodes an ERR wire message nor assumes byte order, padding, or byte alignment. Queries and host status are outside this lab.</p>
+<p>Static Go-generated report; no live backend. Historical suggestions are not production recommendations.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc40.txt">Official RFC 40</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/envelope40">Source, tests and instructions</a></p></html>

@@ -1,0 +1,46 @@
+{
+  "envelopes": [
+    {
+      "name": "Invalid resource",
+      "code": 1,
+      "declared_bits": 8,
+      "command_bits": "00000001"
+    },
+    {
+      "name": "Resource exhausted",
+      "code": 2,
+      "declared_bits": 8,
+      "command_bits": "00000010"
+    },
+    {
+      "name": "Blocked-link status",
+      "code": 19,
+      "declared_bits": 7,
+      "command_bits": "0101010"
+    },
+    {
+      "name": "Unknown-command content",
+      "code": 32,
+      "declared_bits": 4,
+      "command_bits": "1111"
+    },
+    {
+      "name": "Declared length mismatch",
+      "code": 33,
+      "declared_bits": 16,
+      "command_bits": "01010101"
+    },
+    {
+      "name": "Unassigned code",
+      "code": 255,
+      "declared_bits": 0,
+      "command_bits": ""
+    },
+    {
+      "name": "Unspecified with zero command bits",
+      "code": 0,
+      "declared_bits": 0,
+      "command_bits": ""
+    }
+  ]
+}

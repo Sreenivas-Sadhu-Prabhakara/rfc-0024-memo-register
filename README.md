@@ -101,3 +101,9 @@ Educational inspector for shared-link destination ambiguity and whole-link versu
 Covered RFC 39; next RFC 40. [Go source, tests, and run instructions](cmd/diagnostics39/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc39/).
 
 Educational classifier for content, status, and resource errors in independent connection snapshots. Implements no historical wire protocol or live backend. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation, the CLI is signed out, and the browser requires GitHub sign-in.
+
+## RFC 40 — Error envelope inspector
+
+Covered RFC 40; next RFC 41. [Go source, tests, and run instructions](cmd/envelope40/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc40/).
+
+Educational inspector for explicit error-code assignments and declared command bit lengths. Documents an inconsistent resource-range line in the source; implements no historical wire format or live backend. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation, the CLI is signed out, and the browser requires GitHub sign-in.
