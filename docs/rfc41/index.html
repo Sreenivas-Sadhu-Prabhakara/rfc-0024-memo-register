@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 41 · Message freshness</title>
+<style>body{font:18px system-ui;max-width:1200px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.7rem;border:1px solid #ccd6df}a{color:#075fa3}</style>
+<h1>RFC 41 · Message freshness</h1>
+<p>Reference: 2026-12-02T00:30:00Z · Maximum age: 3600 seconds, inclusive.</p>
+<p>Synthetic examples normalize dated timestamps to UTC. Missing or unknown offsets are flagged; no local timezone is guessed. Negative age identifies a future timestamp.</p>
+<table><thead><tr><th>Message</th><th>Supplied timestamp</th><th>UTC</th><th>Age seconds</th><th>Status / issue</th></tr></thead><tbody>
+<tr><td>India operations update</td><td>2026-12-02T05:45:00&#43;05:30</td><td>2026-12-02T00:15:00Z</td><td>900</td><td>within window</td></tr><tr><td>Older Manila update</td><td>2026-12-02T07:00:00&#43;08:00</td><td>2026-12-01T23:00:00Z</td><td>5400</td><td>outside window</td></tr><tr><td>US update at window boundary</td><td>2026-12-01T18:30:00-05:00</td><td>2026-12-01T23:30:00Z</td><td>3600</td><td>within window</td></tr><tr><td>Future timestamp</td><td>2026-12-02T01:30:00Z</td><td>2026-12-02T01:30:00Z</td><td>-3600</td><td>future / timestamp is later than the supplied reference</td></tr><tr><td>Missing timezone</td><td>2026-12-02T00:15:00</td><td></td><td>unknown</td><td>invalid / require a dated 24-hour timestamp with Z or a known numeric offset</td></tr><tr><td>Missing timestamp</td><td></td><td></td><td>unknown</td><td>invalid / require a dated 24-hour timestamp with Z or a known numeric offset</td></tr></tbody></table>
+<p>The response window and modern timestamp syntax are exercise choices inspired by RFC 41's operational concern. The tool never sends, suppresses, or prioritizes real messages.</p>
+<p>Timestamp freshness does not prove clock accuracy, delivery delay, authenticity, or whether a response is needed. No historical teletype format or standards compliance is implemented.</p>
+<p>Static Go-generated report with no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc41.txt">Official RFC 41</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/freshness41">Source, tests and instructions</a></p></html>
