@@ -113,3 +113,9 @@ Educational inspector for explicit error-code assignments and declared command b
 Covered RFC 41; next RFC 42. [Go source, tests, and run instructions](cmd/freshness41/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc41/).
 
 Educational inspector for dated timezone-aware message timestamps and a supplied freshness window. Implements no historical teletype format or live backend. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation, the CLI is signed out, and the browser requires GitHub sign-in.
+
+## RFC 42 — Message type namespaces
+
+Covered RFC 42; next RFC 43. [Go source, tests, and run instructions](cmd/types42/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc42/).
+
+Educational inspector for shared-example, sender-local and receiver-local type prefixes, preserving payload bytes and distinguishing unchecked from validated data. Implements no complete historical translator or live backend. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation, the CLI is signed out, and the browser requires GitHub sign-in.

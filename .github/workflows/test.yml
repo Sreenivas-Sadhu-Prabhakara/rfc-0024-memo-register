@@ -30,3 +30,4 @@ jobs:
       - run: go run ./cmd/diagnostics39 -html < cmd/diagnostics39/cases.json | diff -u docs/rfc39/index.html -
       - run: go run ./cmd/envelope40 -html < cmd/envelope40/envelopes.json | diff -u docs/rfc40/index.html -
       - run: go run ./cmd/freshness41 -html < cmd/freshness41/messages.json | diff -u docs/rfc41/index.html -
+      - run: go run ./cmd/types42 -html < cmd/types42/messages.json | diff -u docs/rfc42/index.html -

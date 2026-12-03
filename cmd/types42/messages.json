@@ -1,0 +1,68 @@
+{
+  "hosts": [
+    {
+      "name": "core-bank",
+      "types": [
+        {
+          "number": 7,
+          "name": "core-text",
+          "validation": "ascii7"
+        }
+      ]
+    },
+    {
+      "name": "api-gateway",
+      "types": [
+        {
+          "number": 7,
+          "name": "gateway-bytes",
+          "validation": "opaque"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "name": "Receiver-owned local 7",
+      "sender": "core-bank",
+      "receiver": "api-gateway",
+      "message_hex": "0007ff"
+    },
+    {
+      "name": "Sender-owned local 7",
+      "sender": "core-bank",
+      "receiver": "api-gateway",
+      "message_hex": "0107ff"
+    },
+    {
+      "name": "Shared ASCII example",
+      "sender": "core-bank",
+      "receiver": "api-gateway",
+      "message_hex": "024f4b"
+    },
+    {
+      "name": "Local zero bypass",
+      "sender": "core-bank",
+      "receiver": "api-gateway",
+      "message_hex": "0100ff"
+    },
+    {
+      "name": "Truncated local header",
+      "sender": "core-bank",
+      "receiver": "api-gateway",
+      "message_hex": "00"
+    },
+    {
+      "name": "Unknown receiver-local number",
+      "sender": "core-bank",
+      "receiver": "api-gateway",
+      "message_hex": "0009a0"
+    },
+    {
+      "name": "Unimplemented EBCDIC example",
+      "sender": "core-bank",
+      "receiver": "api-gateway",
+      "message_hex": "03c1"
+    }
+  ]
+}
