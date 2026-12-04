@@ -119,3 +119,10 @@ Educational inspector for dated timezone-aware message timestamps and a supplied
 Covered RFC 42; next RFC 43. [Go source, tests, and run instructions](cmd/types42/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc42/).
 
 Educational inspector for shared-example, sender-local and receiver-local type prefixes, preserving payload bytes and distinguishing unchecked from validated data. Implements no complete historical translator or live backend. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation, the CLI is signed out, and the browser requires GitHub sign-in.
+
+## RFC 43 — Workshop pre-read checker
+
+Covered RFC 43; next RFC 44. [Go source, tests and run instructions](cmd/workshop43/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc43/).
+
+An educational tool inspired by an administrative notice: checks recorded dispatch times and document revisions against an explicit lead-time policy. Implements no LIL interpreter or historical protocol, sends no mail and grants no approval. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
+

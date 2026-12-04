@@ -1,0 +1,71 @@
+{
+  "title": "Fictional payments integration workshop",
+  "meeting_at": "2026-12-10T14:30:00+05:30",
+  "as_of": "2026-12-04T00:00:00Z",
+  "lead_hours": 168,
+  "documents": [
+    {
+      "id": "io-design",
+      "version": "v2"
+    }
+  ],
+  "participants": [
+    {
+      "name": "payments",
+      "documents": [
+        "io-design"
+      ]
+    },
+    {
+      "name": "platform",
+      "documents": [
+        "io-design"
+      ]
+    },
+    {
+      "name": "security",
+      "documents": [
+        "io-design"
+      ]
+    },
+    {
+      "name": "sre",
+      "documents": [
+        "io-design"
+      ]
+    },
+    {
+      "name": "partner",
+      "documents": [
+        "io-design"
+      ]
+    }
+  ],
+  "dispatches": [
+    {
+      "participant": "payments",
+      "document": "io-design",
+      "version": "v2",
+      "sent_at": "2026-12-02T09:00:00Z"
+    },
+    {
+      "participant": "platform",
+      "document": "io-design",
+      "version": "v2",
+      "sent_at": "2026-12-03T14:30:00+05:30"
+    },
+    {
+      "participant": "security",
+      "document": "io-design",
+      "version": "v2",
+      "sent_at": "2026-12-03T09:00:00.000000001Z"
+    },
+    {
+      "participant": "sre",
+      "document": "io-design",
+      "version": "v1",
+      "sent_at": "2026-12-02T09:00:00Z"
+    }
+  ]
+}
+
