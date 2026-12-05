@@ -1,0 +1,71 @@
+{
+  "traces": [
+    {
+      "name": "Temporary block and resume",
+      "events": [
+        {
+          "action": "send",
+          "bytes": 100
+        },
+        {
+          "action": "block"
+        },
+        {
+          "action": "send",
+          "bytes": 50
+        },
+        {
+          "action": "resume"
+        },
+        {
+          "action": "send",
+          "bytes": 25
+        }
+      ]
+    },
+    {
+      "name": "Close cannot be resumed",
+      "events": [
+        {
+          "action": "send",
+          "bytes": 10
+        },
+        {
+          "action": "close"
+        },
+        {
+          "action": "resume"
+        },
+        {
+          "action": "send",
+          "bytes": 20
+        },
+        {
+          "action": "block"
+        },
+        {
+          "action": "close"
+        }
+      ]
+    },
+    {
+      "name": "Close while blocked",
+      "events": [
+        {
+          "action": "block"
+        },
+        {
+          "action": "block"
+        },
+        {
+          "action": "close"
+        },
+        {
+          "action": "send",
+          "bytes": 8
+        }
+      ]
+    }
+  ]
+}
+

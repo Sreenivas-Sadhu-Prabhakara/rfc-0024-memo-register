@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 44 · Block versus close</title>
+<style>body{font:18px system-ui;max-width:1200px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.7rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}</style>
+<h1>RFC 44 · Block versus close</h1>
+<p>Educational local lifecycle inspector: every independent trace starts open. Block temporarily rejects sends; resume reopens a blocked connection; close is terminal. Rejected sends are neither buffered nor retried.</p>
+<article><h2>Temporary block and resume</h2>
+<p>Final: open · Simulated sent bytes: 125 · Rejected send bytes: 50 · Rejected actions: 1</p>
+<table><thead><tr><th>Step</th><th>Action / bytes</th><th>Before</th><th>After</th><th>Outcome</th><th>Issue</th></tr></thead><tbody>
+<tr><td>1</td><td>send / 100</td><td>open</td><td>open</td><td>sent</td><td></td></tr><tr><td>2</td><td>block / 0</td><td>open</td><td>blocked</td><td>applied</td><td></td></tr><tr><td>3</td><td>send / 50</td><td>blocked</td><td>blocked</td><td>rejected</td><td>send not allowed while blocked</td></tr><tr><td>4</td><td>resume / 0</td><td>blocked</td><td>open</td><td>applied</td><td></td></tr><tr><td>5</td><td>send / 25</td><td>open</td><td>open</td><td>sent</td><td></td></tr></tbody></table></article><article><h2>Close cannot be resumed</h2>
+<p>Final: closed · Simulated sent bytes: 10 · Rejected send bytes: 20 · Rejected actions: 3</p>
+<table><thead><tr><th>Step</th><th>Action / bytes</th><th>Before</th><th>After</th><th>Outcome</th><th>Issue</th></tr></thead><tbody>
+<tr><td>1</td><td>send / 10</td><td>open</td><td>open</td><td>sent</td><td></td></tr><tr><td>2</td><td>close / 0</td><td>open</td><td>closed</td><td>applied</td><td></td></tr><tr><td>3</td><td>resume / 0</td><td>closed</td><td>closed</td><td>rejected</td><td>closed is terminal; create a new connection outside this model</td></tr><tr><td>4</td><td>send / 20</td><td>closed</td><td>closed</td><td>rejected</td><td>send not allowed while closed</td></tr><tr><td>5</td><td>block / 0</td><td>closed</td><td>closed</td><td>rejected</td><td>closed is terminal; create a new connection outside this model</td></tr><tr><td>6</td><td>close / 0</td><td>closed</td><td>closed</td><td>no-op</td><td></td></tr></tbody></table></article><article><h2>Close while blocked</h2>
+<p>Final: closed · Simulated sent bytes: 0 · Rejected send bytes: 8 · Rejected actions: 1</p>
+<table><thead><tr><th>Step</th><th>Action / bytes</th><th>Before</th><th>After</th><th>Outcome</th><th>Issue</th></tr></thead><tbody>
+<tr><td>1</td><td>block / 0</td><td>open</td><td>blocked</td><td>applied</td><td></td></tr><tr><td>2</td><td>block / 0</td><td>blocked</td><td>blocked</td><td>no-op</td><td></td></tr><tr><td>3</td><td>close / 0</td><td>blocked</td><td>closed</td><td>applied</td><td></td></tr><tr><td>4</td><td>send / 8</td><td>closed</td><td>closed</td><td>rejected</td><td>send not allowed while closed</td></tr></tbody></table></article>
+<p>RFC 44 proposes separate BLOCK and CLOSE commands. This model's resume action, terminal-close rule, idempotence, immediate local transitions and byte accounting are explicit teaching choices. It implements no historical wire commands, SUSPEND acknowledgment, peer synchronization, buffers, flow control, switching or reconnection.</p>
+<p>“Sent” means the local simulated gate accepted a byte count; it proves no network transmission, receipt or application processing. Closing does not undo bytes previously accepted.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input. Historical proposals are not production recommendations or standards-compliance claims.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc44.txt">Official RFC 44</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/lifecycle44">Source, tests and instructions</a></p></html>

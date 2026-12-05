@@ -126,3 +126,9 @@ Covered RFC 43; next RFC 44. [Go source, tests and run instructions](cmd/worksho
 
 An educational tool inspired by an administrative notice: checks recorded dispatch times and document revisions against an explicit lead-time policy. Implements no LIL interpreter or historical protocol, sends no mail and grants no approval. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
 
+## RFC 44 — Block versus close
+
+Covered RFC 44; next RFC 45. [Go source, tests and run instructions](cmd/lifecycle44/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc44/).
+
+Educational local lifecycle inspector distinguishing reversible blocking from terminal closure. Explicit resume, idempotence and byte-accounting rules are teaching choices; no NCP implementation, actual transmission or live backend. Source is MIT-licensed. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
+

@@ -32,4 +32,5 @@ jobs:
       - run: go run ./cmd/freshness41 -html < cmd/freshness41/messages.json | diff -u docs/rfc41/index.html -
       - run: go run ./cmd/types42 -html < cmd/types42/messages.json | diff -u docs/rfc42/index.html -
       - run: go run ./cmd/workshop43 -html < cmd/workshop43/workshop.json | diff -u docs/rfc43/index.html -
+      - run: go run ./cmd/lifecycle44 -html < cmd/lifecycle44/traces.json | diff -u docs/rfc44/index.html -
 
