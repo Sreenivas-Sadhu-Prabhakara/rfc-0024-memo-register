@@ -132,3 +132,9 @@ Covered RFC 44; next RFC 45. [Go source, tests and run instructions](cmd/lifecyc
 
 Educational local lifecycle inspector distinguishing reversible blocking from terminal closure. Explicit resume, idempotence and byte-accounting rules are teaching choices; no NCP implementation, actual transmission or live backend. Source is MIT-licensed. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
 
+## RFC 45 — Release-plan date claims
+
+Covered RFC 45; next RFC 46. [Go source, tests and run instructions](cmd/release45/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc45/).
+
+Educational checker inspired by an administrative announcement: preserves supplied milestone date claims, flags conflicts and checks pairwise minimum-day gaps only when both endpoints are unambiguous. No historical protocol, automatic date correction, scheduling or live backend. Source is MIT-licensed. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
+

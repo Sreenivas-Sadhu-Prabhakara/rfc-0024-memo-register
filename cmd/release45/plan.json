@@ -1,0 +1,80 @@
+{
+  "milestones": [
+    {
+      "id": "possible-specification-date",
+      "claims": [
+        {
+          "source": "RFC45 dispatch paragraph",
+          "date": "1970-04-28"
+        },
+        {
+          "source": "RFC45 document reference",
+          "date": "1970-04-29"
+        }
+      ]
+    },
+    {
+      "id": "discussion",
+      "claims": [
+        {
+          "source": "RFC45 meeting notice",
+          "date": "1970-05-07"
+        }
+      ]
+    },
+    {
+      "id": "api-pilot",
+      "claims": [
+        {
+          "source": "release plan",
+          "date": "2026-12-15"
+        },
+        {
+          "source": "team note",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "api-review",
+      "claims": [
+        {
+          "source": "review invitation",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "api-cutover",
+      "claims": [
+        {
+          "source": "cutover runbook",
+          "date": "2026-12-16"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "before": "possible-specification-date",
+      "after": "discussion",
+      "min_days": 7
+    },
+    {
+      "before": "api-pilot",
+      "after": "api-review",
+      "min_days": 3
+    },
+    {
+      "before": "api-review",
+      "after": "api-cutover",
+      "min_days": 0
+    },
+    {
+      "before": "api-pilot",
+      "after": "api-cutover",
+      "min_days": 1
+    }
+  ]
+}
+

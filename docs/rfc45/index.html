@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 45 · Release-plan date claims</title>
+<style>body{font:18px system-ui;max-width:1200px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.7rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}</style>
+<h1>RFC 45 · Release-plan date claims</h1>
+<p>Preserve evidence before scheduling: supplied date claims are grouped by milestone. Differing dates are flagged without selecting a winner. Dependency checks remain unresolved when either endpoint conflicts.</p>
+<h2>Milestone claims</h2>
+<table><thead><tr><th>Milestone</th><th>Supplied claims</th><th>Distinct dates</th><th>Status</th><th>Unambiguous date</th></tr></thead><tbody>
+<tr><td>possible-specification-date</td><td>RFC45 dispatch paragraph: 1970-04-28; RFC45 document reference: 1970-04-29; </td><td>1970-04-28; 1970-04-29; </td><td>conflicting</td><td></td></tr><tr><td>discussion</td><td>RFC45 meeting notice: 1970-05-07; </td><td>1970-05-07; </td><td>consistent</td><td>1970-05-07</td></tr><tr><td>api-pilot</td><td>release plan: 2026-12-15; team note: 2026-12-15; </td><td>2026-12-15; </td><td>consistent</td><td>2026-12-15</td></tr><tr><td>api-review</td><td>review invitation: 2026-12-17; </td><td>2026-12-17; </td><td>consistent</td><td>2026-12-17</td></tr><tr><td>api-cutover</td><td>cutover runbook: 2026-12-16; </td><td>2026-12-16; </td><td>consistent</td><td>2026-12-16</td></tr></tbody></table>
+<h2>Pairwise policy checks</h2>
+<table><thead><tr><th>Before</th><th>After</th><th>Minimum days</th><th>Actual gap days</th><th>Status</th></tr></thead><tbody>
+<tr><td>possible-specification-date</td><td>discussion</td><td>7</td><td>unresolved</td><td>unresolved</td></tr><tr><td>api-pilot</td><td>api-review</td><td>3</td><td>2</td><td>too soon</td></tr><tr><td>api-review</td><td>api-cutover</td><td>0</td><td>-1</td><td>too soon</td></tr><tr><td>api-pilot</td><td>api-cutover</td><td>1</td><td>1</td><td>meets policy</td></tr></tbody></table>
+<p>The first two sample milestones use date references from RFC 45; grouping April 28 and April 29 under one milestone is an explicit teaching hypothesis requiring human interpretation. The other milestones are fictional modern API rollout examples. No correction to the RFC is asserted.</p>
+<p>“Consistent” means supplied claims agree, not that they are true or complete. “Meets policy” applies only to the displayed pairwise minimum gap, not release approval. Dates have day precision; no timezone, time of day, business calendar, graph scheduling or automated text extraction is modeled.</p>
+<p>RFC 45 is an administrative announcement, not an implementable protocol. This is a modern educational audit tool. Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc45.txt">Official RFC 45</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/release45">Source, tests and instructions</a></p></html>
