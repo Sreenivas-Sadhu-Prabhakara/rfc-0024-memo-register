@@ -1,0 +1,105 @@
+{
+  "traces": [
+    {
+      "name": "Bounded FIFO and disclosure",
+      "capacity": 2,
+      "events": [
+        {
+          "action": "listen"
+        },
+        {
+          "action": "request",
+          "id": "r1",
+          "peer": "bank-A"
+        },
+        {
+          "action": "request",
+          "id": "r2",
+          "peer": "bank-B"
+        },
+        {
+          "action": "request",
+          "id": "r3",
+          "peer": "bank-C"
+        },
+        {
+          "action": "status"
+        },
+        {
+          "action": "status"
+        },
+        {
+          "action": "status"
+        },
+        {
+          "action": "reject"
+        },
+        {
+          "action": "accept"
+        },
+        {
+          "action": "request",
+          "id": "r4",
+          "peer": "bank-D"
+        }
+      ]
+    },
+    {
+      "name": "Accept rejects remaining requests",
+      "capacity": 3,
+      "events": [
+        {
+          "action": "listen"
+        },
+        {
+          "action": "request",
+          "id": "a",
+          "peer": "worker-A"
+        },
+        {
+          "action": "request",
+          "id": "b",
+          "peer": "worker-B"
+        },
+        {
+          "action": "request",
+          "id": "c",
+          "peer": "worker-C"
+        },
+        {
+          "action": "accept"
+        },
+        {
+          "action": "status"
+        }
+      ]
+    },
+    {
+      "name": "Inactive and empty socket",
+      "capacity": 1,
+      "events": [
+        {
+          "action": "request",
+          "id": "cold",
+          "peer": "client-X"
+        },
+        {
+          "action": "accept"
+        },
+        {
+          "action": "listen"
+        },
+        {
+          "action": "reject"
+        },
+        {
+          "action": "status"
+        },
+        {
+          "action": "accept"
+        }
+      ]
+    }
+  ]
+}
+

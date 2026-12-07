@@ -138,3 +138,9 @@ Covered RFC 45; next RFC 46. [Go source, tests and run instructions](cmd/release
 
 Educational checker inspired by an administrative announcement: preserves supplied milestone date claims, flags conflicts and checks pairwise minimum-day gaps only when both endpoints are unambiguous. No historical protocol, automatic date correction, scheduling or live backend. Source is MIT-licensed. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
 
+## RFC 46 — Bounded request queue
+
+Covered RFC 46; next RFC 47. [Go source, tests and run instructions](cmd/queue46/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc46/).
+
+Educational local connection-request queue model: disclosure retains requests, reject removes the earliest, accept connects the earliest and rejects remaining queued requests, and overflow is reported. No full NCP/UCC implementation, real notifications or live backend. Source is MIT-licensed. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
+
