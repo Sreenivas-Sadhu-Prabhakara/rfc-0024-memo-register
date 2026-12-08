@@ -1,0 +1,70 @@
+{
+  "traces": [
+    {
+      "name": "Staggered arrivals",
+      "capacity": 3,
+      "initial": 0,
+      "slots": [
+        {
+          "arrivals": 2,
+          "service": 2
+        },
+        {
+          "arrivals": 2,
+          "service": 2
+        },
+        {
+          "arrivals": 2,
+          "service": 2
+        },
+        {
+          "arrivals": 0,
+          "service": 2
+        }
+      ]
+    },
+    {
+      "name": "Synchronized burst, same offered total",
+      "capacity": 3,
+      "initial": 0,
+      "slots": [
+        {
+          "arrivals": 6,
+          "service": 2
+        },
+        {
+          "arrivals": 0,
+          "service": 2
+        },
+        {
+          "arrivals": 0,
+          "service": 2
+        },
+        {
+          "arrivals": 0,
+          "service": 2
+        }
+      ]
+    },
+    {
+      "name": "Existing backlog reduces reserve",
+      "capacity": 3,
+      "initial": 2,
+      "slots": [
+        {
+          "arrivals": 3,
+          "service": 0
+        },
+        {
+          "arrivals": 0,
+          "service": 2
+        },
+        {
+          "arrivals": 0,
+          "service": 2
+        }
+      ]
+    }
+  ]
+}
+

@@ -144,3 +144,9 @@ Covered RFC 46; next RFC 47. [Go source, tests and run instructions](cmd/queue46
 
 Educational local connection-request queue model: disclosure retains requests, reject removes the earliest, accept connects the earliest and rejects remaining queued requests, and overflow is reported. No full NCP/UCC implementation, real notifications or live backend. Source is MIT-licensed. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
 
+## RFC 47 — Burst headroom and queue wait
+
+Covered RFC 47; next RFC 48. [Go source, tests and run instructions](cmd/burst47/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc47/).
+
+Educational slotted FIFO model comparing burst shape, spare buffer capacity, overflow and served-message wait ticks. Drop-on-full, service-before-arrival order and all timing choices are teaching conventions, not IMP/RFNM emulation or production recommendations. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
+

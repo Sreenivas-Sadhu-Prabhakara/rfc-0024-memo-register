@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 47 · Burst headroom and queue wait</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}</style>
+<h1>RFC 47 · Burst headroom and queue wait</h1>
+<p>Equal traffic totals can hide different burst shapes. Each synthetic tick drains old FIFO messages up to its service budget, then admits new arrivals into free space and discards excess. Unused service is not carried forward.</p>
+<article><h2>Staggered arrivals</h2>
+<p>Capacity: 3 · Initial: 0 · Offered: 6 · Admitted: 6 · Discarded: 0 · Drained: 6 · Remaining: 0 · Peak: 2</p>
+<p>Served new-message wait samples: 6 · Mean ticks: 1.000 · Max ticks: 1</p>
+<table><thead><tr><th>Tick</th><th>Before</th><th>Service budget / drained</th><th>Free slots before arrivals</th><th>Arrivals / admitted</th><th>Discarded</th><th>After</th></tr></thead><tbody>
+<tr><td>1</td><td>0</td><td>2 / 0</td><td>3</td><td>2 / 2</td><td>0</td><td>2</td></tr><tr><td>2</td><td>2</td><td>2 / 2</td><td>3</td><td>2 / 2</td><td>0</td><td>2</td></tr><tr><td>3</td><td>2</td><td>2 / 2</td><td>3</td><td>2 / 2</td><td>0</td><td>2</td></tr><tr><td>4</td><td>2</td><td>2 / 2</td><td>3</td><td>0 / 0</td><td>0</td><td>0</td></tr></tbody></table></article><article><h2>Synchronized burst, same offered total</h2>
+<p>Capacity: 3 · Initial: 0 · Offered: 6 · Admitted: 3 · Discarded: 3 · Drained: 3 · Remaining: 0 · Peak: 3</p>
+<p>Served new-message wait samples: 3 · Mean ticks: 1.333 · Max ticks: 2</p>
+<table><thead><tr><th>Tick</th><th>Before</th><th>Service budget / drained</th><th>Free slots before arrivals</th><th>Arrivals / admitted</th><th>Discarded</th><th>After</th></tr></thead><tbody>
+<tr><td>1</td><td>0</td><td>2 / 0</td><td>3</td><td>6 / 3</td><td>3</td><td>3</td></tr><tr><td>2</td><td>3</td><td>2 / 2</td><td>2</td><td>0 / 0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2 / 1</td><td>3</td><td>0 / 0</td><td>0</td><td>0</td></tr><tr><td>4</td><td>0</td><td>2 / 0</td><td>3</td><td>0 / 0</td><td>0</td><td>0</td></tr></tbody></table></article><article><h2>Existing backlog reduces reserve</h2>
+<p>Capacity: 3 · Initial: 2 · Offered: 3 · Admitted: 1 · Discarded: 2 · Drained: 3 · Remaining: 0 · Peak: 3</p>
+<p>Served new-message wait samples: 1 · Mean ticks: 2.000 · Max ticks: 2</p>
+<table><thead><tr><th>Tick</th><th>Before</th><th>Service budget / drained</th><th>Free slots before arrivals</th><th>Arrivals / admitted</th><th>Discarded</th><th>After</th></tr></thead><tbody>
+<tr><td>1</td><td>2</td><td>0 / 0</td><td>1</td><td>3 / 1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>3</td><td>2 / 2</td><td>2</td><td>0 / 0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2 / 1</td><td>3</td><td>0 / 0</td><td>0</td><td>0</td></tr></tbody></table></article>
+<p>Wait ticks apply only to newly admitted messages that are later served. Initial messages have unknown age; discarded messages and messages still queued at the end have no wait sample. These incomplete served-only statistics are not end-to-end latency, and must be read with loss and remaining counts.</p>
+<p>RFC 47 discusses IMP surge reserves and host buffering. This deterministic slotted/drop-on-full model is an educational analogy, not an IMP, RFNM, real network benchmark or production buffer-sizing recommendation. The sample capacity of three is illustrative, not a recommended allocation.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc47.txt">Official RFC 47</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/burst47">Source, tests and instructions</a></p></html>

@@ -35,4 +35,5 @@ jobs:
       - run: go run ./cmd/lifecycle44 -html < cmd/lifecycle44/traces.json | diff -u docs/rfc44/index.html -
       - run: go run ./cmd/release45 -html < cmd/release45/plan.json | diff -u docs/rfc45/index.html -
       - run: go run ./cmd/queue46 -html < cmd/queue46/traces.json | diff -u docs/rfc46/index.html -
+      - run: go run ./cmd/burst47 -html < cmd/burst47/traces.json | diff -u docs/rfc47/index.html -
 
