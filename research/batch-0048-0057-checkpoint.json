@@ -1,0 +1,306 @@
+{
+  "verified_through": 47,
+  "planned_range": [
+    48,
+    57
+  ],
+  "first_unfinished": 48,
+  "status": "Research only; no new labs built, tested or hosted",
+  "rfc51_index": null,
+  "records": [
+    {
+      "number": 48,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC48",
+        "title": "Possible protocol plateau",
+        "authors": [
+          "J. Postel",
+          "S.D. Crocker"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "18",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "April 1970",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC48",
+        "errata_url": null
+      },
+      "error": null
+    },
+    {
+      "number": 49,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC49",
+        "title": "Conversations with S. Crocker (UCLA)",
+        "authors": [
+          "E. Meyer"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "5",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "April 1970",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC49",
+        "errata_url": null
+      },
+      "error": null
+    },
+    {
+      "number": 50,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC50",
+        "title": "Comments on the Meyer Proposal",
+        "authors": [
+          "E. Harslen",
+          "J. Heafner"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "2",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "April 1970",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC50",
+        "errata_url": null
+      },
+      "error": null
+    },
+    {
+      "number": 51,
+      "metadata": null,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "number": 52,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC52",
+        "title": "Updated distribution list",
+        "authors": [
+          "J. Postel",
+          "S.D. Crocker"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "3",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "July 1970",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [
+          "RFC69"
+        ],
+        "see_also": [],
+        "doi": "10.17487/RFC52",
+        "errata_url": null
+      },
+      "error": null
+    },
+    {
+      "number": 53,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC53",
+        "title": "Official protocol mechanism",
+        "authors": [
+          "S.D. Crocker"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "1",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "June 1970",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC53",
+        "errata_url": null
+      },
+      "error": null
+    },
+    {
+      "number": 54,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC54",
+        "title": "Official Protocol Proffering",
+        "authors": [
+          "S.D. Crocker",
+          "J. Postel",
+          "J. Newkirk",
+          "M. Kraley"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "9",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "June 1970",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [
+          "RFC57"
+        ],
+        "see_also": [],
+        "doi": "10.17487/RFC54",
+        "errata_url": null
+      },
+      "error": null
+    },
+    {
+      "number": 55,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC55",
+        "title": "Prototypical implementation of the NCP",
+        "authors": [
+          "J. Newkirk",
+          "M. Kraley",
+          "J. Postel",
+          "S.D. Crocker"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "23",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "June 1970",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC55",
+        "errata_url": null
+      },
+      "error": null
+    },
+    {
+      "number": 56,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC56",
+        "title": "Third Level Protocol: Logger Protocol",
+        "authors": [
+          "E. Belove",
+          "D. Black",
+          "R. Flegal",
+          "L.G. Farquar"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "6",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "June 1970",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC56",
+        "errata_url": null
+      },
+      "error": null
+    },
+    {
+      "number": 57,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC57",
+        "title": "Thoughts and Reflections on NWG/RFC 54",
+        "authors": [
+          "M. Kraley",
+          "J. Newkirk"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "5",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "June 1970",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [
+          "RFC54"
+        ],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC57",
+        "errata_url": "https://www.rfc-editor.org/errata/rfc57"
+      },
+      "error": null
+    }
+  ]
+}
