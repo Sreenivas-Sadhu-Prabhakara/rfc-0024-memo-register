@@ -1,1 +1,9 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>RFC 48 priority scheduler</title><h1>RFC 48 priority scheduler</h1><p>Educational finite backlog, all messages ready at time zero. Host-to-IMP precedes control, then regular; FIFO within each class. Not an NCP implementation or live backend.</p><p>Input order: regular r1, control c1, host h1, control c2.</p><p>Expected output: h1, c1, c2, r1.</p><p>This page is a documented example, not interactive execution. Run the Go CLI for custom input. Strict priority can starve regular traffic under continuing arrivals, which this finite model omits.</p><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/scheduler48">Source and tests</a></html>
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'rfc-0048-scheduler/output.json'
