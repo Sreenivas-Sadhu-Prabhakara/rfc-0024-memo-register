@@ -1,0 +1,219 @@
+{
+  "sites": [
+    {
+      "name": "SRI-ARC",
+      "appointed_liaison": "John T. Melvin",
+      "note_receiver": "",
+      "distance_miles": 0
+    },
+    {
+      "name": "ARPA",
+      "appointed_liaison": "Dr. Lawrence G. Roberts",
+      "note_receiver": "",
+      "distance_miles": 2440
+    },
+    {
+      "name": "BBN",
+      "appointed_liaison": "Robert Kahn",
+      "note_receiver": "",
+      "distance_miles": 2700
+    },
+    {
+      "name": "CASE",
+      "appointed_liaison": "John Barden",
+      "note_receiver": "",
+      "distance_miles": 2200
+    },
+    {
+      "name": "CMU",
+      "appointed_liaison": "Harold R. Van Zoeren",
+      "note_receiver": "",
+      "distance_miles": 2370
+    },
+    {
+      "name": "CCA",
+      "appointed_liaison": "Richard Winter",
+      "note_receiver": "",
+      "distance_miles": 2700
+    },
+    {
+      "name": "HARV",
+      "appointed_liaison": "Robert Sundberg",
+      "note_receiver": "",
+      "distance_miles": 2700
+    },
+    {
+      "name": "ILL",
+      "appointed_liaison": "James Madden",
+      "note_receiver": "",
+      "distance_miles": 1830
+    },
+    {
+      "name": "LINC",
+      "appointed_liaison": "Joel Winett",
+      "note_receiver": "",
+      "distance_miles": 2700
+    },
+    {
+      "name": "MAC",
+      "appointed_liaison": "Albert Vezza",
+      "note_receiver": "",
+      "distance_miles": 2700
+    },
+    {
+      "name": "MITRE",
+      "appointed_liaison": "David Wood",
+      "note_receiver": "",
+      "distance_miles": 2440
+    },
+    {
+      "name": "RADC",
+      "appointed_liaison": "",
+      "note_receiver": "",
+      "distance_miles": 2560
+    },
+    {
+      "name": "RAND",
+      "appointed_liaison": "John Heafner",
+      "note_receiver": "",
+      "distance_miles": 350
+    },
+    {
+      "name": "SDC",
+      "appointed_liaison": "Abe Landsberg",
+      "note_receiver": "",
+      "distance_miles": 350
+    },
+    {
+      "name": "SRAI",
+      "appointed_liaison": "John T. Melvin",
+      "note_receiver": "",
+      "distance_miles": 0
+    },
+    {
+      "name": "SUAI",
+      "appointed_liaison": "James A. (Andy) Moorer",
+      "note_receiver": "",
+      "distance_miles": 10
+    },
+    {
+      "name": "SUHP",
+      "appointed_liaison": "",
+      "note_receiver": "Edward A. Feigenbaum",
+      "distance_miles": 10
+    },
+    {
+      "name": "UCLA",
+      "appointed_liaison": "Ari Ollikainen",
+      "note_receiver": "",
+      "distance_miles": 350
+    },
+    {
+      "name": "UCSB",
+      "appointed_liaison": "James White",
+      "note_receiver": "",
+      "distance_miles": 280
+    },
+    {
+      "name": "UTAH",
+      "appointed_liaison": "Barry D. Wessler",
+      "note_receiver": "",
+      "distance_miles": 730
+    }
+  ],
+  "mailing_list": [
+    {
+      "name": "Alfred Cocanower",
+      "at_site": false,
+      "site": ""
+    },
+    {
+      "name": "Douglas McKay",
+      "at_site": false,
+      "site": ""
+    },
+    {
+      "name": "Thomas O'Sullivan",
+      "at_site": false,
+      "site": ""
+    },
+    {
+      "name": "Robert Kahn",
+      "at_site": true,
+      "site": "BBN"
+    },
+    {
+      "name": "Dan Murphy",
+      "at_site": true,
+      "site": "BBN"
+    },
+    {
+      "name": "William Kantrowitz",
+      "at_site": true,
+      "site": "LINC"
+    },
+    {
+      "name": "Michael Wilbur",
+      "at_site": true,
+      "site": "SRAI"
+    },
+    {
+      "name": "Edward A. Feigenbaum",
+      "at_site": true,
+      "site": "SUHP"
+    },
+    {
+      "name": "Steve Crocker",
+      "at_site": true,
+      "site": "UCLA"
+    },
+    {
+      "name": "Thomas Lawrence",
+      "at_site": true,
+      "site": "RADC"
+    }
+  ],
+  "dialling_groups": [
+    {
+      "number": "Enterprise 0740",
+      "sites": [
+        "BBN",
+        "CASE",
+        "HARV",
+        "LINC",
+        "MAC",
+        "CCA"
+      ]
+    },
+    {
+      "number": "Enterprise 1-0740",
+      "sites": [
+        "ARPA",
+        "MITRE"
+      ]
+    },
+    {
+      "number": "Enterprise 9074",
+      "sites": [
+        "CMU"
+      ]
+    },
+    {
+      "number": "Enterprise 1074",
+      "sites": [
+        "ILL"
+      ]
+    },
+    {
+      "number": "Zenith 9-0740",
+      "sites": [
+        "SDC",
+        "RAND",
+        "UCLA",
+        "UCSB",
+        "UTAH"
+      ]
+    }
+  ],
+  "airmail_threshold_miles": 1000
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 89 &middot; Network ASCII codec and line canonicaliser</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}code{background:white;border:1px solid #ccd6df;padding:.1rem .3rem;overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}</style>
+<h1>RFC 89 &middot; Network ASCII codec and line canonicaliser</h1>
+<p>In January 1971 Bob Metcalfe wrote up some &quot;historic moments in networking&quot;: an MIT Dynamic Modeling terminal had just been turned into a Multics terminal over the ARPANET, a second experiment attached it to Harvard's PDP-10, and a third shipped a program from Harvard to MIT to run on the Evans &amp; Sutherland display and sent the picture back. None of it ran on a finished Network Control Program; it ran on what the memo calls an &quot;interim interim NCP&quot;.</p>
+<p>To make the two machines hold a &quot;polite conversation&quot; a task force agreed three local conventions, and this page models them. <strong>Network ASCII</strong>: each 7-bit ASCII character travels right-adjusted in an 8-bit field with the most significant bit set, so the letter A (0x41) goes on the wire as 0xC1. <strong>Terminator</strong>: because Multics was built for line-oriented half-duplex terminals, every transmission ends with the Multics end-of-line character, ASCII LINE FEED. <strong>RUBOUT</strong>: the first driver had none, because the network input stream bypassed Multics' typewriter device interface module and so skipped line canonicalization; MIT fixed it by doing local RUBOUT editing while assembling the line, each RUBOUT deleting the character just typed.</p>
+<p>Encoding marks the octets and reports them. Decoding checks that every octet really is marked, reports any that is not, and recovers the 7 bits. Control codes are shown in caret notation: LINE FEED as <code>^J</code>, RUBOUT as <code>^?</code>.</p>
+<p>Rubout character: <code>^? (0x7F)</code> &middot; Local RUBOUT editing during line assembly: enabled</p>
+<article><h2>Encode a Multics command line</h2>
+<p>Operation: encode &middot; 7-bit characters: 6</p>
+<p>Octets: <code>EC F3 A0 AD E1 8A</code></p>
+<p>Marking: every octet has its most significant bit set</p>
+<p>Terminator: this transmission ends with the agreed Multics EOL, ASCII LINE FEED.</p>
+<table><tbody>
+<tr><th>Assembled line before canonicalisation</th><td><code>ls -a^J</code></td></tr>
+<tr><th>After local RUBOUT editing</th><td><code>ls -a^J</code></td></tr>
+<tr><th>Characters deleted</th><td>0</td></tr>
+</tbody></table></article><article><h2>Decode a correctly marked reply</h2>
+<p>Operation: decode &middot; 7-bit characters: 3</p>
+<p>Octets: <code>C8 C9 8A</code></p>
+<p>Marking: every octet has its most significant bit set</p>
+<p>Terminator: this transmission ends with the agreed Multics EOL, ASCII LINE FEED.</p>
+<table><tbody>
+<tr><th>Assembled line before canonicalisation</th><td><code>HI^J</code></td></tr>
+<tr><th>After local RUBOUT editing</th><td><code>HI^J</code></td></tr>
+<tr><th>Characters deleted</th><td>0</td></tr>
+</tbody></table></article><article><h2>Decode a stream that lost its marking and its terminator</h2>
+<p>Operation: decode &middot; 7-bit characters: 2</p>
+<p>Octets: <code>C8 49</code></p>
+<p>Marking: 1 octet(s) break the agreed convention &mdash; index 1 is 0x49 with its most significant bit clear; </p>
+<p>Terminator: this transmission does not end with LINE FEED, so Multics sees no end of line.</p>
+<table><tbody>
+<tr><th>Assembled line before canonicalisation</th><td><code>HI</code></td></tr>
+<tr><th>After local RUBOUT editing</th><td><code>HI</code></td></tr>
+<tr><th>Characters deleted</th><td>0</td></tr>
+</tbody></table></article><article><h2>Local RUBOUT editing during line assembly</h2>
+<p>Operation: encode &middot; 7-bit characters: 25</p>
+<p>Octets: <code>EC EF E7 E9 EE A0 F3 ED E9 F4 E8 FF FF FF FF FF ED E5 F4 E3 E1 EC E6 E5 8A</code></p>
+<p>Marking: every octet has its most significant bit set</p>
+<p>Terminator: this transmission ends with the agreed Multics EOL, ASCII LINE FEED.</p>
+<table><tbody>
+<tr><th>Assembled line before canonicalisation</th><td><code>login smith^?^?^?^?^?metcalfe^J</code></td></tr>
+<tr><th>After local RUBOUT editing</th><td><code>login metcalfe^J</code></td></tr>
+<tr><th>Characters deleted</th><td>5</td></tr>
+</tbody></table></article>
+<p>A clear most significant bit, a missing LINE FEED and a RUBOUT with nothing left to delete are reported as findings, not errors: the point of the exercise is to see a convention being broken rather than to stop at it.</p>
+<p>RFC 89 also names marking and padding, which bend a message so its last data bit falls on a 36-bit word boundary. Those are not implemented here. This was one site pair's 1971 local agreement, not a network standard, and there is no NCP, no IMP-HOST protocol and no QUIT handling in this model. It is an educational model, not historical compliance.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc89.txt">Official RFC 89</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Source, tests and instructions</a></p></html>

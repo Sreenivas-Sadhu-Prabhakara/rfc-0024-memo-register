@@ -1,0 +1,26 @@
+{
+  "profile": {
+    "default_case": "upper",
+    "case_shift": "^",
+    "control_escape": "#",
+    "echo_case": 2
+  },
+  "sequences": [
+    {
+      "name": "Plain line, single-case terminal",
+      "keys": "login nls"
+    },
+    {
+      "name": "Case shift and control escape together",
+      "keys": "^hi there#C"
+    },
+    {
+      "name": "Format control, a key with no control code, and the two escapes in a row",
+      "keys": "#M#1#^"
+    },
+    {
+      "name": "Dangling case shift at the end",
+      "keys": "bye^"
+    }
+  ]
+}

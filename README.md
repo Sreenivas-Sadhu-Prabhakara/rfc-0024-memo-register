@@ -209,3 +209,63 @@ Educational decoder for the NGDS stream RFC 86 proposes: Erase and Replace comma
 Covered RFC 87; next RFC 88. [Go source, tests and run instructions](cmd/agenda87/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc87/).
 
 Educational agenda planner for the April network graphics meeting: packs working papers into two full days in submission order, protects the three-hour open-discussion block at the end of the final day, and names represented organizations that submitted nothing. Packing is in-order, not optimal. Source is MIT-licensed; hosting is static.
+
+## RFC 88 — NETRJS channel and block validator
+
+Covered RFC 88; next RFC 89. [Go source, tests and run instructions](cmd/netrjs88/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc88/).
+
+Educational validator for the NETRJS third-level protocol: computes the five-channel CCN socket table from a base aen, checks each block against the 900-byte limit or the 130-byte operator limit for its channel class, and checks buffer allocations and the multiple-of-8 marking. RFC 88 was obsoleted by RFC 189. The aen field width is a stated lab assumption, and A+4 is reported as allocated but unassigned because RFC 88 assigns it nothing. Source is MIT-licensed; hosting is static.
+
+## RFC 89 — Network ASCII codec and RUBOUT canonicaliser
+
+Covered RFC 89; next RFC 90. [Go source, tests and run instructions](cmd/netascii89/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc89/).
+
+Educational codec for the network ASCII the MIT and Multics task force agreed: 7-bit characters right-adjusted in 8-bit fields with the most significant bit set, so A becomes 0xC1. Flags any decoded octet with a clear high bit, checks the LINE FEED terminator, and performs local RUBOUT editing during line assembly. One site pair's 1971 local agreement, not a network standard. Source is MIT-licensed; hosting is static.
+
+## RFC 90 — CCN batch admission and charging
+
+Covered RFC 90; next RFC 91. [Go source, tests and run instructions](cmd/batch90/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc90/).
+
+Educational admission and charging model for a service centre: applies the 600K prime-time region limit and the 3 million byte ceiling, then prices admitted jobs from CPU time, I/O requests and region size. The rate schedule is supplied as input because RFC 90 withholds it; the sample rates are illustrative placeholders, not CCN's 1971 prices. Money is integer millicents, never floating point. Source is MIT-licensed; hosting is static.
+
+## RFC 91 — USER-USER flag stream validator
+
+Covered RFC 91; next RFC 93. [Go source, tests and run instructions](cmd/flags91/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc91/).
+
+Educational decoder for the proposed USER-USER protocol's sixteen four-bit operations, tracking the byte size the last SIZE flag set and recomputing the bit count EOM restates. Reports the errors RFC 91 itself names: a block flag with no preceding SIZE (ASCII excepted), a missing EOM where no ESC appeared, an EOM count that disagrees with the recomputed total, and the reserved operation. Flags are a structured list, not packed bits. Source is MIT-licensed; hosting is static.
+
+## RFC 93 — ICP message data type disambiguator
+
+Covered RFC 93; next RFC 94. [Go source, tests and run instructions](cmd/datatype93/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc93/).
+
+Educational decoder for the ambiguity RFC 93 corrects: the message from Server socket #1 is an even 32-bit number, but it was unclear whether an eight-bit message data type code precedes it. Decodes each message under both readings and shows where the same octets yield different sockets. RFC 93 updates RFC 66 and RFC 80; the octet order and the trailing-octet tolerance are stated lab conventions. Source is MIT-licensed; hosting is static.
+
+## RFC 94 — Graphics capability and instancing economy
+
+Covered RFC 94; next RFC 95. [Go source, tests and run instructions](cmd/capability94/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc94/).
+
+Educational analyser for RFC 94's criticism of RFC 86: reports which nodes a proposed display language restricts, the union of declared hardware features and what the proposal omits from it, and the byte cost of a drawing sent fully expanded against one definition plus instances, with the break-even use count. Byte costs are supplied input, not measurements of real display hardware. Source is MIT-licensed; hosting is static.
+
+## RFC 95 — NWG note distribution resolver
+
+Covered RFC 95; next RFC 96. [Go source, tests and run instructions](cmd/distribution95/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc95/).
+
+Educational resolver for RFC 95's four distribution rules: the liaison fallback to a site's current note receiver, the recipient list restricted to liaisons and non-site people, the Enterprise and Zenith dialling groups, and the airmail or first class split. Reports sites with no contact at all, people dropped from the old mailing list, and one person covering two sites. RFC 95 was obsoleted by RFC 155. Source is MIT-licensed; hosting is static.
+
+## RFC 96 — Terminal character economy and response time
+
+Covered RFC 96; next RFC 97. [Go source, tests and run instructions](cmd/response96/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc96/).
+
+Educational model of the question RFC 96's experiment asks: what first-character command recognition is worth at 10 characters per second against 30. Computes keystrokes saved per command and prices the saving in milliseconds across terminal speeds and the three access approaches. The per-approach overheads are illustrative input; RFC 96 proposes to collect such statistics and reports none. Source is MIT-licensed; hosting is static.
+
+## RFC 97 — Telnet input convention translator
+
+Covered RFC 97; next RFC 98. [Go source, tests and run instructions](cmd/keys97/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc97/).
+
+Educational translator for the first cut at Telnet: applies the default case of a single-case terminal, a case-shift character and a control-escape character to turn struck keys into the ASCII codes a server receives. This is not the Telnet of RFC 854 and implements no option negotiation. Reaching all 128 codes is the RFC's goal, not something one shift and one escape character achieve, and the lab says so. Source is MIT-licensed; hosting is static.
+
+## RFC 98 — Three-phase network login walker
+
+Covered RFC 98; next RFC 99. [Go source, tests and run instructions](cmd/login98/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc98/).
+
+Educational walker for RFC 98's connection, dialog and admission phases: enforces the ordering, honours a declared minimal or absent dialog and a conceptual admission, and makes abandonment an event so a user acceptance arriving after the deadline is rejected rather than joining a session the logger gave up on. RFC 98 is updated by RFC 123. No NCP, no sockets, no authentication. Source is MIT-licensed; hosting is static.

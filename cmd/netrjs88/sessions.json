@@ -1,0 +1,117 @@
+{
+  "sessions": [
+    {
+      "name": "Standard remote site, conforming",
+      "user": 12,
+      "base_aen": 32,
+      "marking_bits": 8,
+      "buffers": {
+        "operator_input": 130,
+        "operator_output": 130,
+        "card_reader": 900,
+        "printer": 900,
+        "punch": 900
+      },
+      "blocks": [
+        {
+          "channel": "operator_input",
+          "bytes": 14
+        },
+        {
+          "channel": "operator_output",
+          "bytes": 130
+        },
+        {
+          "channel": "card_reader",
+          "bytes": 900
+        },
+        {
+          "channel": "card_reader",
+          "bytes": 640
+        },
+        {
+          "channel": "printer",
+          "bytes": 900
+        },
+        {
+          "channel": "printer",
+          "bytes": 132
+        },
+        {
+          "channel": "punch",
+          "bytes": 800
+        },
+        {
+          "channel": "operator_input",
+          "bytes": 7
+        }
+      ]
+    },
+    {
+      "name": "Remote site with every finding",
+      "user": 7,
+      "base_aen": 64,
+      "marking_bits": 12,
+      "buffers": {
+        "operator_input": 130,
+        "operator_output": 129,
+        "card_reader": 900,
+        "printer": 899,
+        "punch": 0
+      },
+      "blocks": [
+        {
+          "channel": "operator_input",
+          "bytes": 131
+        },
+        {
+          "channel": "operator_output",
+          "bytes": 900
+        },
+        {
+          "channel": "card_reader",
+          "bytes": 901
+        },
+        {
+          "channel": "card_reader",
+          "bytes": 900
+        },
+        {
+          "channel": "printer",
+          "bytes": 450
+        },
+        {
+          "channel": "punch",
+          "bytes": 1800
+        }
+      ]
+    },
+    {
+      "name": "Highest base aen that still fits the field",
+      "user": 3,
+      "base_aen": 250,
+      "marking_bits": 32,
+      "buffers": {
+        "operator_input": 256,
+        "operator_output": 256,
+        "card_reader": 1024,
+        "printer": 1024,
+        "punch": 1024
+      },
+      "blocks": [
+        {
+          "channel": "operator_input",
+          "bytes": 13
+        },
+        {
+          "channel": "card_reader",
+          "bytes": 900
+        },
+        {
+          "channel": "printer",
+          "bytes": 72
+        }
+      ]
+    }
+  ]
+}

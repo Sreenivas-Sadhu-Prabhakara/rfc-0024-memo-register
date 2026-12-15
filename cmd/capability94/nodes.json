@@ -1,0 +1,133 @@
+{
+  "proposal": [
+    "move beam",
+    "draw vector",
+    "display point",
+    "display characters",
+    "execute list"
+  ],
+  "nodes": [
+    {
+      "name": "RAND video graphics system",
+      "features": [
+        "move beam",
+        "draw vector",
+        "display point",
+        "display characters",
+        "execute list",
+        "line type mode",
+        "intensity control",
+        "large character size",
+        "lower left symbol origin",
+        "beam advance under mode control",
+        "8-bit character set"
+      ],
+      "required": [
+        "move beam",
+        "draw vector",
+        "display characters",
+        "intensity control",
+        "large character size",
+        "lower left symbol origin",
+        "beam advance under mode control"
+      ]
+    },
+    {
+      "name": "IMLAC PDS-1 minimal terminal",
+      "features": [
+        "move beam",
+        "draw vector",
+        "display point",
+        "display characters",
+        "execute list"
+      ],
+      "required": [
+        "move beam",
+        "draw vector",
+        "display point",
+        "display characters"
+      ]
+    },
+    {
+      "name": "Utah anticipated hardware",
+      "features": [
+        "move beam",
+        "draw vector",
+        "display point",
+        "display characters",
+        "execute list",
+        "line type mode",
+        "intensity control",
+        "rotation",
+        "scaling"
+      ],
+      "required": [
+        "draw vector",
+        "line type mode"
+      ]
+    },
+    {
+      "name": "IBM 2250 display station",
+      "features": [
+        "move beam",
+        "draw vector",
+        "display point",
+        "display characters",
+        "execute list",
+        "line type mode",
+        "8-bit character set"
+      ],
+      "required": [
+        "move beam",
+        "draw vector",
+        "display characters",
+        "execute list"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "name": "resistor",
+      "primitives": 8,
+      "definition_bytes": 60
+    },
+    {
+      "name": "capacitor",
+      "primitives": 4,
+      "definition_bytes": 34
+    },
+    {
+      "name": "transistor",
+      "primitives": 14,
+      "definition_bytes": 96
+    },
+    {
+      "name": "ground tick",
+      "primitives": 2,
+      "definition_bytes": 20
+    }
+  ],
+  "drawing": {
+    "name": "Circuit schematic, 43 symbol instances",
+    "primitive_bytes": 5,
+    "instance_bytes": 12,
+    "uses": [
+      {
+        "symbol": "resistor",
+        "count": 24
+      },
+      {
+        "symbol": "capacitor",
+        "count": 12
+      },
+      {
+        "symbol": "transistor",
+        "count": 1
+      },
+      {
+        "symbol": "ground tick",
+        "count": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "commands": [
+    {
+      "name": "Delete Statement",
+      "command_words": ["Delete", "Statement"],
+      "operand_chars": 4,
+      "delimiters": 2
+    },
+    {
+      "name": "Insert Statement",
+      "command_words": ["Insert", "Statement"],
+      "operand_chars": 6,
+      "delimiters": 2
+    },
+    {
+      "name": "Move Branch",
+      "command_words": ["Move", "Branch"],
+      "operand_chars": 8,
+      "delimiters": 2
+    },
+    {
+      "name": "Output Quickprint",
+      "command_words": ["Output", "Quickprint"],
+      "operand_chars": 3,
+      "delimiters": 1
+    },
+    {
+      "name": "Jump Link",
+      "command_words": ["Jump", "Link"],
+      "operand_chars": 5,
+      "delimiters": 2
+    }
+  ],
+  "speeds": [
+    {
+      "label": "Remote typewriter terminal",
+      "chars_per_second": 10
+    },
+    {
+      "label": "NLS(T) design assumption",
+      "chars_per_second": 30
+    },
+    {
+      "label": "Higher-speed terminal",
+      "chars_per_second": 120
+    }
+  ],
+  "approaches": [
+    {
+      "name": "User Program Telnet",
+      "overhead_ms": 250,
+      "overhead_per": "character"
+    },
+    {
+      "name": "NLS(T) Front End",
+      "overhead_ms": 700,
+      "overhead_per": "command"
+    },
+    {
+      "name": "Monitor Telnet",
+      "overhead_ms": 90,
+      "overhead_per": "character"
+    }
+  ]
+}

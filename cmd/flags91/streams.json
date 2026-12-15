@@ -1,0 +1,41 @@
+{
+  "streams": [
+    {
+      "name": "Clean record message from another PDP-10",
+      "flags": [
+        { "operation": "SIZE", "count": 36 },
+        { "operation": "BLOCK", "count": 4 },
+        { "operation": "RS" },
+        { "operation": "EOM", "count": 192 }
+      ]
+    },
+    {
+      "name": "ASCII handshake before any SIZE flag",
+      "flags": [
+        { "operation": "ASCII", "count": 5 },
+        { "operation": "RS" },
+        { "operation": "EOM", "count": 76 }
+      ]
+    },
+    {
+      "name": "Control block with no SIZE flag",
+      "flags": [
+        { "operation": "CONTROL", "count": 3 },
+        { "operation": "EOM", "count": 32 }
+      ]
+    },
+    {
+      "name": "File of two records with a restated bit count that disagrees",
+      "flags": [
+        { "operation": "SIZE", "count": 8 },
+        { "operation": "BLOCK", "count": 2 },
+        { "operation": "RS" },
+        { "operation": "BLOCK", "count": 2 },
+        { "operation": "RS" },
+        { "operation": "GS" },
+        { "operation": "FS" },
+        { "operation": "EOM", "count": 200 }
+      ]
+    }
+  ]
+}

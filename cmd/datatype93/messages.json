@@ -1,0 +1,29 @@
+{
+  "messages": [
+    {
+      "name": "UCSB typed message, data type code zero",
+      "octets": "0000000500",
+      "claimed_reading": "typed"
+    },
+    {
+      "name": "Bare even 32 bit number as RFC 66 and RFC 80 wrote it",
+      "octets": "00000400",
+      "claimed_reading": "bare-32"
+    },
+    {
+      "name": "Odd socket under the typed reading",
+      "octets": "0000040001",
+      "claimed_reading": "typed"
+    },
+    {
+      "name": "Leading octet is not the only defined code",
+      "octets": "0100000400",
+      "claimed_reading": "typed"
+    },
+    {
+      "name": "Genuinely ambiguous, legal both ways",
+      "octets": "0000000400",
+      "claimed_reading": "bare-32"
+    }
+  ]
+}

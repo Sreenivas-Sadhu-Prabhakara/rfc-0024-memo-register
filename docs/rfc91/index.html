@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 91 &middot; USER-USER flag stream decoder</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e6edf4;padding:0 .2rem}li{margin:.3rem 0}.bad{color:#8a1b1b}</style>
+<h1>RFC 91 &middot; USER-USER flag stream decoder</h1>
+<p>George Mealy's December 1970 proposal puts a small tag in front of every piece of data on a link, so the receiver always knows what is coming and how much of it. Each tag has the shape <code>OPERATION COUNT DATA</code>. The operation field is always present and is four bits, so there are exactly sixteen operations. The count field is eight bits wide, except inside EOM where it is sixteen. Tags that are followed by a data block are <em>block flags</em>; the rest are <em>whyte flags</em>, named after a secretary who could not spell "white".</p>
+<p>A data byte here is not eight bits by default. The byte size is whatever the last preceding SIZE flag said, anywhere from zero to 255 bits, so a sender can use the word size natural to either host. That is why RFC 91 insists a SIZE flag appear in every message before any block flag, ASCII excepted: ASCII bytes are always eight bits. A message ends with EOM, whose count restates the total number of bits from the first bit after the marking through the last bit of the EOM count field, as a check on the hardware and on the "HOST mushyware". Only ESC, the deliberate escape hatch to local convention, excuses a missing EOM.</p>
+<h2>The sixteen operations</h2>
+<table><thead><tr><th>Code</th><th>Name</th><th>Class</th><th>Count</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>0</td><td>NUL</td><td>whyte</td><td>none</td><td>No operation; consider the next flag. A space filler.</td></tr>
+<tr><td>1</td><td>RS</td><td>whyte</td><td>none</td><td>Record separator: end of a logical record.</td></tr>
+<tr><td>2</td><td>GS</td><td>whyte</td><td>none</td><td>Group separator: end of a group of records.</td></tr>
+<tr><td>3</td><td>FS</td><td>whyte</td><td>none</td><td>File separator: end of a file. The link may stay connected.</td></tr>
+<tr><td>4</td><td>ESC</td><td>whyte</td><td>none</td><td>Escape to local convention for flags. Excuses a missing EOM.</td></tr>
+<tr><td>5</td><td>RESERVED</td><td>whyte</td><td>none</td><td>Reserved for later assignment. Using it is rejected here.</td></tr>
+<tr><td>6</td><td>EOM N</td><td>whyte</td><td>16 bits</td><td>End of message; N restates the message's total bit count.</td></tr>
+<tr><td>7</td><td>SIZE N</td><td>whyte</td><td>8 bits</td><td>Byte size is N bits, 0 to 255, for the blocks that follow.</td></tr>
+<tr><td>8</td><td>IGNORE N</td><td>whyte</td><td>8 bits</td><td>Ignore the following N data bits. A space filler.</td></tr>
+<tr><td>9</td><td>SYS N</td><td>block</td><td>8 bits</td><td>N bytes of data for the receiving host system itself.</td></tr>
+<tr><td>10</td><td>CONTROL N</td><td>block</td><td>8 bits</td><td>N bytes of control data: "try to do the following".</td></tr>
+<tr><td>11</td><td>STATUS N</td><td>block</td><td>8 bits</td><td>N bytes of status data: "but I feel this way, doctor."</td></tr>
+<tr><td>12</td><td>LABEL N</td><td>block</td><td>8 bits</td><td>N bytes identifying the data that follows, at file or group level.</td></tr>
+<tr><td>13</td><td>KEY N</td><td>block</td><td>8 bits</td><td>N bytes of key or address data, at record or item level.</td></tr>
+<tr><td>14</td><td>ASCII N</td><td>block</td><td>8 bits</td><td>N bytes of ASCII. Byte size is implicitly 8; EBCDIC is forbidden.</td></tr>
+<tr><td>15</td><td>BLOCK N</td><td>block</td><td>8 bits</td><td>N bytes of plain data at the current SIZE.</td></tr>
+</tbody></table>
+<h2>Decoded streams</h2>
+<p>Each stream below is one message. The decoder walks it in order, classifies every flag, tracks the byte size in force, accumulates the bit count RFC 91 prescribes, and reports each violation against the index of the flag that caused it.</p>
+<article><h2>Clean record message from another PDP-10</h2>
+<p>Flags: 4 (3 whyte, 1 block) &middot; Data bits carried: 144 &middot; Ignored bits: 0 &middot; Recomputed total: 192 bits &middot; EOM states: 192 bits</p>
+<p>Structure implied by the separators: 1 record(s) ended, 0 group(s) ended, 0 file(s) ended</p>
+<p>No violations found.</p>
+<table><thead><tr><th>Index</th><th>Operation</th><th>Code</th><th>Class</th><th>Count</th><th>Byte size in effect</th><th>Flag bits</th><th>Data bits</th><th>Bits through this flag</th></tr></thead><tbody>
+<tr><td>0</td><td>SIZE</td><td>7</td><td>whyte</td><td>36</td><td>&mdash;</td><td>12</td><td>0</td><td>12</td></tr><tr><td>1</td><td>BLOCK</td><td>15</td><td>block</td><td>4</td><td>36</td><td>12</td><td>144</td><td>168</td></tr><tr><td>2</td><td>RS</td><td>1</td><td>whyte</td><td>&mdash;</td><td>&mdash;</td><td>4</td><td>0</td><td>172</td></tr><tr><td>3</td><td>EOM</td><td>6</td><td>whyte</td><td>192</td><td>&mdash;</td><td>20</td><td>0</td><td>192</td></tr></tbody></table></article><article><h2>ASCII handshake before any SIZE flag</h2>
+<p>Flags: 3 (2 whyte, 1 block) &middot; Data bits carried: 40 &middot; Ignored bits: 0 &middot; Recomputed total: 76 bits &middot; EOM states: 76 bits</p>
+<p>Structure implied by the separators: 1 record(s) ended, 0 group(s) ended, 0 file(s) ended</p>
+<p>No violations found.</p>
+<table><thead><tr><th>Index</th><th>Operation</th><th>Code</th><th>Class</th><th>Count</th><th>Byte size in effect</th><th>Flag bits</th><th>Data bits</th><th>Bits through this flag</th></tr></thead><tbody>
+<tr><td>0</td><td>ASCII</td><td>14</td><td>block</td><td>5</td><td>8</td><td>12</td><td>40</td><td>52</td></tr><tr><td>1</td><td>RS</td><td>1</td><td>whyte</td><td>&mdash;</td><td>&mdash;</td><td>4</td><td>0</td><td>56</td></tr><tr><td>2</td><td>EOM</td><td>6</td><td>whyte</td><td>76</td><td>&mdash;</td><td>20</td><td>0</td><td>76</td></tr></tbody></table></article><article><h2>Control block with no SIZE flag</h2>
+<p>Flags: 2 (1 whyte, 1 block) &middot; Data bits carried: 0 &middot; Ignored bits: 0 &middot; Recomputed total: 32 bits &middot; EOM states: 32 bits</p>
+<p>Structure implied by the separators: 0 record(s) ended, 0 group(s) ended, 0 file(s) ended</p>
+<p class="bad">Violations:</p><ul><li class="bad">Flag 0 (CONTROL) &mdash; missing_size: CONTROL is a block flag and no SIZE flag precedes it in this message; RFC 91 calls that a definite error, and the block length cannot be determined</li></ul>
+<table><thead><tr><th>Index</th><th>Operation</th><th>Code</th><th>Class</th><th>Count</th><th>Byte size in effect</th><th>Flag bits</th><th>Data bits</th><th>Bits through this flag</th></tr></thead><tbody>
+<tr><td>0</td><td>CONTROL</td><td>10</td><td>block</td><td>3</td><td>&mdash;</td><td>12</td><td>0</td><td>12</td></tr><tr><td>1</td><td>EOM</td><td>6</td><td>whyte</td><td>32</td><td>&mdash;</td><td>20</td><td>0</td><td>32</td></tr></tbody></table></article><article><h2>File of two records with a restated bit count that disagrees</h2>
+<p>Flags: 8 (6 whyte, 2 block) &middot; Data bits carried: 32 &middot; Ignored bits: 0 &middot; Recomputed total: 104 bits &middot; EOM states: 200 bits</p>
+<p>Structure implied by the separators: 2 record(s) ended, 1 group(s) ended, 1 file(s) ended</p>
+<p class="bad">Violations:</p><ul><li class="bad">Flag 7 (EOM) &mdash; eom_bit_count_mismatch: EOM states 200 bits but the message recomputes to 104 bits through the last bit of the EOM count field</li></ul>
+<table><thead><tr><th>Index</th><th>Operation</th><th>Code</th><th>Class</th><th>Count</th><th>Byte size in effect</th><th>Flag bits</th><th>Data bits</th><th>Bits through this flag</th></tr></thead><tbody>
+<tr><td>0</td><td>SIZE</td><td>7</td><td>whyte</td><td>8</td><td>&mdash;</td><td>12</td><td>0</td><td>12</td></tr><tr><td>1</td><td>BLOCK</td><td>15</td><td>block</td><td>2</td><td>8</td><td>12</td><td>16</td><td>40</td></tr><tr><td>2</td><td>RS</td><td>1</td><td>whyte</td><td>&mdash;</td><td>&mdash;</td><td>4</td><td>0</td><td>44</td></tr><tr><td>3</td><td>BLOCK</td><td>15</td><td>block</td><td>2</td><td>8</td><td>12</td><td>16</td><td>72</td></tr><tr><td>4</td><td>RS</td><td>1</td><td>whyte</td><td>&mdash;</td><td>&mdash;</td><td>4</td><td>0</td><td>76</td></tr><tr><td>5</td><td>GS</td><td>2</td><td>whyte</td><td>&mdash;</td><td>&mdash;</td><td>4</td><td>0</td><td>80</td></tr><tr><td>6</td><td>FS</td><td>3</td><td>whyte</td><td>&mdash;</td><td>&mdash;</td><td>4</td><td>0</td><td>84</td></tr><tr><td>7</td><td>EOM</td><td>6</td><td>whyte</td><td>200</td><td>&mdash;</td><td>20</td><td>0</td><td>104</td></tr></tbody></table></article>
+<h2>What this model does and does not do</h2>
+<p>The input is a structured list of flags, not a raw bit stream, so the four-bit operation field and the eight- or sixteen-bit count field are modelled by their widths rather than actually packed and parsed out of bits. The widths are what the bit total is computed from; no bit shifting happens. Data blocks are given by their byte counts only, since RFC 91 leaves the meaning of CONTROL, STATUS, LABEL, KEY and SYS payloads entirely to local agreement between the two user processes, and so does this lab.</p>
+<p>When a block flag has no SIZE in force, its block length genuinely cannot be determined, so it adds no data bits to the recomputed total. That understated total is the symptom, and it is exactly why the RFC calls a missing SIZE a definite error. IGNORE's count is read as a number of bits to skip, which join the message total but are not counted as data carried.</p>
+<p>There is no Network Control Program here, no marking bits and no padding: the protocol applies only to the bits between them, and that is all this decodes. A zero-bit byte size is accepted because the RFC explicitly allows it. This is an educational model of a proposal that was never standardised, not a historically compliant implementation.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc91.txt">Official RFC 91</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Source, tests and instructions</a></p></html>

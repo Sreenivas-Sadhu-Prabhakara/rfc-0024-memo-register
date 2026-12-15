@@ -1,0 +1,59 @@
+{
+  "rates": {
+    "note": "ILLUSTRATIVE PLACEHOLDERS, NOT CCN's 1971 PRICES. RFC 90 names t, I and R as the charging variables but withholds the schedule, which had to be requested from CCN's User Relations Supervisor. Only the 5 cents per kilobyte-month disk figure is quoted in the RFC itself.",
+    "cpu_millicents_per_second": 250000,
+    "io_millicents_per_request": 300,
+    "region_millicents_per_kilobyte": 1200,
+    "disk_millicents_per_kilobyte_month": 5000
+  },
+  "prime_time_region_limit_bytes": 614400,
+  "region_ceiling_bytes": 3000000,
+  "jobs": [
+    {
+      "name": "QUICKRUN FORTRAN G compile",
+      "cpu_seconds": 4,
+      "io_requests": 120,
+      "region_bytes": 131072,
+      "prime_time": true
+    },
+    {
+      "name": "URSA source listing with permanent files",
+      "cpu_seconds": 2,
+      "io_requests": 40,
+      "region_bytes": 262144,
+      "prime_time": false,
+      "disk_kilobytes": 512,
+      "disk_months": 3
+    },
+    {
+      "name": "Floating-point reduction exactly at the prime-time limit",
+      "cpu_seconds": 95,
+      "io_requests": 310,
+      "region_bytes": 614400,
+      "prime_time": true
+    },
+    {
+      "name": "One-megabyte matrix run submitted at noon",
+      "cpu_seconds": 420,
+      "io_requests": 2600,
+      "region_bytes": 1048576,
+      "prime_time": true
+    },
+    {
+      "name": "Overnight 2.9 MB simulation holding scratch files",
+      "cpu_seconds": 900,
+      "io_requests": 5400,
+      "region_bytes": 2900000,
+      "prime_time": false,
+      "disk_kilobytes": 2048,
+      "disk_months": 12
+    },
+    {
+      "name": "3.5 MB request above anything the Model 91 will run",
+      "cpu_seconds": 10,
+      "io_requests": 50,
+      "region_bytes": 3500000,
+      "prime_time": true
+    }
+  ]
+}

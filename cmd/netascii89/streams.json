@@ -1,0 +1,26 @@
+{
+  "rubout": 127,
+  "local_rubout_editing": true,
+  "streams": [
+    {
+      "name": "Encode a Multics command line",
+      "operation": "encode",
+      "text": "ls -a\n"
+    },
+    {
+      "name": "Decode a correctly marked reply",
+      "operation": "decode",
+      "octets": "C8 C9 8A"
+    },
+    {
+      "name": "Decode a stream that lost its marking and its terminator",
+      "operation": "decode",
+      "octets": "C8 49"
+    },
+    {
+      "name": "Local RUBOUT editing during line assembly",
+      "operation": "encode",
+      "text": "login smith\u007f\u007f\u007f\u007f\u007fmetcalfe\n"
+    }
+  ]
+}

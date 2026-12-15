@@ -46,3 +46,13 @@ jobs:
       - run: go run ./cmd/cadence85 -html < cmd/cadence85/meetings.json | diff -u docs/rfc85/index.html -
       - run: go run ./cmd/graphics86 -html < cmd/graphics86/stream.json | diff -u docs/rfc86/index.html -
       - run: go run ./cmd/agenda87 -html < cmd/agenda87/agenda.json | diff -u docs/rfc87/index.html -
+      - run: go run ./cmd/netrjs88 -html < cmd/netrjs88/sessions.json | diff -u docs/rfc88/index.html -
+      - run: go run ./cmd/netascii89 -html < cmd/netascii89/streams.json | diff -u docs/rfc89/index.html -
+      - run: go run ./cmd/batch90 -html < cmd/batch90/jobs.json | diff -u docs/rfc90/index.html -
+      - run: go run ./cmd/flags91 -html < cmd/flags91/streams.json | diff -u docs/rfc91/index.html -
+      - run: go run ./cmd/datatype93 -html < cmd/datatype93/messages.json | diff -u docs/rfc93/index.html -
+      - run: go run ./cmd/capability94 -html < cmd/capability94/nodes.json | diff -u docs/rfc94/index.html -
+      - run: go run ./cmd/distribution95 -html < cmd/distribution95/sites.json | diff -u docs/rfc95/index.html -
+      - run: go run ./cmd/response96 -html < cmd/response96/commands.json | diff -u docs/rfc96/index.html -
+      - run: go run ./cmd/keys97 -html < cmd/keys97/keystrokes.json | diff -u docs/rfc97/index.html -
+      - run: go run ./cmd/login98 -html < cmd/login98/traces.json | diff -u docs/rfc98/index.html -

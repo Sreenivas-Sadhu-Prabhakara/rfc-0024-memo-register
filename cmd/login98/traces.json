@@ -1,0 +1,74 @@
+{
+  "traces": [
+    {
+      "name": "Clean login: connection, dialog, admission",
+      "deadline_ticks": 2,
+      "events": [
+        "contact-request",
+        "contact-rejection",
+        "logger-connection-requests",
+        "user-silent",
+        "user-accepts",
+        "dialog-exchange",
+        "dialog-exchange",
+        "dialog-success",
+        "admission",
+        "logout"
+      ]
+    },
+    {
+      "name": "Dialog opened before the connection phase completed",
+      "deadline_ticks": 2,
+      "events": [
+        "contact-request",
+        "contact-rejection",
+        "dialog-exchange",
+        "logger-connection-requests",
+        "user-accepts",
+        "dialog-success",
+        "admission"
+      ]
+    },
+    {
+      "name": "User never answers: the logger abandons the attempt",
+      "deadline_ticks": 2,
+      "events": [
+        "contact-request",
+        "contact-rejection",
+        "logger-connection-requests",
+        "user-silent",
+        "user-silent",
+        "user-silent",
+        "user-accepts"
+      ]
+    },
+    {
+      "name": "Host declaring a minimal dialog and a conceptual admission",
+      "deadline_ticks": 1,
+      "minimal_dialog": true,
+      "conceptual_admission": true,
+      "events": [
+        "contact-request",
+        "contact-rejection",
+        "logger-connection-requests",
+        "user-accepts",
+        "admission",
+        "logout"
+      ]
+    },
+    {
+      "name": "Failed dialog, admission refused, serving host aborts",
+      "deadline_ticks": 3,
+      "events": [
+        "contact-request",
+        "contact-rejection",
+        "logger-connection-requests",
+        "user-accepts",
+        "dialog-exchange",
+        "dialog-failure",
+        "admission",
+        "abort-serving"
+      ]
+    }
+  ]
+}
