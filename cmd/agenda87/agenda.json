@@ -1,0 +1,89 @@
+{
+  "days": 2,
+  "usable_hours_per_day": 8,
+  "reserved_minutes": 180,
+  "organizations": [
+    "MIT Project MAC",
+    "UCLA",
+    "SRI",
+    "RAND",
+    "UI-CAC",
+    "MITRE",
+    "Harvard",
+    "Lincoln Laboratory",
+    "System Development Corporation",
+    "University of Utah"
+  ],
+  "papers": [
+    {
+      "title": "Graphics on the Multics console: what a network user sees",
+      "organization": "MIT Project MAC",
+      "category": "present or future facilities",
+      "presentation_minutes": 45,
+      "discussion_minutes": 20
+    },
+    {
+      "title": "A first cut at a network graphic protocol, offered to smoke out issues",
+      "organization": "MIT Project MAC",
+      "category": "protocol proposal",
+      "presentation_minutes": 40,
+      "discussion_minutes": 20
+    },
+    {
+      "title": "Display facilities at UCLA and how they will attach to the network",
+      "organization": "UCLA",
+      "category": "present or future facilities",
+      "presentation_minutes": 50,
+      "discussion_minutes": 25
+    },
+    {
+      "title": "The SRI on-line system display: present function, planned function",
+      "organization": "SRI",
+      "category": "present or future facilities",
+      "presentation_minutes": 45,
+      "discussion_minutes": 20
+    },
+    {
+      "title": "A remote plotting service we would like the network to support",
+      "organization": "RAND",
+      "category": "desired facility",
+      "presentation_minutes": 40,
+      "discussion_minutes": 20
+    },
+    {
+      "title": "Historic moments with the PLATO terminals: what broke and what we lived with",
+      "organization": "UI-CAC",
+      "category": "historic moments",
+      "presentation_minutes": 35,
+      "discussion_minutes": 15
+    },
+    {
+      "title": "Device-independent picture descriptions as a protocol layer",
+      "organization": "MITRE",
+      "category": "protocol proposal",
+      "presentation_minutes": 45,
+      "discussion_minutes": 25
+    },
+    {
+      "title": "Two years of cross-host display experiments, and the questions still open",
+      "organization": "Harvard",
+      "category": "historic moments",
+      "presentation_minutes": 30,
+      "discussion_minutes": 15
+    },
+    {
+      "title": "A shared graphical scratchpad the network does not yet offer",
+      "organization": "Lincoln Laboratory",
+      "category": "desired facility",
+      "presentation_minutes": 40,
+      "discussion_minutes": 20
+    },
+    {
+      "title": "Echo, attention and interrupt handling in a graphics protocol",
+      "organization": "UCLA",
+      "category": "protocol proposal",
+      "presentation_minutes": 50,
+      "discussion_minutes": 25
+    }
+  ]
+}

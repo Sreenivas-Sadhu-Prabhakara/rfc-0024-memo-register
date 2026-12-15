@@ -1,0 +1,14 @@
+# Local RFC source cache and batch scaffolding, not part of the published labs.
+.src/
+
+# go build drops a binary named after the command in the repository root.
+/agenda87
+/allocate79
+/cadence85
+/checkout78
+/forms83
+/graphics86
+/icp80
+/index84
+/references81
+/roster82

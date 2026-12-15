@@ -1,0 +1,72 @@
+{
+  "subject_areas": [
+    "data communications",
+    "communications theory"
+  ],
+  "invited_sites": [
+    "Site A",
+    "Site B",
+    "Site C",
+    "Site D",
+    "Site E"
+  ],
+  "contributions": [
+    {
+      "site": "Site A",
+      "liaison": "Technical Liaison Contact, Site A",
+      "entries": [
+        {
+          "title": "Error control on packet-switched links",
+          "author": "J. Hale",
+          "year": 1969,
+          "subject_area": "data communications",
+          "identifier": "CAC-TR-11"
+        },
+        {
+          "title": "A survey of channel capacity bounds",
+          "author": "M. Ferris",
+          "year": 1968,
+          "subject_area": "communications theory"
+        }
+      ]
+    },
+    {
+      "site": "Site B",
+      "liaison": "Technical Liaison Contact, Site B",
+      "entries": [
+        {
+          "title": "  Error Control On   Packet-Switched Links ",
+          "author": "J. Hale",
+          "year": 1969,
+          "subject_area": "Data Communications",
+          "identifier": "reprint, no number"
+        },
+        {
+          "title": "Line disciplines for terminal concentrators",
+          "author": "P. Varga",
+          "year": 1970,
+          "subject_area": "data communications"
+        }
+      ]
+    },
+    {
+      "site": "Site C",
+      "liaison": "Technical Liaison Contact, Site C",
+      "entries": [
+        {
+          "title": "Noise and coding on leased telephone circuits",
+          "author": "S. Idowu",
+          "year": 1966,
+          "subject_area": "communications theory",
+          "identifier": "ERL-66-4"
+        },
+        {
+          "title": "Time-sharing executive design notes",
+          "author": "L. Boateng",
+          "year": 1967,
+          "subject_area": "operating systems"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "policy": {
+    "as_of": "1971-01-15",
+    "interval_months": 3,
+    "tolerance_days": 7,
+    "rsvp_lead_days": 17,
+    "project_count": 5,
+    "conference_anchors": [
+      {
+        "name": "Spring Joint Computer Conference 1971",
+        "host": "Atlantic City",
+        "start": "1971-05-18",
+        "end": "1971-05-20"
+      },
+      {
+        "name": "Fall Joint Computer Conference 1971",
+        "host": "Las Vegas",
+        "start": "1971-11-16",
+        "end": "1971-11-18"
+      },
+      {
+        "name": "Spring Joint Computer Conference 1972",
+        "host": "Atlantic City",
+        "start": "1972-05-16",
+        "end": "1972-05-18"
+      }
+    ],
+    "candidate_sites": [
+      {
+        "name": "University of California, Los Angeles",
+        "last_hosted": "1970-03-16"
+      },
+      {
+        "name": "Stanford Research Institute",
+        "last_hosted": "1970-08-17"
+      },
+      {
+        "name": "Bolt Beranek and Newman",
+        "last_hosted": "1969-12-08"
+      },
+      {
+        "name": "University of Utah",
+        "last_hosted": "1969-06-10"
+      },
+      {
+        "name": "University of Illinois"
+      },
+      {
+        "name": "Massachusetts Institute of Technology"
+      }
+    ]
+  },
+  "meetings": [
+    {
+      "name": "Houston general meeting",
+      "host": "Fall Joint Computer Conference, Houston",
+      "start": "1970-11-17",
+      "end": "1970-11-19"
+    },
+    {
+      "name": "Illini Union general meeting",
+      "host": "University of Illinois",
+      "start": "1971-02-17",
+      "end": "1971-02-19"
+    }
+  ]
+}

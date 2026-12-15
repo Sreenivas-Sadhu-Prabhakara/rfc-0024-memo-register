@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 78 · Cross-site NCP checkout register</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}</style>
+<h1>RFC 78 · Cross-site NCP checkout register</h1>
+<p>In RFC 78, Harslem, Heafner and White reported that UCSB and RAND had driven each other's consoles to check their Network Control Programs against the Document #1 protocol. Both NCPs responded as specified. The few problems found were not in an NCP at all: they were in RAND's Network Services Program, the layer that joins its video graphics consoles to the NCP, and they concerned data format conversion and how status information was displayed to a person. Both sites offered to help other sites verify their NCPs, and planned further exercises in data reconfiguration and file transmission.</p>
+<p>This page keeps that distinction on the record. It is a checkout register: who validated with whom, against which protocol document, what the outcome was, and every defect filed against the component it belongs to, so an NSP fault is never charged to an NCP. It also shows which named sites have never been paired, which is the gap RFC 78's offer was meant to close. It is an administrative register, not a protocol implementation: nothing here speaks NCP, opens a connection or inspects a real host.</p>
+<p>Sites named: 4 · Exercises: 4 · NCP conformed in: 3 · Validated pairs: 3 · Untested pairs: 3 · Defects recorded: 5</p>
+<article><h2>RAND / UCSB</h2>
+<p>Validated against: Document #1 · NCP verdict: conformed, no NCP defect recorded</p>
+<p>Reported outcome: Console-to-console validation; both NCPs responded as specified.</p>
+<p>Defects by component — NCP: 0 · NSP: 2 · other: 0</p>
+<table><thead><tr><th>Defect</th><th>Component</th><th>Category</th></tr></thead><tbody>
+<tr><td>NSP mishandled data format conversion for console input</td><td>nsp</td><td>data format conversion</td></tr><tr><td>Status information display confused the console operator</td><td>nsp</td><td>human factors</td></tr></tbody></table></article><article><h2>RAND / SRI</h2>
+<p>Validated against: Document #1 · NCP verdict: did not conform, 1 NCP defect(s) recorded</p>
+<p>Reported outcome: Connection established; one NCP control command handled out of specification.</p>
+<p>Defects by component — NCP: 1 · NSP: 0 · other: 1</p>
+<table><thead><tr><th>Defect</th><th>Component</th><th>Category</th></tr></thead><tbody>
+<tr><td>NCP accepted a control command with a reserved opcode</td><td>ncp</td><td>protocol conformance</td></tr><tr><td>Operator log lacked the socket numbers needed to trace the failure</td><td>other</td><td>human factors</td></tr></tbody></table></article><article><h2>UCLA / UCSB</h2>
+<p>Validated against: Document #1 · NCP verdict: conformed, no NCP defect recorded</p>
+<p>Reported outcome: Clean run; no defects observed on either side.</p>
+<p>Defects by component — NCP: 0 · NSP: 0 · other: 0</p>
+<p>No defects recorded for this exercise.</p></article><article><h2>RAND / UCSB</h2>
+<p>Validated against: Data reconfiguration exercise · NCP verdict: conformed, no NCP defect recorded</p>
+<p>Reported outcome: Planned follow-up exercise; NCPs conformed, reconfiguration service incomplete.</p>
+<p>Defects by component — NCP: 0 · NSP: 0 · other: 1</p>
+<table><thead><tr><th>Defect</th><th>Component</th><th>Category</th></tr></thead><tbody>
+<tr><td>Reconfiguration service rejected a declared record descriptor</td><td>other</td><td>data format conversion</td></tr></tbody></table></article>
+<h2>Pair coverage</h2>
+<table><thead><tr><th>Site pair</th><th>State</th></tr></thead><tbody>
+<tr><td>RAND / SRI</td><td>validated</td></tr><tr><td>RAND / UCSB</td><td>validated</td></tr><tr><td>UCLA / UCSB</td><td>validated</td></tr>
+<tr><td>RAND / UCLA</td><td>untested</td></tr><tr><td>SRI / UCLA</td><td>untested</td></tr><tr><td>SRI / UCSB</td><td>untested</td></tr></tbody></table>
+<p>An untested row means only that this input records no exercise between those two sites. It is not a claim that either NCP is faulty.</p>
+<h2>Defects by component</h2>
+<table><thead><tr><th>Component</th><th>Defects</th></tr></thead><tbody>
+<tr><td>ncp</td><td>1</td></tr><tr><td>nsp</td><td>2</td></tr><tr><td>other</td><td>2</td></tr></tbody></table>
+<h2>Defects by category</h2>
+<table><thead><tr><th>Category</th><th>Defects</th></tr></thead><tbody>
+<tr><td>data format conversion</td><td>2</td></tr><tr><td>human factors</td><td>2</td></tr><tr><td>protocol conformance</td><td>1</td></tr></tbody></table>
+<p>Component and category labels are supplied by whoever files the record. Nothing is authenticated, no test is executed and no host is contacted; the register trusts its input and only arranges it. Pair names are unordered, so an exercise entered as A with B aggregates identically to B with A.</p>
+<p>RFC 78 is a one-page status note from 1970. This register is an educational model of the bookkeeping such checkouts need, not historical compliance with Document #1, a reconstruction of what UCSB and RAND actually logged, or a production conformance-test suite.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc78.txt">Official RFC 78</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Source, tests and instructions</a></p></html>

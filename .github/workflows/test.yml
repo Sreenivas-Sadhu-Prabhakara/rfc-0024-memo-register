@@ -36,4 +36,13 @@ jobs:
       - run: go run ./cmd/release45 -html < cmd/release45/plan.json | diff -u docs/rfc45/index.html -
       - run: go run ./cmd/queue46 -html < cmd/queue46/traces.json | diff -u docs/rfc46/index.html -
       - run: go run ./cmd/burst47 -html < cmd/burst47/traces.json | diff -u docs/rfc47/index.html -
-
+      - run: go run ./cmd/checkout78 -html < cmd/checkout78/exercises.json | diff -u docs/rfc78/index.html -
+      - run: go run ./cmd/allocate79 -html < cmd/allocate79/traces.json | diff -u docs/rfc79/index.html -
+      - run: go run ./cmd/icp80 -html < cmd/icp80/traces.json | diff -u docs/rfc80/index.html -
+      - run: go run ./cmd/references81 -html < cmd/references81/requests.json | diff -u docs/rfc81/index.html -
+      - run: go run ./cmd/roster82 -html < cmd/roster82/roster.json | diff -u docs/rfc82/index.html -
+      - run: go run ./cmd/forms83 -html < cmd/forms83/forms.json | diff -u docs/rfc83/index.html -
+      - run: go run ./cmd/index84 -html < cmd/index84/entries.json | diff -u docs/rfc84/index.html -
+      - run: go run ./cmd/cadence85 -html < cmd/cadence85/meetings.json | diff -u docs/rfc85/index.html -
+      - run: go run ./cmd/graphics86 -html < cmd/graphics86/stream.json | diff -u docs/rfc86/index.html -
+      - run: go run ./cmd/agenda87 -html < cmd/agenda87/agenda.json | diff -u docs/rfc87/index.html -

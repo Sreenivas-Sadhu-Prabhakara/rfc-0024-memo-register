@@ -1,0 +1,60 @@
+{
+  "exercises": [
+    {
+      "site_a": "UCSB",
+      "site_b": "RAND",
+      "document": "Document #1",
+      "outcome": "Console-to-console validation; both NCPs responded as specified.",
+      "defects": [
+        {
+          "summary": "NSP mishandled data format conversion for console input",
+          "component": "nsp",
+          "category": "data format conversion"
+        },
+        {
+          "summary": "Status information display confused the console operator",
+          "component": "nsp",
+          "category": "human factors"
+        }
+      ]
+    },
+    {
+      "site_a": "RAND",
+      "site_b": "SRI",
+      "document": "Document #1",
+      "outcome": "Connection established; one NCP control command handled out of specification.",
+      "defects": [
+        {
+          "summary": "NCP accepted a control command with a reserved opcode",
+          "component": "ncp",
+          "category": "protocol conformance"
+        },
+        {
+          "summary": "Operator log lacked the socket numbers needed to trace the failure",
+          "component": "other",
+          "category": "human factors"
+        }
+      ]
+    },
+    {
+      "site_a": "UCLA",
+      "site_b": "UCSB",
+      "document": "Document #1",
+      "outcome": "Clean run; no defects observed on either side.",
+      "defects": []
+    },
+    {
+      "site_a": "UCSB",
+      "site_b": "RAND",
+      "document": "Data reconfiguration exercise",
+      "outcome": "Planned follow-up exercise; NCPs conformed, reconfiguration service incomplete.",
+      "defects": [
+        {
+          "summary": "Reconfiguration service rejected a declared record descriptor",
+          "component": "other",
+          "category": "data format conversion"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "traces": [
+    {
+      "name": "Restatement of RFC 66, call to the logger",
+      "variant": "rfc66-restated",
+      "us": 256,
+      "serv": 0,
+      "ss": 1024,
+      "messages": ["RTS", "STR", "ALL", "SS", "CLS", "STR", "RTS", "STR", "RTS"]
+    },
+    {
+      "name": "RFC 80 variant, named service process",
+      "variant": "rfc80-variant",
+      "us": 300,
+      "serv": 5,
+      "ss": 2048,
+      "messages": ["RTS", "STR", "CLS", "STR", "RTS", "STR", "RTS"]
+    },
+    {
+      "name": "Variant with an odd server socket",
+      "variant": "rfc80-variant",
+      "us": 300,
+      "serv": 5,
+      "ss": 2049,
+      "messages": ["RTS", "STR", "CLS", "STR", "RTS", "STR", "RTS"]
+    },
+    {
+      "name": "Restatement with ALL before the connection is established",
+      "variant": "rfc66-restated",
+      "us": 256,
+      "serv": 0,
+      "ss": 1024,
+      "messages": ["RTS", "ALL", "STR", "SS", "CLS", "STR", "RTS", "STR", "RTS"]
+    }
+  ]
+}

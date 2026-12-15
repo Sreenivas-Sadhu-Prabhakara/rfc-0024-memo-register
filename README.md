@@ -150,3 +150,62 @@ Covered RFC 47; next RFC 48. [Go source, tests and run instructions](cmd/burst47
 
 Educational slotted FIFO model comparing burst shape, spare buffer capacity, overflow and served-message wait ticks. Drop-on-full, service-before-arrival order and all timing choices are teaching conventions, not IMP/RFNM emulation or production recommendations. Source is MIT-licensed; hosting is static. Standalone repository creation remains pending: the connector lacks a creation operation and the CLI is signed out.
 
+## RFC 78 — NCP checkout register
+
+Covered RFC 78; next RFC 79. [Go source, tests and run instructions](cmd/checkout78/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc78/).
+
+Educational cross-site register of NCP validation exercises: records which site pairs validated against a named protocol document, keeps RFC 78's distinction between an NCP defect and an NSP defect intact, and reports which pairs remain untested. An administrative register, not an NCP implementation. Source is MIT-licensed; hosting is static.
+
+## RFC 79 — Allocate-before-open rule checker
+
+Covered RFC 79; next RFC 80. [Go source, tests and run instructions](cmd/allocate79/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc79/).
+
+Educational connection-state checker for the conflict RFC 79 reports: an ALL sent before a connection is open violates Protocol Document 1, which is what the RFC 66 logger ordering does. Only the subset of the state machine RFC 79 discusses is modelled; what opens a connection is a stated teaching convention. Source is MIT-licensed; hosting is static.
+
+## RFC 80 — ICP socket assignment validator
+
+Covered RFC 80; next RFC 81. [Go source, tests and run instructions](cmd/icp80/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc80/).
+
+Educational validator for the Initial Connection Protocol restatement and its shorter variant: checks that SS is an even 32-bit number, that the reserved (SS, SS+1) and (US, US+1) pairs do not collide, that SERV=0 is the logger special case, and that no ALL precedes establishment. RFC 80 was obsoleted by RFC 123; no NCP is implemented. Source is MIT-licensed; hosting is static.
+
+## RFC 81 — Reference request intake register
+
+Covered RFC 81; next RFC 82. [Go source, tests and run instructions](cmd/references81/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc81/).
+
+Educational intake register for a call for references: assigns entries to declared subject areas or flags them out of scope, reports references sent by more than one site, and names invited sites that never replied. RFC 81 specifies no protocol; the sample entries are illustrative, not a record of what was received. Source is MIT-licensed; hosting is static.
+
+## RFC 82 — Meeting attendance register
+
+Covered RFC 82; next RFC 83. [Go source, tests and run instructions](cmd/roster82/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc82/).
+
+Educational multi-session attendance register reporting per-session headcount and organizations, continuity of representation across sessions, and data-quality findings. RFC 82 prints only one roster, so the other two sessions are reconstructed from who is shown speaking and are a floor, not a count. Source is MIT-licensed; hosting is static.
+
+## RFC 83 — Form Machine rule interpreter
+
+Covered RFC 83; next RFC 84. [Go source, tests and run instructions](cmd/forms83/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc83/).
+
+Educational implementation of RFC 83's Form Machine control loop: success returns control to the highest-priority rule, failure drops exactly one level, and the form ends when the lowest-priority rule fails, the output fills, or a step guard fires. Only a scoped subset of the term grammar is implemented; the step guard is a teaching addition, not in the RFC. Source is MIT-licensed; hosting is static.
+
+## RFC 84 — Catalogue integrity auditor
+
+Covered RFC 84; next RFC 85. [Go source, tests and run instructions](cmd/index84/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc84/).
+
+Educational index auditor over the whole printed RFC 84 catalogue, 78 entries across a declared range of 1 to 80: finds gaps, repeated numbers, out-of-range numbers and NIC accession numbers claimed twice. RFC 14 and RFC 26 are printed as never issued and surface as the only gaps. The date check is a neighbour heuristic and double-flags one inversion. Source is MIT-licensed; hosting is static.
+
+## RFC 85 — Meeting cadence planner
+
+Covered RFC 85; next RFC 86. [Go source, tests and run instructions](cmd/cadence85/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc85/).
+
+Educational scheduler for RFC 85's policy: projects meetings at a target interval, snaps Spring and Fall slots to supplied conference anchors while reporting drift, derives RSVP deadlines, and spreads hosting to the least-recent host. The as-of date is an input, never the system clock, so results are reproducible. Source is MIT-licensed; hosting is static.
+
+## RFC 86 — Network graphics stream decoder
+
+Covered RFC 86; next RFC 87. [Go source, tests and run instructions](cmd/graphics86/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc86/).
+
+Educational decoder for the NGDS stream RFC 86 proposes: Erase and Replace commands in prefix form, the five display item types, chief list zero, and positions as unsigned 16-bit screen fractions. Reports structure and rejects malformed input; it does not execute the display list and draws nothing. Source is MIT-licensed; hosting is static.
+
+## RFC 87 — Graphics meeting agenda planner
+
+Covered RFC 87; next RFC 88. [Go source, tests and run instructions](cmd/agenda87/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc87/).
+
+Educational agenda planner for the April network graphics meeting: packs working papers into two full days in submission order, protects the three-hour open-discussion block at the end of the final day, and names represented organizations that submitted nothing. Packing is in-order, not optimal. Source is MIT-licensed; hosting is static.

@@ -1,0 +1,40 @@
+{
+  "traces": [
+    {
+      "name": "RFC 66 as diagrammed: ALL immediately after the request",
+      "commands": [
+        "RTS",
+        "ALL",
+        "STR",
+        "CLS"
+      ]
+    },
+    {
+      "name": "Document 1 ordering: ALL only once open",
+      "commands": [
+        "RTS",
+        "STR",
+        "ALL",
+        "ALL",
+        "CLS"
+      ]
+    },
+    {
+      "name": "Allocate after close",
+      "commands": [
+        "STR",
+        "RTS",
+        "ALL",
+        "CLS",
+        "ALL"
+      ]
+    },
+    {
+      "name": "Allocate with no connection at all",
+      "commands": [
+        "ALL",
+        "CLS"
+      ]
+    }
+  ]
+}

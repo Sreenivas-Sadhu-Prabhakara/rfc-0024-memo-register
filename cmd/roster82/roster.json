@@ -1,0 +1,66 @@
+{
+  "sessions": [
+    {
+      "name": "Monday 16 November 1970, 8:05 PM (roster as printed)",
+      "attendees": [
+        { "person": "Dick Benjamin", "organization": "MITRE" },
+        { "person": "Jack Bouknight", "organization": "UI-CAC" },
+        { "person": "Al Cocanower", "organization": "MIRUT" },
+        { "person": "Steve Crocker", "organization": "UCLA" },
+        { "person": "Dough Engelbart", "organization": "SRI" },
+        { "person": "Richard Greenblatt", "organization": "MIT-MAC" },
+        { "person": "Eric Harslem", "organization": "RAND" },
+        { "person": "Frank Heart", "organization": "BBN" },
+        { "person": "Allen Joseph", "organization": "ORNL (Oak Ridge)" },
+        { "person": "Peggy Karp", "organization": "MITRE" },
+        { "person": "William B. Kehl", "organization": "UCLA" },
+        { "person": "Bob Long", "organization": "SDC" },
+        { "person": "Jim Madden", "organization": "UI-CAC" },
+        { "person": "Bob Metcalfe", "organization": "MIT-MAC" },
+        { "person": "Edwin Meyer", "organization": "MIT-MAC" },
+        { "person": "Ari Ollikainen", "organization": "UCLA" },
+        { "person": "Tom O'Sullivan", "organization": "Raytheon" },
+        { "person": "Jon Postel", "organization": "UCLA" },
+        { "person": "Chris Reeve", "organization": "MIT-MAC" },
+        { "person": "Tjaart Schipper", "organization": "UCAL-CCN" },
+        { "person": "Michael S. Sher", "organization": "UI-CAC" },
+        { "person": "Bob Sundberg", "organization": "Harvard" },
+        { "person": "Hal van Zoeren", "organization": "CMU" },
+        { "person": "Albert Vezza", "organization": "MIT-MAC" },
+        { "person": "Alfred H. Vorhaus", "organization": "MITRE" },
+        { "person": "Clark Weissman", "organization": "SDC" }
+      ]
+    },
+    {
+      "name": "Tuesday 17 November 1970, 9:15 AM (no roster printed; speakers only)",
+      "attendees": [
+        { "person": "Steve Crocker", "organization": "UCLA" },
+        { "person": "Dough Engelbart", "organization": "SRI" },
+        { "person": "Edwin Meyer", "organization": "MIT-MAC" },
+        { "person": "Frank Heart", "organization": "BBN" },
+        { "person": "Jon Postel", "organization": "UCLA" },
+        { "person": "Bob Sundberg", "organization": "HARVARD" },
+        { "person": "Tom O'Sullivan", "organization": "Raytheon" },
+        { "person": "Hal Van Zoeren", "organization": "CMU" },
+        { "person": "Albert Vezza", "organization": "MIT-MAC" },
+        { "person": "Bob Long", "organization": "SDC" },
+        { "person": "Eric Harslem", "organization": "RAND" }
+      ]
+    },
+    {
+      "name": "Wednesday 18 November 1970, 8:20 PM (no roster printed; speakers only)",
+      "attendees": [
+        { "person": "Steve Crocker", "organization": "UCLA" },
+        { "person": "Edwin Meyer", "organization": "MIT-MAC" },
+        { "person": "Albert Vezza", "organization": "MIT-MAC" },
+        { "person": "Eric Harslem", "organization": "RAND" },
+        { "person": "Peggy Karp", "organization": "MITRE" },
+        { "person": "Frank Heart", "organization": "BBN" },
+        { "person": "Jon Postel", "organization": "UCLA" },
+        { "person": "Hal Van Zoeren", "organization": "CMU" },
+        { "person": "Dough Engelbart", "organization": "SRI" },
+        { "person": "Tom O'Sullivan", "organization": "Raytheon" }
+      ]
+    }
+  ]
+}

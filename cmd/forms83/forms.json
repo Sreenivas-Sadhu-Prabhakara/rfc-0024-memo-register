@@ -1,0 +1,116 @@
+{
+  "forms": [
+    {
+      "name": "Literal insertion until the lowest rule fails",
+      "input": "ABCDEF",
+      "output_size": 20,
+      "rules": [
+        {
+          "left": [
+            {
+              "name": "a",
+              "type": "A",
+              "count": 2
+            }
+          ],
+          "right": [
+            {
+              "copy": "a"
+            },
+            {
+              "type": "A",
+              "count": 1,
+              "literal": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Priority returns to R1 after every success",
+      "input": "FxFy",
+      "output_size": 16,
+      "rules": [
+        {
+          "left": [
+            {
+              "type": "X",
+              "count": 1,
+              "literal": "F"
+            }
+          ],
+          "right": [
+            {
+              "type": "A",
+              "count": 1,
+              "literal": "!"
+            }
+          ]
+        },
+        {
+          "left": [
+            {
+              "name": "a",
+              "type": "A",
+              "count": 1
+            }
+          ],
+          "right": [
+            {
+              "copy": "a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A rule fills the output area",
+      "input": "abcd",
+      "output_size": 5,
+      "rules": [
+        {
+          "left": [
+            {
+              "name": "a",
+              "type": "A",
+              "count": 1
+            }
+          ],
+          "right": [
+            {
+              "copy": "a"
+            },
+            {
+              "copy": "a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Deletion discards a binary prefix",
+      "input": "1010FF",
+      "output_size": 12,
+      "rules": [
+        {
+          "left": [
+            {
+              "type": "B",
+              "count": 3
+            },
+            {
+              "name": "a",
+              "type": "X",
+              "count": 2
+            }
+          ],
+          "right": [
+            {
+              "copy": "a"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
