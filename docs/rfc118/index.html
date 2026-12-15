@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 118 &middot; Facility documentation completeness</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}.gap{color:#8a2a16}</style>
+<h1>RFC 118 &middot; Facility documentation completeness</h1>
+<p>In April 1971 Richard Watson asked every site offering a service to the Network to publish a <em>functional document</em> for it, in the sense RFC 115 had just defined. Two classes of information had to be in it. First, what a system programmer needs to open a connection: all of it, including connection socket numbers, message formats and character set information. That part could be written out in full or supplied by reference to a protocol document shared by several facilities &mdash; a reference is compliance, not a gap. Second, what a user needs to reach and use the facility, in three types: (a) what is unique to Network users, (b) what Network users and the server site's own users share, and (c) what is unique to one Network user site. Type (c) the <em>user site</em> writes, from what the server site hands it; the stock example is the keying conventions needed to send a particular code. The document also had to say how to get help, while charge numbers and other administrative access details went to a separate guide BBN was collecting.</p>
+<p>The last line of the note is the one that catches documents out. Even where nothing about the facility differs for a Network user, the document must <strong>say so explicitly</strong>. Silence is not the same answer as &ldquo;there is nothing special here&rdquo;: a reader cannot tell a deliberate none from an omission, and has to write and wait for a reply to find out. This checker therefore keeps three states apart &mdash; present, present by reference, and missing &mdash; and treats a document that never raises the question as failing it.</p>
+<p>Required elements: <code>connection socket numbers</code>, <code>message formats</code>, <code>character set information</code>, <code>user information type (a)</code>, <code>user information type (b)</code>, <code>user information type (c)</code>, <code>instructions for help</code>.</p>
+<article><h2>Remote job entry and output retrieval</h2>
+<p>Server site: University of California, Santa Barbara &middot; Completeness 6/7 (86%)</p>
+<table><tbody>
+<tr><th scope="row">Present in full</th><td>connection socket numbers, message formats, character set information, user information type (a), user information type (b), instructions for help</td></tr>
+<tr><th scope="row">Present by reference</th><td>&mdash;</td></tr>
+<tr><th scope="row">Missing</th><td>&mdash;</td></tr>
+<tr><th scope="row">Awaiting the user site</th><td>user information type (c)<br>type (c) is the user site&#39;s responsibility to prepare from what the server site supplies; its absence from the server document is not a server omission</td></tr>
+<tr><th scope="row">Special Network-user conventions</th><td>documents conventions unique to Network users</td></tr>
+</tbody></table></article>
+<article><h2>On-line system</h2>
+<p>Server site: University of California, Santa Barbara &middot; Completeness 7/7 (100%)</p>
+<table><tbody>
+<tr><th scope="row">Present in full</th><td>user information type (a), user information type (b), user information type (c), instructions for help</td></tr>
+<tr><th scope="row">Present by reference</th><td>connection socket numbers &rarr; RFC 74, NIC (5417)<br>message formats &rarr; RFC 74, NIC (5417)<br>character set information &rarr; RFC 74, NIC (5417)<br></td></tr>
+<tr><th scope="row">Missing</th><td>&mdash;</td></tr>
+<tr><th scope="row">Awaiting the user site</th><td>&mdash;</td></tr>
+<tr><th scope="row">Special Network-user conventions</th><td>documents conventions unique to Network users</td></tr>
+</tbody></table></article>
+<article><h2>Logger service</h2>
+<p>Server site: Stanford Research Institute, Augmentation Research Center &middot; Completeness 5/7 (71%)</p>
+<table><tbody>
+<tr><th scope="row">Present in full</th><td>message formats, user information type (b), user information type (c), instructions for help</td></tr>
+<tr><th scope="row">Present by reference</th><td>connection socket numbers &rarr; Common host-host protocol document <span class="gap">(no such document supplied)</span><br></td></tr>
+<tr><th scope="row">Missing</th><td><span class="gap">character set information</span>, <span class="gap">user information type (a)</span></td></tr>
+<tr><th scope="row">Awaiting the user site</th><td>&mdash;</td></tr>
+<tr><th scope="row">Special Network-user conventions</th><td>explicitly states there are no special conventions for a Network user</td></tr>
+</tbody></table></article>
+<article><h2>Batch service</h2>
+<p>Server site: University of California, Los Angeles, Network Measurement Center &middot; Completeness 5/7 (71%)</p>
+<table><tbody>
+<tr><th scope="row">Present in full</th><td>connection socket numbers, message formats, user information type (a), user information type (b), user information type (c)</td></tr>
+<tr><th scope="row">Present by reference</th><td>&mdash;</td></tr>
+<tr><th scope="row">Missing</th><td><span class="gap">character set information</span>, <span class="gap">instructions for help</span></td></tr>
+<tr><th scope="row">Awaiting the user site</th><td>&mdash;</td></tr>
+<tr><th scope="row">Special Network-user conventions</th><td><span class="gap">silent on special Network-user conventions; RFC 118 asks that the absence of any be stated explicitly</span></td></tr>
+</tbody></table></article>
+<article><h2>Interactive terminal service</h2>
+<p>Server site: University of Utah &middot; Completeness 5/7 (71%)</p>
+<table><tbody>
+<tr><th scope="row">Present in full</th><td>connection socket numbers, character set information, user information type (a), user information type (b), user information type (c)</td></tr>
+<tr><th scope="row">Present by reference</th><td>&mdash;</td></tr>
+<tr><th scope="row">Missing</th><td><span class="gap">message formats</span>, <span class="gap">instructions for help</span></td></tr>
+<tr><th scope="row">Awaiting the user site</th><td>&mdash;</td></tr>
+<tr><th scope="row">Special Network-user conventions</th><td>explicitly states there are no special conventions for a Network user</td></tr>
+</tbody></table></article>
+
+<h2>Across the facilities</h2>
+<table><thead><tr><th scope="col">Element</th><th scope="col">Facilities missing it</th></tr></thead><tbody>
+<tr><td>character set information</td><td>2</td></tr><tr><td>instructions for help</td><td>2</td></tr><tr><td>message formats</td><td>1</td></tr><tr><td>user information type (a)</td><td>1</td></tr>
+</tbody></table>
+<p>Most often missing is listed first; equal counts are ordered by element name. Type (c) gaps are counted separately, below, because they are the user site's work.</p>
+<p><strong>Dangling references:</strong> Logger service points connection socket numbers at &ldquo;Common host-host protocol document&rdquo;, which is not among the documents supplied.<br></p>
+<p><strong>Silent on special Network-user conventions:</strong> Batch service.</p>
+<p><strong>Awaiting a user site type (c) write-up:</strong> Remote job entry and output retrieval.</p>
+<p>The checker judges presence, never quality: it cannot tell a correct socket number from a wrong one, nor a current message format from a stale one. A facility can score 100% and still be useless. RFC 118 is a historical recommendation about documentation practice, not a production protocol recommendation, and the facilities listed here are a teaching set, part transcribed and part constructed.</p>
+<p><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

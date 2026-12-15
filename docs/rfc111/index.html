@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 111 &middot; Implementation schedule tracker</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 111 &middot; Implementation schedule tracker</h1>
+<p>On 31 March 1971 Steve Crocker of UCLA wrote two pages headed <em>Pressure from the Chairman</em>. It is time, he said, to set serious schedules for the implementation of NCPs and Telnets. Every Network Liaison Contact was made responsible for preparing a schedule and informing <strong>John Heafner of Rand</strong>, who had agreed to monitor each site's progress and test its implementation &mdash; and who was thereby made responsible for prodding Host teams for the requisite schedule, software and documentation, for testing the advertised implementations, and for probing the reasons for unseemly delays. The note demands dates for seven things: an NCP per Document #1 as modified by RFC 107, a user-Telnet, a server-Telnet, documentation of how to connect and log in, documentation of how to get job numbers and passwords, documentation of the services on offer, and regular operation at advertised hours.</p>
+<p>This tracker is the register the monitor would have kept. For each site it shows which of the seven have filed dates, <strong>which are missing entirely</strong> &mdash; the headline, since the note exists to extract schedules from sites that have not filed one &mdash; the latest date filed, and any date already behind the as-of date, which is a <strong>missed commitment rather than a plan</strong>. For each deliverable it shows how many sites have filed, the earliest and latest dates, and who has yet to file. It ends with a <strong>chase list</strong>: who to prod, and why, with the liaison to prod.</p>
+<p><strong>A quirk of the published list:</strong> RFC 111 letters its final item &#34;(e)&#34; a second time rather than &#34;(g)&#34;, so two of the seven items carry the label (e). The letters are reproduced as published; each deliverable also carries a stable key, and the tracker keys every filing by that, never by letter.</p>
+<p>Every date comes from the scenario's <code>as_of</code> and <code>target</code> fields, never from the clock, so this page is stable. <strong>The dates below are illustrative.</strong> RFC 111 asks for schedules and publishes none, so every row here is constructed to exercise the tracker; none of it is history.</p>
+<p>As of <strong>1971-04-15</strong>, against the chairman's target of <strong>1971-09-01</strong>: 2 of 6 sites complete &middot; 1 with nothing filed &middot; 2 missed commitments &middot; 1 site with questionable ordering &middot; 4 on the chase list.</p>
+
+<article><h2>The seven deliverables</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Letter as published</th><th scope="col">Item</th><th scope="col">Filed</th><th scope="col">Earliest</th><th scope="col">Latest</th><th scope="col">Yet to file</th></tr></thead><tbody>
+<tr><td><code>ncp</code></td><td>(a)</td><td>implementation of an NCP according to Document #1 as modified by RFC 107</td><td>5 of 6</td><td>1971-02-15</td><td>1971-06-01</td><td>MIT-MULTICS</td></tr>
+<tr><td><code>user_telnet</code></td><td>(b)</td><td>implementation of a user-Telnet enabling local users to login to foreign Hosts</td><td>5 of 6</td><td>1971-03-29</td><td>1971-05-24</td><td>MIT-MULTICS</td></tr>
+<tr><td><code>server_telnet</code></td><td>(c)</td><td>implementation of a server-Telnet enabling foreign users to login on your Host</td><td>4 of 6</td><td>1971-05-17</td><td>1971-07-19</td><td>UTAH, MIT-MULTICS</td></tr>
+<tr><td><code>connecting_doc</code></td><td>(d)</td><td>documentation of the mechanism for connecting to and logging in to your Host</td><td>4 of 6</td><td>1971-05-24</td><td>1971-07-12</td><td>MIT-MULTICS, RAND</td></tr>
+<tr><td><code>accounts_doc</code></td><td>(e)</td><td>documentation of the mechanism for obtaining job numbers, passwords, etc. to your Host</td><td>3 of 6</td><td>1971-05-24</td><td>1971-07-05</td><td>UTAH, MIT-MULTICS, RAND</td></tr>
+<tr><td><code>services_doc</code></td><td>(f)</td><td>documentation of the services available on your Host</td><td>3 of 6</td><td>1971-06-07</td><td>1971-08-16</td><td>SRI-ARC, UTAH, MIT-MULTICS</td></tr>
+<tr><td><code>regular_operation</code></td><td>(e) as published, the seventh item</td><td>regular operation at advertised hours</td><td>3 of 6</td><td>1971-06-21</td><td>1971-11-01</td><td>SRI-ARC, UTAH, MIT-MULTICS</td></tr>
+</tbody></table></article>
+
+<article><h2>Sites</h2>
+<table><thead><tr><th scope="col">Site</th><th scope="col">Liaison</th><th scope="col">Filed</th><th scope="col">Missing</th><th scope="col">Latest filed</th><th scope="col">Findings</th></tr></thead><tbody>
+<tr><td>UCLA-NMC</td><td>UCLA network liaison contact</td><td>7 of 7 &mdash; complete</td><td>&mdash; none</td><td>1971-06-21</td><td>&mdash;</td></tr>
+<tr><td>SRI-ARC</td><td>SRI-ARC network liaison contact</td><td>5 of 7</td><td>services_doc, regular_operation</td><td>1971-06-14</td><td>&mdash;</td></tr>
+<tr><td>UCSB</td><td>UCSB network liaison contact</td><td>7 of 7 &mdash; complete</td><td>&mdash; none</td><td>1971-08-02</td><td>Questionable ordering: user_telnet is dated 1971-05-03, before the NCP date 1971-06-01, though user_telnet depends on the NCP<br></td></tr>
+<tr><td>UTAH</td><td>Utah network liaison contact</td><td>3 of 7</td><td>server_telnet, accounts_doc, services_doc, regular_operation</td><td>1971-07-12</td><td><strong>Missed:</strong> ncp dated 1971-02-15<br><strong>Missed:</strong> user_telnet dated 1971-03-29<br></td></tr>
+<tr><td>MIT-MULTICS</td><td>MIT-Multics network liaison contact</td><td>0 of 7 &mdash; no schedule filed</td><td>ncp, user_telnet, server_telnet, connecting_doc, accounts_doc, services_doc, regular_operation</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>RAND</td><td>RAND network liaison contact</td><td>5 of 7</td><td>connecting_doc, accounts_doc</td><td>1971-11-01</td><td>Beyond target: regular_operation dated 1971-11-01<br></td></tr>
+</tbody></table>
+<p>A filed date equal to the as-of date counts as due that day, not missed. A date strictly before it is a missed commitment.</p></article>
+
+<article><h2>Chase list for the monitor</h2>
+<p>RFC 111 makes prodding Host teams somebody's job. These are the sites with unfiled deliverables or commitments already past, with the liaison to contact.</p>
+<table><thead><tr><th scope="col">Site</th><th scope="col">Liaison</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>SRI-ARC</td><td>SRI-ARC network liaison contact</td><td>2 deliverable(s) unfiled: services_doc, regular_operation<br></td></tr>
+<tr><td>UTAH</td><td>Utah network liaison contact</td><td>4 deliverable(s) unfiled: server_telnet, accounts_doc, services_doc, regular_operation<br>2 commitment(s) already past as of 1971-04-15: ncp 1971-02-15, user_telnet 1971-03-29<br></td></tr>
+<tr><td>MIT-MULTICS</td><td>MIT-Multics network liaison contact</td><td>has filed no schedule at all<br></td></tr>
+<tr><td>RAND</td><td>RAND network liaison contact</td><td>2 deliverable(s) unfiled: connecting_doc, accounts_doc<br></td></tr>
+</tbody></table></article>
+
+<article><h2>Questionable ordering</h2>
+<p>A user-Telnet or server-Telnet dated before the NCP it runs over is reported as questionable, never as an error. <strong>RFC 111 states no ordering requirement at all</strong>; the dependency is this lab's inference from item (a) being the NCP both Telnets need, and a site may have good reasons for the dates it filed. Questionable ordering alone does not put a site on the chase list.</p></article>
+
+<p>The tracker verifies nothing: it cannot tell a filed date from a met one, and RFC 111's own answer to that was to have John Heafner test the advertised implementations. RFC 111 updates RFC 107 and is updated by RFC 130. A sibling lab, <code>cmd/readiness101</code>, keeps the RFC 101 readiness register, a different question about the same sites. These are historical documents, not production protocol recommendations.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc111.txt">Official RFC 111</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p></html>

@@ -1,0 +1,89 @@
+{
+  "required_elements": [
+    "connection socket numbers",
+    "message formats",
+    "character set information",
+    "user information type (a)",
+    "user information type (b)",
+    "user information type (c)",
+    "instructions for help"
+  ],
+  "documents": [
+    "RFC 74, NIC (5417)",
+    "RFC 105, NIC (5775)",
+    "RFC 115, NIC (5822)",
+    "ARPA Network Current Guides to Network Facilities, NIC (5148)"
+  ],
+  "facilities": [
+    {
+      "name": "Remote job entry and output retrieval",
+      "site": "University of California, Santa Barbara",
+      "elements": {
+        "connection socket numbers": { "state": "present" },
+        "message formats": { "state": "present" },
+        "character set information": { "state": "present" },
+        "user information type (a)": { "state": "present" },
+        "user information type (b)": { "state": "present" },
+        "user information type (c)": { "state": "missing" },
+        "instructions for help": { "state": "present" }
+      },
+      "network_conventions": "documented"
+    },
+    {
+      "name": "On-line system",
+      "site": "University of California, Santa Barbara",
+      "elements": {
+        "connection socket numbers": { "state": "by_reference", "reference": "RFC 74, NIC (5417)" },
+        "message formats": { "state": "by_reference", "reference": "RFC 74, NIC (5417)" },
+        "character set information": { "state": "by_reference", "reference": "RFC 74, NIC (5417)" },
+        "user information type (a)": { "state": "present" },
+        "user information type (b)": { "state": "present" },
+        "user information type (c)": { "state": "present" },
+        "instructions for help": { "state": "present" }
+      },
+      "network_conventions": "documented"
+    },
+    {
+      "name": "Logger service",
+      "site": "Stanford Research Institute, Augmentation Research Center",
+      "elements": {
+        "connection socket numbers": { "state": "by_reference", "reference": "Common host-host protocol document" },
+        "message formats": { "state": "present" },
+        "character set information": { "state": "missing" },
+        "user information type (a)": { "state": "missing" },
+        "user information type (b)": { "state": "present" },
+        "user information type (c)": { "state": "present" },
+        "instructions for help": { "state": "present" }
+      },
+      "network_conventions": "none_stated"
+    },
+    {
+      "name": "Batch service",
+      "site": "University of California, Los Angeles, Network Measurement Center",
+      "elements": {
+        "connection socket numbers": { "state": "present" },
+        "message formats": { "state": "present" },
+        "character set information": { "state": "missing" },
+        "user information type (a)": { "state": "present" },
+        "user information type (b)": { "state": "present" },
+        "user information type (c)": { "state": "present" },
+        "instructions for help": { "state": "missing" }
+      },
+      "network_conventions": "silent"
+    },
+    {
+      "name": "Interactive terminal service",
+      "site": "University of Utah",
+      "elements": {
+        "connection socket numbers": { "state": "present" },
+        "message formats": { "state": "missing" },
+        "character set information": { "state": "present" },
+        "user information type (a)": { "state": "present" },
+        "user information type (b)": { "state": "present" },
+        "user information type (c)": { "state": "present" },
+        "instructions for help": { "state": "missing" }
+      },
+      "network_conventions": "none_stated"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meeting": "May 1971 NWG meeting, Atlantic City",
+  "deadline": "1971-05-01",
+  "as_of": "1971-04-26",
+  "min_minutes": 5,
+  "max_minutes": 10,
+  "phase_two_topics": [
+    { "name": "Network Information Center", "committee": "NIC committee" },
+    { "name": "Telnet", "committee": "Telnet committee" },
+    { "name": "Logger Protocol", "committee": "Logger committee" },
+    { "name": "Form Machine" }
+  ],
+  "phase_three_topics": [
+    { "name": "Long range goals of the NWG" },
+    { "name": "Operational goals for the next six months" },
+    { "name": "More or less structure for the NWG" }
+  ],
+  "sites": [
+    { "name": "UCLA" },
+    { "name": "SRI" },
+    { "name": "UCSB" },
+    { "name": "University of Utah" },
+    { "name": "BBN" },
+    { "name": "MIT" },
+    { "name": "Harvard", "notified_minutes": 20 },
+    { "name": "Lincoln Laboratory" },
+    { "name": "RAND" },
+    { "name": "Stanford AI Laboratory", "new": true },
+    { "name": "ILLIAC IV project review", "notified_minutes": 15 },
+    { "name": "List machine review" },
+    { "name": "Terminal IMP review" },
+    { "name": "Carnegie Mellon University", "new": true, "not_reporting": true }
+  ],
+  "submissions": [
+    { "title": "UCLA status, April 1971", "author": "S. D. Crocker", "kind": "report", "subject": "UCLA", "published": "1971-04-20" },
+    { "title": "SRI status and network use", "author": "W. Duvall", "kind": "report", "subject": "SRI", "published": "1971-05-01" },
+    { "title": "UCSB software and hardware state", "author": "J. White", "kind": "report", "subject": "UCSB", "published": "1971-04-28" },
+    { "title": "Utah status note", "author": "S. Carr", "kind": "report", "subject": "University of Utah", "published": "1971-05-02" },
+    { "title": "BBN status and IMP notes", "author": "A. McKenzie", "kind": "report", "subject": "BBN", "published": "1971-04-15" },
+    { "title": "Harvard status report", "author": "B. Metcalfe", "kind": "report", "subject": "Harvard", "published": "1971-04-30" },
+    { "title": "ILLIAC IV attachment progress", "author": "J. Cole", "kind": "report", "subject": "ILLIAC IV project review", "published": "1971-04-22" },
+    { "title": "Stanford AI attachment plans", "author": "J. Feldman", "kind": "report", "subject": "Stanford AI Laboratory", "published": "1971-05-04" },
+    { "title": "NIC services and the functional document", "author": "R. Watson", "kind": "report", "subject": "Network Information Center", "published": "1971-04-24" },
+    { "title": "Telnet committee report", "author": "T. O'Sullivan", "kind": "report", "subject": "Telnet", "published": "1971-04-29" },
+    { "title": "A view on the Form Machine", "author": "A. Shoshani", "kind": "position_paper", "subject": "Form Machine", "published": "1971-04-27" },
+    { "title": "Long range goals of the Network Working Group", "author": "S. D. Crocker", "kind": "position_paper", "subject": "Long range goals of the NWG", "published": "1971-04-19" },
+    { "title": "Six month operational goals", "author": "A. McKenzie", "kind": "position_paper", "subject": "Operational goals for the next six months", "published": "1971-05-06" }
+  ]
+}

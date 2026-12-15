@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 117 &middot; ERR command budget checker</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white;margin:1rem 0}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}.bad{color:#8b1a1a}.ok{color:#145c2e}ul{margin:.4rem 0}</style>
+<h1>RFC 117 &middot; ERR command budget checker</h1>
+<p>J. Wong of UCLA wrote this note on 7 April 1971, after implementing an NCP against Document No.&nbsp;1 and <a href="https://www.rfc-editor.org/rfc/rfc107.txt">RFC 107</a>. Both documents describe connection establishment, termination and flow control in great detail. Neither, Wong argued, says enough about what an NCP should do when something goes wrong: the handling of ERR control commands, of IMP messages of types other than 0, 4 and 5, and of messages with the From-imp bit on. This lab covers the first of those three, the ERR commands.</p>
+<h2>Why an error report needs a budget</h2>
+<p>Document No.&nbsp;1 asked every site to document the information its ERR command carries. By April 1971 <strong>no site had done so</strong>, and the reason Wong gives is the interesting one: nobody was sure which information was important. RFC 107 had meanwhile settled the size of the thing before anyone had settled its contents. The text portion of an ERR is a <strong>fixed 80 bits</strong>, chosen because 80 bits is long enough to hold the longest non-ERR command.</p>
+<p>So an error report is not free. It travels in a box of a known size, and anything the sender wants to say has to fit. A report that says only "that was wrong" fits easily and tells the receiving NCP nothing it can act on; a report that carries the command, both socket numbers, the connection's status and the first part of the message says exactly what happened and may not fit at all. <strong>A silent error is worse than a verbose one</strong>: these conditions, as Wong says, arise constantly while an NCP is being written, and if every NCP were working properly none of them would ever occur. An ERR that carries real arguments is the best debugging tool the protocol has. An ERR that carries nothing leaves the other end guessing, and a guess at the far end of a network is how a wrong implementation stays wrong for weeks. The budget is the reason this has to be decided deliberately rather than per site: you cannot discover at packing time that the useful half of your diagnosis does not fit.</p>
+<p>This page takes some error reports a site wishes to send, looks up the arguments RFC 117 suggests for each condition, adds up what they occupy, and says whether they fit the 80 bits available &mdash; and where RFC 117 caps a message fragment at <strong>72 bits</strong>, how much of the message was cut off to respect that cap.</p>
+<h2>The thirteen conditions</h2>
+<p>Seven (7) come from <strong>Document No.&nbsp;1</strong> and were already official. Six (6) are <strong>RFC 117's own proposals</strong> and were not in the official document at all &mdash; that is the whole point of the note, so this page keeps the two apart everywhere. Conditions unable to fit their suggested arguments under any input: <strong class="bad">(l)</strong> .</p>
+<table><thead><tr><th scope="col">Condition</th><th scope="col">Description</th><th scope="col">Provenance</th><th scope="col">Suggested arguments</th><th scope="col">Smallest possible total</th></tr></thead><tbody>
+<tr><td>(a)</td><td>Illegal op code.</td><td>Document No.&nbsp;1</td><td><ul><li>op code in error &mdash; 8 bits</li><li>part of message following op code &mdash; a maximum of 72 bits</li></ul></td><td>8 bits</td></tr>
+<tr><td>(b)</td><td>End of message encountered before all expected parameters.</td><td>Document No.&nbsp;1</td><td><ul><li>the command in error &mdash; the length of the offending command</li></ul></td><td>8 bits</td></tr>
+<tr><td>(c)</td><td>Bad socket polarity within commands.</td><td>Document No.&nbsp;1</td><td><ul><li>the command in error &mdash; the length of the offending command</li></ul></td><td>8 bits</td></tr>
+<tr><td>(d)</td><td>Link number not in the range of 0 &lt;= L &lt; 32.</td><td>Document No.&nbsp;1</td><td><ul><li>the command in error &mdash; the length of the offending command</li></ul></td><td>8 bits</td></tr>
+<tr><td>(e)</td><td>A request (other than RTS/STR) on a non-existent socket.</td><td>Document No.&nbsp;1</td><td><ul><li>the command in error &mdash; the length of the offending command</li></ul></td><td>8 bits</td></tr>
+<tr><td>(f)</td><td>A request (ALL, GVB, RET, INR, INS) on a non-existent link number.</td><td>Document No.&nbsp;1</td><td><ul><li>the command in error &mdash; the length of the offending command</li></ul></td><td>8 bits</td></tr>
+<tr><td>(g)</td><td>Transmit over non-existent link number.</td><td>Document No.&nbsp;1</td><td><ul><li>link number &mdash; 8 bits</li><li>beginning of message &mdash; a maximum of 72 bits</li></ul></td><td>8 bits</td></tr>
+<tr><td>(h)</td><td>A request (GVB, RET, INR, INS) on an existent link, but connection is not established.</td><td><em>RFC 117 proposal</em></td><td><ul><li>the command in error &mdash; the length of the offending command</li><li>socket numbers for the connection &mdash; 64 bits</li><li>status of the connection &mdash; 8 bits</li></ul></td><td>80 bits</td></tr>
+<tr><td>(i)</td><td>Transmit over an existent link, but connection is not established.</td><td><em>RFC 117 proposal</em></td><td><ul><li>link number &mdash; 8 bits</li><li>beginning of message &mdash; a maximum of 72 bits</li><li>socket numbers for the connection &mdash; 64 bits</li><li>status of the connection &mdash; 8 bits</li></ul></td><td>80 bits</td></tr>
+<tr><td>(j)</td><td>ALL or GVB on a send connection.</td><td><em>RFC 117 proposal</em></td><td><ul><li>the command in error &mdash; the length of the offending command</li><li>socket numbers for the connection &mdash; 64 bits</li></ul></td><td>72 bits</td></tr>
+<tr><td>(k)</td><td>RET on a receive connection.</td><td><em>RFC 117 proposal</em></td><td><ul><li>the command in error &mdash; the length of the offending command</li><li>socket numbers for the connection &mdash; 64 bits</li></ul></td><td>72 bits</td></tr>
+<tr><td>(l)</td><td>An attempt to send more than the allocated number of bits or messages.</td><td><em>RFC 117 proposal</em></td><td><ul><li>link number &mdash; 8 bits</li><li>beginning of message &mdash; a maximum of 72 bits</li><li>number of bits sent &mdash; 32 bits</li><li>number of bits allocated &mdash; 32 bits</li><li>number of messages allocated &mdash; 16 bits</li></ul></td><td>88 bits <span class="bad">(cannot fit)</span></td></tr>
+<tr><td>(m)</td><td>ECO, ERP, ERR commands do not have the defined number of bits of data.</td><td><em>RFC 117 proposal</em></td><td><ul><li>the command in error &mdash; the length of the offending command</li></ul></td><td>8 bits</td></tr>
+</tbody></table>
+<p>RFC 117 states three widths and no more: an 8 bit error code to tell the error type, an 80 bit field for the command in error, and "a maximum of 72 bits" of message. The remaining widths above are this lab's reading of the field widths Document No.&nbsp;1 uses &mdash; a link number of 8 bits, a socket of 32 so a connection's pair is 64, a status of 8, a bit count of 32, a message count of 16. Where the note is silent, that silence is marked rather than filled in.</p>
+<h2>Results</h2>
+<p>Reports: <strong>6</strong> &middot; on Document No.&nbsp;1 conditions: <strong>4</strong> &middot; on RFC 117's proposed conditions: <strong>2</strong> &middot; overflowing the budget: <strong>2</strong> &middot; with a truncated fragment: <strong>1</strong></p>
+<article><h3>Illegal op code 21, with 72 bits of what followed it</h3>
+<p>Condition <strong>(a)</strong> Illegal op code.<br>
+Provenance: <strong>Document No.&nbsp;1</strong> &middot; op code 21 &middot; offending command 80 bits</p>
+<p>Total 80 bits against a budget of 80 &mdash; <strong class="ok">fits</strong></p>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Width</th><th scope="col">Supplied</th><th scope="col">Counted</th><th scope="col">Truncated by</th></tr></thead><tbody>
+<tr><td>op code in error</td><td>8 bits</td><td>&mdash;</td><td>8 bits</td><td>&mdash;</td></tr>
+<tr><td>part of message following op code</td><td>a maximum of 72 bits</td><td>72 bits</td><td>72 bits</td><td>&mdash;</td></tr>
+</tbody></table>
+</article>
+<article><h3>Illegal op code 255, 96 bits of message offered</h3>
+<p>Condition <strong>(a)</strong> Illegal op code.<br>
+Provenance: <strong>Document No.&nbsp;1</strong> &middot; op code 255 &middot; offending command 80 bits</p>
+<p>Total 80 bits against a budget of 80 &mdash; <strong class="ok">fits</strong> &middot; <strong class="bad">1 argument(s) truncated</strong></p>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Width</th><th scope="col">Supplied</th><th scope="col">Counted</th><th scope="col">Truncated by</th></tr></thead><tbody>
+<tr><td>op code in error</td><td>8 bits</td><td>&mdash;</td><td>8 bits</td><td>&mdash;</td></tr>
+<tr><td>part of message following op code</td><td>a maximum of 72 bits</td><td>96 bits</td><td>72 bits</td><td><span class="bad">24 bits</span></td></tr>
+</tbody></table>
+<ul><li>&#34;part of message following op code&#34; was truncated from 96 bits to the 72 bit maximum RFC 117 states, losing 24 bits of the message</li></ul></article>
+<article><h3>Bad socket polarity within a 72 bit command</h3>
+<p>Condition <strong>(c)</strong> Bad socket polarity within commands.<br>
+Provenance: <strong>Document No.&nbsp;1</strong> &middot; op code 1 &middot; offending command 72 bits</p>
+<p>Total 72 bits against a budget of 80 &mdash; <strong class="ok">fits</strong></p>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Width</th><th scope="col">Supplied</th><th scope="col">Counted</th><th scope="col">Truncated by</th></tr></thead><tbody>
+<tr><td>the command in error</td><td>the length of the offending command</td><td>&mdash;</td><td>72 bits</td><td>&mdash;</td></tr>
+</tbody></table>
+</article>
+<article><h3>Transmit over a non-existent link number</h3>
+<p>Condition <strong>(g)</strong> Transmit over non-existent link number.<br>
+Provenance: <strong>Document No.&nbsp;1</strong> &middot; op code 0 &middot; offending command 32 bits</p>
+<p>Total 72 bits against a budget of 80 &mdash; <strong class="ok">fits</strong></p>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Width</th><th scope="col">Supplied</th><th scope="col">Counted</th><th scope="col">Truncated by</th></tr></thead><tbody>
+<tr><td>link number</td><td>8 bits</td><td>&mdash;</td><td>8 bits</td><td>&mdash;</td></tr>
+<tr><td>beginning of message</td><td>a maximum of 72 bits</td><td>64 bits</td><td>64 bits</td><td>&mdash;</td></tr>
+</tbody></table>
+</article>
+<article><h3>RET on a receive connection</h3>
+<p>Condition <strong>(k)</strong> RET on a receive connection.<br>
+Provenance: <strong class="bad">RFC 117 proposal &mdash; not in the official document</strong> &middot; op code 10 &middot; offending command 40 bits</p>
+<p>Total 104 bits against a budget of 80 &mdash; <strong class="bad">overflows by 24 bits</strong></p>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Width</th><th scope="col">Supplied</th><th scope="col">Counted</th><th scope="col">Truncated by</th></tr></thead><tbody>
+<tr><td>the command in error</td><td>the length of the offending command</td><td>&mdash;</td><td>40 bits</td><td>&mdash;</td></tr>
+<tr><td>socket numbers for the connection</td><td>64 bits</td><td>&mdash;</td><td>64 bits</td><td>&mdash;</td></tr>
+</tbody></table>
+<ul><li>the arguments total 104 bits and overflow the 80 bit ERR text portion by 24</li><li>condition (k) is one of the six RFC 117 proposes; it is not in Document No. 1, so no site was obliged to report it</li></ul></article>
+<article><h3>More bits sent on link 7 than were ever allocated</h3>
+<p>Condition <strong>(l)</strong> An attempt to send more than the allocated number of bits or messages.<br>
+Provenance: <strong class="bad">RFC 117 proposal &mdash; not in the official document</strong> &middot; op code 9 &middot; offending command 48 bits</p>
+<p>Total 160 bits against a budget of 80 &mdash; <strong class="bad">overflows by 80 bits</strong> &middot; <strong class="bad">structurally unable to fit</strong></p>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Width</th><th scope="col">Supplied</th><th scope="col">Counted</th><th scope="col">Truncated by</th></tr></thead><tbody>
+<tr><td>link number</td><td>8 bits</td><td>&mdash;</td><td>8 bits</td><td>&mdash;</td></tr>
+<tr><td>beginning of message</td><td>a maximum of 72 bits</td><td>72 bits</td><td>72 bits</td><td>&mdash;</td></tr>
+<tr><td>number of bits sent</td><td>32 bits</td><td>&mdash;</td><td>32 bits</td><td>&mdash;</td></tr>
+<tr><td>number of bits allocated</td><td>32 bits</td><td>&mdash;</td><td>32 bits</td><td>&mdash;</td></tr>
+<tr><td>number of messages allocated</td><td>16 bits</td><td>&mdash;</td><td>16 bits</td><td>&mdash;</td></tr>
+</tbody></table>
+<ul><li>the arguments total 160 bits and overflow the 80 bit ERR text portion by 80</li><li>condition (l) cannot fit whatever is supplied: its fixed arguments alone need 88 bits against a budget of 80, even with no message fragment and a command of nothing but its op code</li><li>condition (l) is one of the six RFC 117 proposes; it is not in Document No. 1, so no site was obliged to report it</li></ul></article>
+
+<p>There is no NCP here. No ERR command is built, sent or received; nothing is encoded. This lab adds up what RFC 117 says an error report ought to carry and compares the total with the space RFC 107 left for it. Six of the thirteen conditions are RFC 117's proposals rather than official rules, and most of the argument widths are this lab's reading rather than the note's words &mdash; both are marked wherever they appear.</p>
+<p>Static saved Go output, not a live backend. Run the CLI for your own input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc117.txt">Official RFC 117</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

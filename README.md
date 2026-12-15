@@ -509,3 +509,63 @@ Educational layout checker for the superseding message format: computes each fie
 Covered RFC 108; next RFC 109. [Go source, tests and run instructions](cmd/attendance108/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc108/).
 
 Educational reconciler for the Urbana attendance list: names rostered organisations that sent nobody, organisations present but missing from the roster, delegation sizes, continuity against a prior meeting, and duplicate or conflicting attendee records. The attendance data is transcribed from the note, with Raytheon separated from RAND where the archived indentation is ambiguous; the roster is constructed. Updates RFC101. Source is MIT-licensed; hosting is static.
+
+## RFC 109 — Socket identifier decoder and ICP queue walker
+
+Covered RFC 109; next RFC 110. [Go source, tests and run instructions](cmd/sockets109/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc109/).
+
+Splits a 32-bit socket into home, user and tag with computed field offsets, reports the gender a tag carries and marks an undefined tag as undefined rather than guessing, and replays the LOGGER's single ICP socket where requests stack until it frees. Source is MIT-licensed; hosting is static.
+
+## RFC 110 — IBM 2741 keyboard coverage and line editing
+
+Covered RFC 110; next RFC 111. [Go source, tests and run instructions](cmd/terminal110/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc110/).
+
+Partitions the 128 ASCII codes into directly keyable, escape-only and unreachable and checks the partition sums to 128: a 2741 keys 92 codes but only 90 map to ASCII, leaving 7 graphics and 31 controls reachable only by escape. Also translates keyed sequences through character delete, line delete, logical line end and a system escape. updated by RFC135. Source is MIT-licensed; hosting is static.
+
+## RFC 111 — Implementation schedule tracker
+
+Covered RFC 111; next RFC 112. [Go source, tests and run instructions](cmd/schedule111/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc111/).
+
+Tracks each site's filed dates against the seven deliverables the chairman demanded, naming what is missing, what commitments are already past, and who belongs on the monitor's chase list. The published list labels two different items (e); the lab keeps the published letters and uses its own stable keys so the duplicate cannot create ambiguity. Updates RFC107; updated by RFC130. Source is MIT-licensed; hosting is static.
+
+## RFC 112 — Terminal support interoperability matrix
+
+Covered RFC 112; next RFC 113. [Go source, tests and run instructions](cmd/matrix112/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc112/).
+
+Analyses O'Sullivan's real 25 March 1971 chart, transcribed by eye from the PDF: 16 sites, 11 ASCII against 5 EBCDIC, so 55 of 120 site pairs need code conversion. Illegible, not-applicable and blank cells are kept as three distinct kinds of unknown rather than defaulted. Source is MIT-licensed; hosting is static.
+
+## RFC 113 — Throughput and blocking gain with a failure register
+
+Covered RFC 113; next RFC 114. [Go source, tests and run instructions](cmd/throughput113/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc113/).
+
+Reproduces the first measured performance report in the series: 250 eighty-character cards a minute is 2667 bit/s against an advertised 30 kilobit, about 8.9 per cent, because each card was its own network message. Models the blocking speed-up the report proposes and classifies its five failures. updated by RFC227. Source is MIT-licensed; hosting is static.
+
+## RFC 114 — File Transfer Protocol transaction codec
+
+Covered RFC 114; next RFC 115. [Go source, tests and run instructions](cmd/ftp114/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc114/).
+
+The original FTP. Lays out the transaction descriptor field by field and checks the widths sum to the 72 bits the RFC states, decodes the transaction type table, and validates request data-field shapes. The published table is self-inconsistent for part_of_file, printing a glyph that disagrees with its own octal and hex; the lab implements the numeric codes and says so. updated by RFC133, RFC141, RFC171, RFC172. Source is MIT-licensed; hosting is static.
+
+## RFC 115 — NIC document register and policy checker
+
+Covered RFC 115; next RFC 116. [Go source, tests and run instructions](cmd/niccat115/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc115/).
+
+Checks a document register for duplicate NIC numbers and competing RFC claims, and records every distribution-limitation notice with its policy outcome: RFC 115 presumes such notices do not bind NIC handling, and RFC 110 in this same batch carries one. Out-of-issue-order numbering is reported as expected rather than as a defect. Source is MIT-licensed; hosting is static.
+
+## RFC 116 — Three-phase meeting agenda composer
+
+Covered RFC 116; next RFC 117. [Go source, tests and run instructions](cmd/phases116/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc116/).
+
+Budgets phase-one site reports as a range because the note gives one, measures every report and position paper against the 1 May 1971 publication deadline, and reports which topics lack a committee or an introductory paper. Updates RFC99; updated by RFC131, RFC156. Source is MIT-licensed; hosting is static.
+
+## RFC 117 — ERR command argument budget checker
+
+Covered RFC 117; next RFC 118. [Go source, tests and run instructions](cmd/errcmd117/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc117/).
+
+Checks the arguments RFC 117 suggests for each of thirteen error conditions against the fixed 80-bit ERR text portion, keeping the seven conditions from Document No. 1 distinct from the six the note proposes. The 72-bit fragment cap plus an 8-bit op code is exactly the 80-bit budget, and condition (l) cannot fit at all. Source is MIT-licensed; hosting is static.
+
+## RFC 118 — Facility documentation completeness checker
+
+Covered RFC 118; next RFC 119. [Go source, tests and run instructions](cmd/facdoc118/) · [Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc118/).
+
+Reports which elements of a functional document are present, present by reference to a named common document, or missing, keeping the user-site type (c) gap and silence on the no-special-conventions question in their own categories. It judges presence only: a document can score full marks and be wholly wrong. Source is MIT-licensed; hosting is static.

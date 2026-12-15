@@ -1,0 +1,97 @@
+{
+  "as_of": "1971-04-16",
+  "items": [
+    {
+      "id": "nic-5480",
+      "nic": 5480,
+      "kind": "report",
+      "title": "An NCP for the ARPA Network",
+      "issued": "1970-12-21"
+    },
+    {
+      "id": "nic-5639",
+      "nic": 5639,
+      "kind": "article",
+      "title": "Natural Communication with Computers",
+      "issued": "1971-02-01"
+    },
+    {
+      "id": "nic-5809",
+      "nic": 5809,
+      "kind": "rfc",
+      "rfc": 110,
+      "title": "Conventions for Using an IBM 2741 Terminal as a User Console for Access to Network Server Hosts",
+      "issued": "1971-03-25",
+      "notice": "This material has not been reviewed for public release and is intended only for use with the ARPA network. It should not be quoted or cited in any publication not related to the ARPA network."
+    },
+    {
+      "id": "nic-5815",
+      "nic": 5815,
+      "kind": "rfc",
+      "rfc": 111,
+      "title": "Pressure from the Chairman",
+      "issued": "1971-03-31"
+    },
+    {
+      "id": "nic-5816",
+      "nic": 5816,
+      "kind": "rfc",
+      "rfc": 112,
+      "title": "User/Server Site Protocol Network HOST Questionnaire",
+      "issued": "1971-04-01"
+    },
+    {
+      "id": "nic-5820",
+      "nic": 5820,
+      "kind": "rfc",
+      "rfc": 113,
+      "title": "Network Activity Report: UCSB <- -> RAND",
+      "issued": "1971-04-05"
+    },
+    {
+      "id": "nic-5822",
+      "nic": 5822,
+      "kind": "rfc",
+      "rfc": 115,
+      "title": "Some Network Information Center Policies on Handling Documents",
+      "issued": "1971-04-16"
+    },
+    {
+      "id": "transmittal-5822",
+      "nic": 5822,
+      "kind": "letter",
+      "title": "Transmittal letter filed with the handling-policies note (constructed)",
+      "issued": "1971-04-16"
+    },
+    {
+      "id": "nic-5825",
+      "nic": 5825,
+      "kind": "rfc",
+      "rfc": 116,
+      "title": "Structure of the May NWG Mtg.",
+      "issued": "1971-04-12"
+    },
+    {
+      "id": "nic-5826",
+      "nic": 5826,
+      "kind": "rfc",
+      "rfc": 117,
+      "title": "Some Comments on the Official Protocol",
+      "issued": "1971-04-07"
+    },
+    {
+      "id": "draft-policies-note",
+      "nic": 5831,
+      "kind": "report",
+      "rfc": 115,
+      "title": "Revised draft of the handling-policies note, circulated before issue (constructed)",
+      "issued": "1971-04-14"
+    },
+    {
+      "id": "memo-awaiting-number",
+      "kind": "memo",
+      "title": "Memo to the Network Working Group awaiting a NIC number (constructed)",
+      "issued": "1971-04-15"
+    }
+  ]
+}

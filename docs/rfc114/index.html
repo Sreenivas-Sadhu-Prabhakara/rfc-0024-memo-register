@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 114 &middot; FTP transaction descriptor encoder and decoder</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white;margin:1rem 0}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}.bad{color:#8b1a1a}.note{color:#7a4a00}</style>
+<h1>RFC 114 &middot; FTP transaction descriptor encoder and decoder</h1>
+<p>A. K. Bhushan of MIT Project MAC published <em>A File Transfer Protocol</em> on 16 April 1971. <strong>This is the ancestor of FTP.</strong> It is the first RFC to describe moving named files between hosts instead of logging in to them, and the document calls itself a &ldquo;first cut&rdquo; at a protocol that would let users at any host use the file system of every cooperating host. The retrieve, store, append, delete, rename, lookup and execute requests on this page are the direct forebears of the commands an FTP client still sends today.</p>
+
+<h2>How a transaction is laid out</h2>
+<p>The protocol is transaction-oriented. A transaction has three fields: a <strong>descriptor</strong>, then variable length (including zero) <strong>data</strong> and <strong>filler</strong>. The total length of a transaction is <code>(72 + data + filler)</code> bits. The descriptor is</p>
+<p><code>&lt;code 24 bits&gt;&lt;filler count 8 bits&gt;&lt;NUL 8 bits&gt;&lt;data count 24 bits&gt;&lt;NUL 8 bits&gt;</code></p>
+<p>This lab adds those declared widths up rather than hardcoding the answer, then checks the sum against the figure the RFC states. Computed descriptor width: <strong>72 bits</strong> &mdash; matches the 72 bits RFC 114 section III.1B states.</p>
+<table><thead><tr><th scope="col">Descriptor field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>code (transaction type, data type, extension)</td><td>0</td><td>24</td></tr>
+<tr><td>filler count</td><td>24</td><td>8</td></tr>
+<tr><td>NUL</td><td>32</td><td>8</td></tr>
+<tr><td>data count</td><td>40</td><td>24</td></tr>
+<tr><td>NUL</td><td>64</td><td>8</td></tr>
+</tbody></table>
+<p>The <strong>code field is three 8-bit bytes</strong>: the first is the transaction type, the second the data type, the third an extension of the data type. The <strong>filler count</strong> is a binary count of the filler bits (not information) at the end of a transaction; the field is 8 bits wide, so the filler <strong>shall not exceed 255 bits</strong>. The <strong>data count</strong> is a binary count of the information bits in the data field, filler excluded; the field is 24 bits wide, so the data is <strong>limited to 2<sup>24</sup>&minus;1 bits</strong>.</p>
+<p>The <strong>two NUL bytes are themselves fillers inside the descriptor</strong>. They carry no value and must be zero. They are there so the count information falls at convenient word boundaries for machines of different word lengths &mdash; and 72 bits was chosen because it is the least common multiple of 6, 8, 9, 18, 24 and 30, the byte sizes in common use on ARPA network hosts.</p>
+<p>RFC 114 defines <strong>network ASCII as 7-bit ASCII in an 8-bit field with the leftmost bit zero</strong>. That matches the convention in <code>cmd/interrupt103</code> (RFC 103) and is the <em>opposite</em> of the local MIT&ndash;Multics agreement modelled in <code>cmd/netascii89</code> (RFC 89), which set the high bit instead.</p>
+
+<h2>Transaction types</h2>
+<p>Decoded from the table in section III.2A. Rows marked in brown disagree with themselves in the source; see the note on each.</p>
+<table><thead><tr><th scope="col">Transaction type</th><th scope="col">Category</th><th scope="col">ASCII</th><th scope="col">Octal</th><th scope="col">Hex</th><th scope="col">Data field</th></tr></thead><tbody>
+<tr><td>Identify</td><td>request</td><td><code>I</code></td><td>111</td><td>49</td><td><code>&lt;path name&gt;</code></td></tr>
+<tr><td>Retrieve</td><td>request</td><td><code>R</code></td><td>122</td><td>52</td><td><code>&lt;path name&gt;</code></td></tr>
+<tr><td>Store</td><td>request</td><td><code>S</code></td><td>123</td><td>53</td><td><code>&lt;path name&gt;</code></td></tr>
+<tr><td>Append</td><td>request</td><td><code>A</code></td><td>101</td><td>41</td><td><code>&lt;path name&gt;</code></td></tr>
+<tr><td>Delete</td><td>request</td><td><code>D</code></td><td>104</td><td>44</td><td><code>&lt;path name&gt;</code></td></tr>
+<tr><td>Rename</td><td>request</td><td><code>N</code></td><td>116</td><td>4E</td><td><code>&lt;path name&gt; GS &lt;name&gt;</code></td></tr>
+<tr><td>addname</td><td>request</td><td><code>P</code></td><td>120</td><td>50</td><td><code>&lt;path name&gt; GS &lt;filenames&gt;</code></td></tr>
+<tr><td>deletename</td><td>request</td><td><code>M</code></td><td>115</td><td>4D</td><td><code>&lt;path name&gt; GS &lt;filenames&gt;</code></td></tr>
+<tr><td>Lookup</td><td>request</td><td><code>L</code></td><td>114</td><td>4C</td><td><code>&lt;path name&gt;</code></td></tr>
+<tr><td>Open</td><td>request</td><td><code>O</code></td><td>117</td><td>4F</td><td><code>&lt;path name&gt;</code></td></tr>
+<tr><td>Close</td><td>request</td><td><code>C</code></td><td>103</td><td>43</td><td>&mdash;</td></tr>
+<tr><td>Execute</td><td>request</td><td><code>E</code></td><td>105</td><td>45</td><td><code>&lt;path name&gt;</code></td></tr>
+<tr><td>ready-to-receive</td><td>response</td><td><code>&lt;</code></td><td>074</td><td>3C</td><td>&mdash;</td></tr>
+<tr><td>ready-to-send</td><td>response</td><td><code>&gt;</code></td><td>076</td><td>3E</td><td>&mdash;</td></tr>
+<tr class="note"><td>complete_file</td><td>transfer</td><td><code>*</code></td><td>052</td><td>2A</td><td>&mdash;</td></tr>
+<tr><td>heading</td><td>transfer</td><td><code>#</code></td><td>043</td><td>23</td><td>&mdash;</td></tr>
+<tr class="note"><td>part_of_file</td><td>transfer</td><td><code>,</code></td><td>054</td><td>2C</td><td>&mdash;</td></tr>
+<tr><td>last_part</td><td>transfer</td><td><code>.</code></td><td>056</td><td>2E</td><td>&mdash;</td></tr>
+<tr><td>successful</td><td>terminate</td><td><code>&#43;</code></td><td>053</td><td>2B</td><td>&mdash;</td></tr>
+<tr><td>unsuccessful</td><td>terminate</td><td><code>-</code></td><td>055</td><td>2D</td><td>&mdash;</td></tr>
+</tbody></table>
+<p class="note"><strong>complete_file:</strong> the RFC prints octal 052 and leaves the hexadecimal column blank; octal 052 is hex 2A.</p>
+<p class="note"><strong>part_of_file:</strong> the RFC prints the glyph &#39; but the codes octal 054 and hex 2C, which are the comma; the apostrophe is octal 047 (hex 27). The document is self-inconsistent here. This lab implements the numeric codes, so part_of_file is the comma, byte 0x2C.</p>
+
+<p>The <code>part_of_file</code> row is a genuine defect in the published document, not a transcription this lab introduced: the glyph column and the numeric columns cannot both be right. <strong>This lab implements the numeric codes</strong> &mdash; octal 054, hex 2C, the comma &mdash; because two of the three printed columns agree on that value and the numeric codes are what an encoder would put on the wire. An implementer who chose the apostrophe instead would be equally defensible, and would not interoperate with this one.</p>
+
+<h2>Results</h2>
+<p>Transactions: <strong>6</strong> &middot; with findings: <strong>2</strong> &middot; total data bits: <strong>1392</strong> &middot; total filler bits: <strong>32</strong> &middot; total bits: <strong>1856</strong></p>
+<article><h3>Retrieve request (R, octal 122) for a US-separated path name</h3>
+<p>Transaction type <code>R</code> (octal 122, hex 52) decodes to <strong>Retrieve</strong>, a request &middot; data type &#39;A&#39; &middot; extension NUL</p>
+<p>Descriptor 72 bits + data 96 bits + filler 0 bits = <strong>168 bits</strong> &middot; expected data field: <code>&lt;path name&gt;</code> &middot; <strong>no findings</strong></p>
+
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>code (transaction type, data type, extension)</td><td>0</td><td>24</td></tr>
+<tr><td>filler count</td><td>24</td><td>8</td></tr>
+<tr><td>NUL</td><td>32</td><td>8</td></tr>
+<tr><td>data count</td><td>40</td><td>24</td></tr>
+<tr><td>NUL</td><td>64</td><td>8</td></tr>
+<tr><td>data</td><td>72</td><td>96</td></tr>
+<tr><td>filler</td><td>168</td><td>0</td></tr>
+</tbody></table></article>
+<article><h3>Store request (S, octal 123) with data and 8 bits of filler</h3>
+<p>Transaction type <code>S</code> (octal 123, hex 53) decodes to <strong>Store</strong>, a request &middot; data type &#39;A&#39; &middot; extension NUL</p>
+<p>Descriptor 72 bits + data 96 bits + filler 8 bits = <strong>176 bits</strong> &middot; expected data field: <code>&lt;path name&gt;</code> &middot; <strong>no findings</strong></p>
+
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>code (transaction type, data type, extension)</td><td>0</td><td>24</td></tr>
+<tr><td>filler count</td><td>24</td><td>8</td></tr>
+<tr><td>NUL</td><td>32</td><td>8</td></tr>
+<tr><td>data count</td><td>40</td><td>24</td></tr>
+<tr><td>NUL</td><td>64</td><td>8</td></tr>
+<tr><td>data</td><td>72</td><td>96</td></tr>
+<tr><td>filler</td><td>168</td><td>8</td></tr>
+</tbody></table></article>
+<article><h3>Heading transfer (#, octal 043) carrying ASCII formatted attributes</h3>
+<p>Transaction type <code>#</code> (octal 043, hex 23) decodes to <strong>heading</strong>, a transfer &middot; data type &#39;A&#39; &middot; extension &#39;F&#39;</p>
+<p>Descriptor 72 bits + data 144 bits + filler 0 bits = <strong>216 bits</strong> &middot; <strong>no findings</strong></p>
+
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>code (transaction type, data type, extension)</td><td>0</td><td>24</td></tr>
+<tr><td>filler count</td><td>24</td><td>8</td></tr>
+<tr><td>NUL</td><td>32</td><td>8</td></tr>
+<tr><td>data count</td><td>40</td><td>24</td></tr>
+<tr><td>NUL</td><td>64</td><td>8</td></tr>
+<tr><td>data</td><td>72</td><td>144</td></tr>
+<tr><td>filler</td><td>216</td><td>0</td></tr>
+</tbody></table></article>
+<article><h3>Successful terminate (&#43;, octal 053) with an empty data field</h3>
+<p>Transaction type <code>&#43;</code> (octal 053, hex 2B) decodes to <strong>successful</strong>, a terminate &middot; data type NUL &middot; extension NUL</p>
+<p>Descriptor 72 bits + data 0 bits + filler 0 bits = <strong>72 bits</strong> &middot; <strong>no findings</strong></p>
+
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>code (transaction type, data type, extension)</td><td>0</td><td>24</td></tr>
+<tr><td>filler count</td><td>24</td><td>8</td></tr>
+<tr><td>NUL</td><td>32</td><td>8</td></tr>
+<tr><td>data count</td><td>40</td><td>24</td></tr>
+<tr><td>NUL</td><td>64</td><td>8</td></tr>
+<tr><td>data</td><td>72</td><td>0</td></tr>
+<tr><td>filler</td><td>72</td><td>0</td></tr>
+</tbody></table></article>
+<article><h3>part_of_file transfer: the row whose glyph and numeric codes disagree</h3>
+<p>Transaction type <code>,</code> (octal 054, hex 2C) decodes to <strong>part_of_file</strong>, a transfer &middot; data type &#39;B&#39; &middot; extension NUL</p>
+<p>Descriptor 72 bits + data 1000 bits + filler 24 bits = <strong>1096 bits</strong> &middot; <strong class="bad">1 finding(s)</strong></p>
+<ul><li class="bad">source inconsistency in the part_of_file row: the RFC prints the glyph &#39; but the codes octal 054 and hex 2C, which are the comma; the apostrophe is octal 047 (hex 27). The document is self-inconsistent here. This lab implements the numeric codes, so part_of_file is the comma, byte 0x2C</li></ul>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>code (transaction type, data type, extension)</td><td>0</td><td>24</td></tr>
+<tr><td>filler count</td><td>24</td><td>8</td></tr>
+<tr><td>NUL</td><td>32</td><td>8</td></tr>
+<tr><td>data count</td><td>40</td><td>24</td></tr>
+<tr><td>NUL</td><td>64</td><td>8</td></tr>
+<tr><td>data</td><td>72</td><td>1000</td></tr>
+<tr><td>filler</td><td>1072</td><td>24</td></tr>
+</tbody></table></article>
+<article><h3>Rename request (N, octal 116) missing its GS separator</h3>
+<p>Transaction type <code>N</code> (octal 116, hex 4E) decodes to <strong>Rename</strong>, a request &middot; data type &#39;A&#39; &middot; extension NUL</p>
+<p>Descriptor 72 bits + data 56 bits + filler 0 bits = <strong>128 bits</strong> &middot; expected data field: <code>&lt;path name&gt; GS &lt;name&gt;</code> &middot; <strong class="bad">1 finding(s)</strong></p>
+<ul><li class="bad">the data field has 1 GS-separated part(s), but this request carries &lt;path name&gt; GS &lt;name&gt;</li></ul>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>code (transaction type, data type, extension)</td><td>0</td><td>24</td></tr>
+<tr><td>filler count</td><td>24</td><td>8</td></tr>
+<tr><td>NUL</td><td>32</td><td>8</td></tr>
+<tr><td>data count</td><td>40</td><td>24</td></tr>
+<tr><td>NUL</td><td>64</td><td>8</td></tr>
+<tr><td>data</td><td>72</td><td>56</td></tr>
+<tr><td>filler</td><td>128</td><td>0</td></tr>
+</tbody></table></article>
+
+<p>This lab encodes and decodes descriptors on paper. There is no NCP, no connection is ever opened, and no file is transferred: the data field is a declared bit count, not bytes this program reads or writes. The access control, file attribute, heading, error recovery and initial connection material of RFC 114 is out of scope. Data field shapes are checked only for the request types the RFC gives a syntax for.</p>
+<p>Static saved Go output, not a live backend. Run the CLI for your own input.</p>
+<p>Historical document, not a production protocol recommendation.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc114.txt">Official RFC 114</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

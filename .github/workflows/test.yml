@@ -96,3 +96,13 @@ jobs:
       - run: go run ./cmd/survey106 -html < cmd/survey106/scenario.json | diff -u docs/rfc106/index.html -
       - run: go run ./cmd/format107 -html < cmd/format107/scenario.json | diff -u docs/rfc107/index.html -
       - run: go run ./cmd/attendance108 -html < cmd/attendance108/scenario.json | diff -u docs/rfc108/index.html -
+      - run: go run ./cmd/sockets109 -html < cmd/sockets109/scenario.json | diff -u docs/rfc109/index.html -
+      - run: go run ./cmd/terminal110 -html < cmd/terminal110/scenario.json | diff -u docs/rfc110/index.html -
+      - run: go run ./cmd/schedule111 -html < cmd/schedule111/scenario.json | diff -u docs/rfc111/index.html -
+      - run: go run ./cmd/matrix112 -html < cmd/matrix112/scenario.json | diff -u docs/rfc112/index.html -
+      - run: go run ./cmd/throughput113 -html < cmd/throughput113/scenario.json | diff -u docs/rfc113/index.html -
+      - run: go run ./cmd/ftp114 -html < cmd/ftp114/scenario.json | diff -u docs/rfc114/index.html -
+      - run: go run ./cmd/niccat115 -html < cmd/niccat115/scenario.json | diff -u docs/rfc115/index.html -
+      - run: go run ./cmd/phases116 -html < cmd/phases116/scenario.json | diff -u docs/rfc116/index.html -
+      - run: go run ./cmd/errcmd117 -html < cmd/errcmd117/scenario.json | diff -u docs/rfc117/index.html -
+      - run: go run ./cmd/facdoc118 -html < cmd/facdoc118/scenario.json | diff -u docs/rfc118/index.html -

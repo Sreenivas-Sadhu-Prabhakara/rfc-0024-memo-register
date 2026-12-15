@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 113 &middot; Throughput, blocking gain and failure register</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 113 &middot; Throughput, blocking gain and failure register</h1>
+<p>On 5 April 1971 Harslem, Heafner and White reported two months of real use of the UCSB remote job entry service from RAND: the first measured performance and failure report in the RFC series. Jobs were card decks of 800 to 2800 80-character card images, coming back as about 30 pages of listing. They timed the 2800-card file over several transmissions and got <strong>250 cards per minute</strong>, with <strong>each card sent as a separate network message</strong>.</p>
+<p>That is the costly part. A card is only 640 bits, but a message is not free: it must be assembled, handed to the IMP, forwarded over at least one intermediate IMP, acknowledged by an RFNM, and accounted for at both ends. Pay that price 250 times a minute and the fixed cost per message, not the 30 kilobit line, sets the pace &mdash; both processes here ran at maximum priority under light load, so there was nothing else to blame. The report's own suggestion is the fix: <em>block</em> card images, so one message carries many cards and the per-message price is shared.</p>
+<article><h2>RAND to UCSB RJE, two months to 5 April 1971</h2>
+<p>Measured: 250 cards per minute &times; 640 bits per card = <strong>2666.667 bit/s</strong> against an advertised 30000 bit/s, which is <strong>8.889 per cent</strong> of it.</p>
+<h3>Blocking gain</h3>
+<p>Modelled with a per-message overhead of <strong>96 bits</strong>. That overhead and the 8 bits per character are inputs supplied here, not figures RFC 113 gives: the report states the symptom, not the cost model.</p>
+<table>
+<thead><tr><th scope="col">Cards per message</th><th scope="col">Message bits with overhead</th><th scope="col">Achieved card bit rate</th><th scope="col">Per cent of advertised</th><th scope="col">Binding cost</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>736</td><td>2666.667</td><td>8.889</td><td>per-message cost</td></tr>
+<tr><td>2</td><td>1376</td><td>5333.333</td><td>17.778</td><td>per-message cost</td></tr>
+<tr><td>4</td><td>2656</td><td>10666.667</td><td>35.556</td><td>per-message cost</td></tr>
+<tr><td>8</td><td>5216</td><td>21333.333</td><td>71.111</td><td>per-message cost</td></tr>
+<tr><td>11</td><td>7136</td><td>29333.333</td><td>97.778</td><td>per-message cost</td></tr>
+<tr><td>12</td><td>7776</td><td>29629.630</td><td>98.765</td><td>line rate</td></tr>
+<tr><td>16</td><td>10336</td><td>29721.362</td><td>99.071</td><td>line rate</td></tr>
+<tr><td>20</td><td>12896</td><td>29776.675</td><td>99.256</td><td>line rate</td></tr>
+<tr><td>40</td><td>25696</td><td>29887.920</td><td>99.626</td><td>line rate</td></tr>
+</tbody>
+</table>
+<p>The advertised rate is <strong>never reached</strong> at any blocking factor up to 1000 under this overhead. That is the honest answer, not a missing one: every message spends 96 bits on something other than card images, so the card bit rate climbs towards the line rate without ever arriving.</p>
+<h3>Failure register</h3>
+<p>5 serious failures over 100 jobs and 280000 messages: 2 lost RFNM, 3 garbled data, 0 other. That is 50000 per million jobs and 18 per million messages.</p>
+<p>The report stresses two diagnostic facts. First, 2 of the 2 lost RFNMs came with <strong>no type 9 IMP-to-Host message</strong>, although that is how the loss should have been announced; the loss was silent. Second, every one of the 3 garbled messages struck the <strong>same card image, number 2</strong>. A fault that always lands on one ordinal is systematic, not random. HASP at UCSB silently ignored the garbled image rather than printing it, so nothing recorded what the garbling looked like.</p>
+<p>The register counts claims. It classifies and totals what was reported; it does not diagnose anything, and neither could the authors, who could not provoke either failure at will.</p>
+</article>
+<p>The system measured here is the UCSB RJE/RJOR facility of RFC 105, modelled separately in this repository as <code>cmd/rje105</code>. Rates are integer milli-bit/s and milli-per-cent, rounded half away from zero; this is a steady-rate calculation, not a protocol simulation. Historical documents, not production protocol recommendations.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc113.txt">Official RFC 113</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

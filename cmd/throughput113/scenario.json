@@ -1,0 +1,43 @@
+{
+  "name": "RAND to UCSB RJE, two months to 5 April 1971",
+  "card_rate_per_minute": 250,
+  "card_characters": 80,
+  "bits_per_character": 8,
+  "advertised_bit_rate": 30000,
+  "message_overhead_bits": 96,
+  "blocking_factors": [1, 2, 4, 8, 11, 12, 16, 20, 40],
+  "jobs": 100,
+  "messages_per_job": 2800,
+  "failures": [
+    {
+      "kind": "lost_rfnm",
+      "card_ordinal": 1,
+      "type9_reported": false,
+      "note": "RFNM on the UCSB to RAND control link lost; no type 9 IMP-to-Host message, as would be expected. Control link, so no card image: the ordinal is a placeholder the register requires, not an RFC 113 figure"
+    },
+    {
+      "kind": "lost_rfnm",
+      "card_ordinal": 1,
+      "type9_reported": false,
+      "note": "Second lost control-link RFNM, again with no type 9 message. Ordinal is a placeholder"
+    },
+    {
+      "kind": "garbled_data",
+      "card_ordinal": 2,
+      "type9_reported": false,
+      "note": "Data message garbled between RAND NSP and UCSB RJE; the second card image. HASP ignored the image rather than printing it"
+    },
+    {
+      "kind": "garbled_data",
+      "card_ordinal": 2,
+      "type9_reported": false,
+      "note": "Again the second card image transferred to RJE"
+    },
+    {
+      "kind": "garbled_data",
+      "card_ordinal": 2,
+      "type9_reported": false,
+      "note": "Again the second card image transferred to RJE"
+    }
+  ]
+}

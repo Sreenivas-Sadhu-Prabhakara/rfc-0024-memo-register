@@ -1,0 +1,39 @@
+{
+  "sockets": [
+    {
+      "name": "The LOGGER's ICP socket, waiting for an RTS",
+      "hex": "0A 0000 01",
+      "claimed_host": 10
+    },
+    {
+      "name": "Send socket of a user pair at Lincoln Laboratory",
+      "hex": "0A 0001 01",
+      "claimed_host": 10
+    },
+    {
+      "name": "Its receive socket: RFC 109 names no tag for this gender",
+      "hex": "0A 0001 00",
+      "claimed_host": 10
+    },
+    {
+      "name": "Claimed for Lincoln Laboratory but carrying another home",
+      "hex": "1F 0002 01",
+      "claimed_host": 10
+    },
+    {
+      "name": "Every field at its maximum, given as fields rather than hex",
+      "home": 255,
+      "user": 65535,
+      "tag": 255
+    }
+  ],
+  "queue": [
+    { "event": "request", "who": "UCLA user" },
+    { "event": "request", "who": "SRI user" },
+    { "event": "request", "who": "Utah user" },
+    { "event": "service", "socket": "0A 0001 00" },
+    { "event": "service", "socket": "0A 0002 00" },
+    { "event": "refuse" },
+    { "event": "request", "who": "RAND user" }
+  ]
+}

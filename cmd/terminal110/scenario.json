@@ -1,0 +1,28 @@
+{
+  "profile": {
+    "escape": "~",
+    "character_delete": "@",
+    "line_delete": "%",
+    "logical_line_end": "#",
+    "system_escape": "|",
+    "host_line_end": "cr"
+  },
+  "sequences": [
+    {
+      "name": "Clean line, closed by the NL key",
+      "keys": "LOGIN SMITH\n"
+    },
+    {
+      "name": "Character delete and line delete in one input line",
+      "keys": "CONNEXT@@CT HOST%OPEN HOST\n"
+    },
+    {
+      "name": "Escape reaching braces, then a logical line end followed by NL",
+      "keys": "SET ~7BA~7D#\nNEXT\n"
+    },
+    {
+      "name": "System-escape excursion, the cent key and a dangling escape",
+      "keys": "|SUPPRESS TYPEOUT|PRICE ¢ IS 5~"
+    }
+  ]
+}

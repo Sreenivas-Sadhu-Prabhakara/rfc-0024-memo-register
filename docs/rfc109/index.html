@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 109 &middot; Socket identifier decoder and ICP queue walker</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white;margin:1rem 0}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}.bad{color:#8b1a1a}</style>
+<h1>RFC 109 &middot; Socket identifier decoder and ICP queue walker</h1>
+<p>J. Winett of MIT Lincoln Laboratory wrote this note on 24 March 1971 to say how a network user reaches a CP-67 virtual machine on the Laboratory's IBM 360/67. Once logged in, the user has a 360 virtual machine with a virtual 1052 online console, a virtual card reader, card punch and line printer, and some disk storage devices. Getting there starts with one socket number.</p>
+<h2>Three fields in one number</h2>
+<p>The LOGGER sits waiting for an RTS control command for socket <code>X'0A 0000 01'</code>. That looks like one opaque number, but the note takes it apart: <strong>home X'0A', user X'0000', tag X'01' (send gender)</strong>. So the identifier is not a number at all, it is three packed fields read most significant first &mdash; which host, which user on it, and which end of which pair of links. The note elsewhere calls a socket ID "32 bit"; this page adds the three widths up instead of taking 32 on trust.</p>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th><th scope="col">In the LOGGER's ICP socket</th></tr></thead><tbody>
+<tr><td>home</td><td>0</td><td>8</td><td>X'0A'</td></tr>
+<tr><td>user</td><td>8</td><td>16</td><td>X'0000'</td></tr>
+<tr><td>tag (gender)</td><td>24</td><td>8</td><td>X'01', send gender</td></tr>
+</tbody></table>
+<p>Computed total: <strong>32 bits</strong> &mdash; matches the 32 bits RFC 109 states for a socket ID. The LOGGER's ICP socket is <code>X'0A000001'</code>.</p>
+<p>RFC 109 gives a meaning to exactly one tag value, X'01', and calls it the send gender. This page therefore reports the gender of a X'01' tag and reports every other tag as <strong>undefined</strong>. Guessing at the rest would be inventing protocol the note does not contain.</p>
+<h2>What the queue does</h2>
+<p>There is only one ICP socket and it serves one caller at a time, so <strong>requests for connection on it are stacked until it becomes free</strong>. When the LOGGER is willing to serve another network user it sends the 32 bit socket ID of a receive socket over that initial connection, and the ICP socket is then released for the next caller. When it is not willing, it simply does not complete the initial connection and closes it. That is an admission queue with a single server, written down in 1971.</p>
+<h2>Decoded identifiers</h2>
+<article><h3>The LOGGER&#39;s ICP socket, waiting for an RTS</h3>
+<p><code>X'0A000001'</code> &rarr; home <strong>X'0A'</strong> (10) &middot; user <strong>X'0000'</strong> (0) &middot; tag <strong>X'01'</strong> (1) &middot; gender <strong>send</strong> &middot; total 32 bits &middot; <strong>this is the LOGGER's ICP socket</strong></p>
+<p>Claimed for host X'0A' &mdash; home agrees.</p>
+
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>home</td><td>0</td><td>8</td></tr>
+<tr><td>user</td><td>8</td><td>16</td></tr>
+<tr><td>tag (gender)</td><td>24</td><td>8</td></tr>
+</tbody></table></article>
+<article><h3>Send socket of a user pair at Lincoln Laboratory</h3>
+<p><code>X'0A000101'</code> &rarr; home <strong>X'0A'</strong> (10) &middot; user <strong>X'0001'</strong> (1) &middot; tag <strong>X'01'</strong> (1) &middot; gender <strong>send</strong> &middot; total 32 bits</p>
+<p>Claimed for host X'0A' &mdash; home agrees.</p>
+
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>home</td><td>0</td><td>8</td></tr>
+<tr><td>user</td><td>8</td><td>16</td></tr>
+<tr><td>tag (gender)</td><td>24</td><td>8</td></tr>
+</tbody></table></article>
+<article><h3>Its receive socket: RFC 109 names no tag for this gender</h3>
+<p><code>X'0A000100'</code> &rarr; home <strong>X'0A'</strong> (10) &middot; user <strong>X'0001'</strong> (1) &middot; tag <strong>X'00'</strong> (0) &middot; gender <strong class="bad">undefined</strong> &middot; total 32 bits</p>
+<p>Claimed for host X'0A' &mdash; home agrees.</p>
+<ul><li class="bad">tag X&#39;00&#39; is not a gender RFC 109 defines; the note gives only X&#39;01&#39; (send), so the gender is reported undefined rather than guessed</li></ul>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>home</td><td>0</td><td>8</td></tr>
+<tr><td>user</td><td>8</td><td>16</td></tr>
+<tr><td>tag (gender)</td><td>24</td><td>8</td></tr>
+</tbody></table></article>
+<article><h3>Claimed for Lincoln Laboratory but carrying another home</h3>
+<p><code>X'1F000201'</code> &rarr; home <strong>X'1F'</strong> (31) &middot; user <strong>X'0002'</strong> (2) &middot; tag <strong>X'01'</strong> (1) &middot; gender <strong>send</strong> &middot; total 32 bits</p>
+<p>Claimed for host X'0A' &mdash; <span class="bad">home disagrees</span>.</p>
+<ul><li class="bad">home X&#39;1F&#39; does not match the host X&#39;0A&#39; this socket is claimed for</li></ul>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>home</td><td>0</td><td>8</td></tr>
+<tr><td>user</td><td>8</td><td>16</td></tr>
+<tr><td>tag (gender)</td><td>24</td><td>8</td></tr>
+</tbody></table></article>
+<article><h3>Every field at its maximum, given as fields rather than hex</h3>
+<p><code>X'FFFFFFFF'</code> &rarr; home <strong>X'FF'</strong> (255) &middot; user <strong>X'FFFF'</strong> (65535) &middot; tag <strong>X'FF'</strong> (255) &middot; gender <strong class="bad">undefined</strong> &middot; total 32 bits</p>
+
+<ul><li class="bad">tag X&#39;FF&#39; is not a gender RFC 109 defines; the note gives only X&#39;01&#39; (send), so the gender is reported undefined rather than guessed</li></ul>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>home</td><td>0</td><td>8</td></tr>
+<tr><td>user</td><td>8</td><td>16</td></tr>
+<tr><td>tag (gender)</td><td>24</td><td>8</td></tr>
+</tbody></table></article>
+
+<h2>ICP queue walk</h2>
+<p>Maximum queue depth: <strong>3</strong> &middot; served: <strong>2</strong> &middot; refused: <strong>1</strong> &middot; still waiting at the end: <strong>1</strong> (RAND user)</p>
+<table><thead><tr><th scope="col">Step</th><th scope="col">Event</th><th scope="col">Depth before</th><th scope="col">Depth after</th><th scope="col">Being served</th><th scope="col">Receive socket handed out</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td>1</td><td>request (UCLA user)</td><td>0</td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>UCLA user requests a connection; nothing is ahead of it</td></tr>
+<tr><td>2</td><td>request (SRI user)</td><td>1</td><td>2</td><td>&mdash;</td><td>&mdash;</td><td>SRI user is stacked behind 1 earlier request(s) until the ICP socket becomes free</td></tr>
+<tr><td>3</td><td>request (Utah user)</td><td>2</td><td>3</td><td>&mdash;</td><td>&mdash;</td><td>Utah user is stacked behind 2 earlier request(s) until the ICP socket becomes free</td></tr>
+<tr><td>4</td><td>service</td><td>3</td><td>2</td><td>UCLA user</td><td><code>X'0A000100'</code></td><td>the LOGGER will serve UCLA user: receive socket X&#39;0A000100&#39; is sent over the initial connection and the ICP socket is released</td></tr>
+<tr><td>5</td><td>service</td><td>2</td><td>1</td><td>SRI user</td><td><code>X'0A000200'</code></td><td>the LOGGER will serve SRI user: receive socket X&#39;0A000200&#39; is sent over the initial connection and the ICP socket is released</td></tr>
+<tr><td>6</td><td>refuse</td><td>1</td><td>0</td><td>Utah user</td><td>&mdash;</td><td>the LOGGER will not serve Utah user: the initial connection is closed without being completed and the ICP socket is released</td></tr>
+<tr><td>7</td><td>request (RAND user)</td><td>0</td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>RAND user requests a connection; nothing is ahead of it</td></tr>
+</tbody></table>
+<p>This lab decodes identifiers and replays a queue on paper. There is no Network Control Program, no CP-67, and no virtual machine is created; no RTS is sent or received and no login is attempted. The rest of RFC 109's level III command set &mdash; the data type byte, the X'80' prompting and interrupt codes, the INS pairing and the EBCDIC/ASCII conversion tables &mdash; is out of scope here.</p>
+<p>This repository's <code>cmd/icp80</code> lab covers RFC 80's ICP socket assignment and <code>cmd/datatype93</code> covers RFC 93's message framing correction. Neither is repeated here: this page is about the <em>structure of one socket identifier</em> and the queue in front of it, not about ICP message framing or socket parity.</p>
+<p>Static saved Go output, not a live backend. Run the CLI for your own input. Historical document, not a production protocol recommendation.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc109.txt">Official RFC 109</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

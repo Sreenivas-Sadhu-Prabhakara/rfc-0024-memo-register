@@ -1,0 +1,98 @@
+{
+  "reports": [
+    {
+      "name": "Illegal op code 21, with 72 bits of what followed it",
+      "condition": "a",
+      "op_code": 21,
+      "command_bits": 80,
+      "arguments": [
+        {
+          "name": "op code in error"
+        },
+        {
+          "name": "part of message following op code",
+          "bits": 72
+        }
+      ]
+    },
+    {
+      "name": "Illegal op code 255, 96 bits of message offered",
+      "condition": "a",
+      "op_code": 255,
+      "command_bits": 80,
+      "arguments": [
+        {
+          "name": "op code in error"
+        },
+        {
+          "name": "part of message following op code",
+          "bits": 96
+        }
+      ]
+    },
+    {
+      "name": "Bad socket polarity within a 72 bit command",
+      "condition": "c",
+      "op_code": 1,
+      "command_bits": 72,
+      "arguments": [
+        {
+          "name": "the command in error"
+        }
+      ]
+    },
+    {
+      "name": "Transmit over a non-existent link number",
+      "condition": "g",
+      "op_code": 0,
+      "command_bits": 32,
+      "arguments": [
+        {
+          "name": "link number"
+        },
+        {
+          "name": "beginning of message",
+          "bits": 64
+        }
+      ]
+    },
+    {
+      "name": "RET on a receive connection",
+      "condition": "k",
+      "op_code": 10,
+      "command_bits": 40,
+      "arguments": [
+        {
+          "name": "the command in error"
+        },
+        {
+          "name": "socket numbers for the connection"
+        }
+      ]
+    },
+    {
+      "name": "More bits sent on link 7 than were ever allocated",
+      "condition": "l",
+      "op_code": 9,
+      "command_bits": 48,
+      "arguments": [
+        {
+          "name": "link number"
+        },
+        {
+          "name": "beginning of message",
+          "bits": 72
+        },
+        {
+          "name": "number of bits sent"
+        },
+        {
+          "name": "number of bits allocated"
+        },
+        {
+          "name": "number of messages allocated"
+        }
+      ]
+    }
+  ]
+}

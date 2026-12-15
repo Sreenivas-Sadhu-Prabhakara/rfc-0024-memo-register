@@ -1,0 +1,76 @@
+{
+  "transactions": [
+    {
+      "name": "Retrieve request (R, octal 122) for a US-separated path name",
+      "transaction_type_byte": 82,
+      "data_type_byte": 65,
+      "extension_byte": 0,
+      "data_count_bits": 96,
+      "filler_count_bits": 0,
+      "data_bits_supplied": 96,
+      "data_field": "udd\u001fproj\u001ffoo",
+      "first_nul": 0,
+      "second_nul": 0
+    },
+    {
+      "name": "Store request (S, octal 123) with data and 8 bits of filler",
+      "transaction_type_byte": 83,
+      "data_type_byte": 65,
+      "extension_byte": 0,
+      "data_count_bits": 96,
+      "filler_count_bits": 8,
+      "data_bits_supplied": 96,
+      "data_field": "DSK\u001fnet.text",
+      "first_nul": 0,
+      "second_nul": 0
+    },
+    {
+      "name": "Heading transfer (#, octal 043) carrying ASCII formatted attributes",
+      "transaction_type_byte": 35,
+      "data_type_byte": 65,
+      "extension_byte": 70,
+      "data_count_bits": 144,
+      "filler_count_bits": 0,
+      "data_bits_supplied": 144,
+      "data_field": "created=1971-04-16",
+      "first_nul": 0,
+      "second_nul": 0
+    },
+    {
+      "name": "Successful terminate (+, octal 053) with an empty data field",
+      "transaction_type_byte": 43,
+      "data_type_byte": 0,
+      "extension_byte": 0,
+      "data_count_bits": 0,
+      "filler_count_bits": 0,
+      "data_bits_supplied": 0,
+      "data_field": "",
+      "first_nul": 0,
+      "second_nul": 0
+    },
+    {
+      "name": "part_of_file transfer: the row whose glyph and numeric codes disagree",
+      "transaction_type_byte": 44,
+      "data_type_byte": 66,
+      "extension_byte": 0,
+      "data_count_bits": 1000,
+      "filler_count_bits": 24,
+      "data_bits_supplied": 1000,
+      "data_field": "",
+      "first_nul": 0,
+      "second_nul": 0
+    },
+    {
+      "name": "Rename request (N, octal 116) missing its GS separator",
+      "transaction_type_byte": 78,
+      "data_type_byte": 65,
+      "extension_byte": 0,
+      "data_count_bits": 56,
+      "filler_count_bits": 0,
+      "data_bits_supplied": 56,
+      "data_field": "oldname",
+      "first_nul": 0,
+      "second_nul": 0
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "as_of": "1971-04-15",
+  "target": "1971-09-01",
+  "deliverables": [
+    "ncp",
+    "user_telnet",
+    "server_telnet",
+    "connecting_doc",
+    "accounts_doc",
+    "services_doc",
+    "regular_operation"
+  ],
+  "sites": [
+    {
+      "name": "UCLA-NMC",
+      "liaison": "UCLA network liaison contact",
+      "transcribed": false,
+      "filed": {
+        "ncp": "1971-04-15",
+        "user_telnet": "1971-05-03",
+        "server_telnet": "1971-05-17",
+        "connecting_doc": "1971-05-24",
+        "accounts_doc": "1971-05-24",
+        "services_doc": "1971-06-07",
+        "regular_operation": "1971-06-21"
+      }
+    },
+    {
+      "name": "SRI-ARC",
+      "liaison": "SRI-ARC network liaison contact",
+      "transcribed": false,
+      "filed": {
+        "ncp": "1971-04-19",
+        "user_telnet": "1971-05-10",
+        "server_telnet": "1971-06-01",
+        "connecting_doc": "1971-06-14",
+        "accounts_doc": "1971-06-14"
+      }
+    },
+    {
+      "name": "UCSB",
+      "liaison": "UCSB network liaison contact",
+      "transcribed": false,
+      "filed": {
+        "ncp": "1971-06-01",
+        "user_telnet": "1971-05-03",
+        "server_telnet": "1971-06-15",
+        "connecting_doc": "1971-06-28",
+        "accounts_doc": "1971-07-05",
+        "services_doc": "1971-07-05",
+        "regular_operation": "1971-08-02"
+      }
+    },
+    {
+      "name": "UTAH",
+      "liaison": "Utah network liaison contact",
+      "transcribed": false,
+      "filed": {
+        "ncp": "1971-02-15",
+        "user_telnet": "1971-03-29",
+        "connecting_doc": "1971-07-12"
+      }
+    },
+    {
+      "name": "MIT-MULTICS",
+      "liaison": "MIT-Multics network liaison contact",
+      "transcribed": false
+    },
+    {
+      "name": "RAND",
+      "liaison": "RAND network liaison contact",
+      "transcribed": false,
+      "filed": {
+        "ncp": "1971-04-26",
+        "user_telnet": "1971-05-24",
+        "server_telnet": "1971-07-19",
+        "services_doc": "1971-08-16",
+        "regular_operation": "1971-11-01"
+      }
+    }
+  ]
+}
