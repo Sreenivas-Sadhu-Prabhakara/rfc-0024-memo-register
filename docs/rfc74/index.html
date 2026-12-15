@@ -1,35 +1,49 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 74 Go lab</title><body><h1>RFC 74</h1><pre style="white-space:pre-wrap"># RFC 74: Specifications for Network Use of the UCSB On-Line System
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 74 &middot; OLS output class suppression</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 74 &middot; OLS output class suppression</h1>
+<p>RFC 74 tells programmers how to reach UCSB's On-Line System across the network. A user opens two connections to an intermediary process called the Interface. Key codes travel over the Input Connection and displays come back over the Output Connection. Nearly every byte the user sends is handed to OLS untouched, but the second one is not: the Interface keeps it as a declaration of which classes of output the user cannot cope with and therefore does not want sent at all.</p>
+<p>OLS produces three classes of output: alphanumeric records, curvilinear records of X-Y coordinates, and special character records of short vector moves. Each gets one bit of the declaration byte, counting from the left, and setting a bit suppresses that class. Bits 3 to 7 are not examined and should be zeros. The declaration is made once and holds for the life of the connection, so a teletype user who can only print letters and digits sends <code>x'60'</code> &mdash; bits 1 and 2 set &mdash; and the Interface discards the curvilinear and special character output locally instead of pushing it across the network to be thrown away.</p>
+<p>This lab takes one declaration byte per named case and reports, for each output class asked about, which bit governs it and whether the Interface would relay or suppress that class.</p>
+<article><h2>Teletype declaration x&#39;60&#39;, asking about the alphanumeric class</h2>
+<p>Declaration byte: <code>x&#39;60&#39;</code> &middot; decimal 96 &middot; bits <code>01100000</code> &middot; classes relayed: 1 of 1 asked about</p>
+<p>Bits 3-7 are <code>00000</code>, the zeros RFC 74 expects.</p>
+<table>
+<thead><tr><th scope="col">Output class</th><th scope="col">OLS output</th><th scope="col">Suppression bit</th><th scope="col">Bit value</th><th scope="col">Interface relays it</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>alphanumeric</td><td>bit 0</td><td>0</td><td>yes</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>The same x&#39;60&#39; declaration across all three output classes</h2>
+<p>Declaration byte: <code>x&#39;60&#39;</code> &middot; decimal 96 &middot; bits <code>01100000</code> &middot; classes relayed: 1 of 3 asked about</p>
+<p>Bits 3-7 are <code>00000</code>, the zeros RFC 74 expects.</p>
+<table>
+<thead><tr><th scope="col">Output class</th><th scope="col">OLS output</th><th scope="col">Suppression bit</th><th scope="col">Bit value</th><th scope="col">Interface relays it</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>alphanumeric</td><td>bit 0</td><td>0</td><td>yes</td></tr>
+<tr><td>2</td><td>curvilinear</td><td>bit 1</td><td>1 (suppress)</td><td>no, suppressed locally</td></tr>
+<tr><td>3</td><td>special character</td><td>bit 2</td><td>1 (suppress)</td><td>no, suppressed locally</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Bits 3-7 set: not examined, so they suppress nothing</h2>
+<p>Declaration byte: <code>x&#39;1F&#39;</code> &middot; decimal 31 &middot; bits <code>00011111</code> &middot; classes relayed: 3 of 3 asked about</p>
+<p>Bits 3-7 are <code>11111</code>, which RFC 74 says should be zeros; the Interface does not examine them, so they suppress nothing.</p>
+<table>
+<thead><tr><th scope="col">Output class</th><th scope="col">OLS output</th><th scope="col">Suppression bit</th><th scope="col">Bit value</th><th scope="col">Interface relays it</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>alphanumeric</td><td>bit 0</td><td>0</td><td>yes</td></tr>
+<tr><td>2</td><td>curvilinear</td><td>bit 1</td><td>0</td><td>yes</td></tr>
+<tr><td>3</td><td>special character</td><td>bit 2</td><td>0</td><td>yes</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Rejected: an output class RFC 74 does not define</h2>
+<p><strong>Rejected:</strong> output class 4 is not one of the three RFC 74 classes 1..3</p>
 
-White documented UCSB OLS network access, input streams and three output classes in October 1970. The input declaration can suppress classes the client cannot use.
+</article>
 
-## Official record
-
-[Official text](https://www.rfc-editor.org/rfc/rfc74.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc74.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: RFC217, RFC225; obsoletes: none; obsoleted_by: none. No errata URL is listed. All batch numbers are issued. These are historical documents, not production protocol recommendations.
-
-## Applications and exercise
-
-Bank response projection teaching; cloud bandwidth filtering; networking capability negotiation. Selected: Evaluate the three high-order suppression bits for an output class.
-
-## Boundaries and tradeoffs
-
-No OLS login, credentials, graphics, record parser or historical service access. Lower five bits are ignored as in the described declaration; invalid classes fail. Educational model, not historical compliance. Fixed sample CLI inputs can be changed in source to explore alternatives.
-
-## Run from repository root with Go 1.22+
-
-```sh
-go run ./cmd/output74
-go test -race ./cmd/output74
-go vet ./cmd/output74
-go build ./cmd/output74
-```
-
-Actual executed Go output:
-
-```json
-true
-```
-
-Tests are in main_test.go and exercise valid and invalid decisions. The batch ledger records executed checks and publication verification.
-
-[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc74/) is static saved Go output, not a live backend.
-</pre></body></html>
+<p>This reads the declaration byte only. It does not log in to OLS, open sockets, send key codes, parse the variable-length output records, or render anything. The companion labs for <a href="https://www.rfc-editor.org/rfc/rfc86.txt">RFC 86</a> and <a href="https://www.rfc-editor.org/rfc/rfc94.txt">RFC 94</a> cover the later network graphics stream and the critique of it. This is an educational reading of a 1970 site-access note, not a protocol implementation.</p>
+<p>Static saved Go output, not a live backend. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

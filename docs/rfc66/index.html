@@ -1,37 +1,21 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 66 lab</title><body><h1>RFC 66</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 66: NIC - third level ideas and other noise
-
-Crocker recorded August 1970 third-level dial-up ideas: a bootstrap contact returns an even 32-bit server socket, paired with its successor, before data connections are established. Console encoding is also discussed.
-
-## Official status
-
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: RFC80, RFC93; obsoletes: none; obsoleted_by: RFC123. Erratum 1772, editorial and Held for Document Update, corrects a spelling error in the opening paragraph.
-
-[Official text](https://www.rfc-editor.org/rfc/rfc66.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc66.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
-
-## Applications and selected exercise
-
-Bank sandbox session metadata; cloud bootstrap validation; distributed endpoint-pair teaching. Selected: Validate an exactly four-byte even receive-socket reply and derive its send partner.
-
-## Tradeoffs and boundaries
-
-Obsolete historical protocol; no login service, network, credentials or console implementation. Zero is accepted because this validator checks only width and parity, not allocation policy. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-go run ./cmd/bootstrap66
-go test -race ./cmd/bootstrap66
-go vet ./cmd/bootstrap66
-go build ./cmd/bootstrap66
-```
-
-Actual output:
-
-```json
-[2,3]
-```
-
-Tests cover reply width, odd rejection and maximum even value. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc66/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 66 &middot; Initial Connection Protocol server-socket reply</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 66 &middot; Initial Connection Protocol server-socket reply</h1>
+<p><strong>RFC 66 is superseded.</strong> It was updated by <strong>RFC 80</strong> and <strong>RFC 93</strong>, and then <strong>obsoleted by RFC 123</strong>. It is read here as a historical document, not as a protocol recommendation.</p>
+<p>Steve Crocker wrote RFC 66 on 26 August 1970 to report back from a meeting at BBN on third level protocol. Its first half is the original Initial Connection Protocol, the dial-up sequence that puts a process at one site in touch with the logger at another. A using process attaches a receive socket <code>US</code> and asks for socket 1 in the serving Host. The serving Host may refuse with a <code>CLS</code>. If it accepts, Crocker writes, it "will send exactly an even 32 bit number over the connection and close the connection. This even 32 bit number is the name of a receive socket in the serving Host. This socket and the next higher numbered socket are reserved for contact with the user." The diagram names that number <code>SS</code> and adds: "Note that SS must be even." Both hosts then tear down the socket 1 connection and open the reserved pair in each direction. The note's second half, an initial network standard console of 7-bit ASCII in 8-bit fields, is outside this lab.</p>
+<p>This lab is a validator for that one reply and nothing else. Each named case supplies the octets the serving Host sent, written as hex. The reply is accepted only if it is <strong>exactly four octets</strong> wide and the 32-bit number it carries, read most significant octet first, is <strong>even</strong>. From an accepted reply the lab derives the reserved partner socket <code>SS+1</code> and reports the pair. Because <code>SS</code> must be even, <code>SS+1</code> always fits in 32 bits, so the pair can never wrap.</p>
+<table>
+<thead><tr><th scope="col">Case</th><th scope="col">Reply octets</th><th scope="col">Octets</th><th scope="col">Receive socket SS</th><th scope="col">Send socket SS+1</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><td>Server socket two, the formerly hardcoded reply</td><td><code>00 00 00 02</code></td><td>4</td><td>2</td><td>3</td><td>Reserved pair 2 and 3</td></tr>
+<tr><td>Largest even server socket at the top of the 32-bit range</td><td><code>ff ff ff fe</code></td><td>4</td><td>4294967294</td><td>4294967295</td><td>Reserved pair 4294967294 and 4294967295</td></tr>
+<tr><td>Rejected: an odd 32-bit number, which RFC 66 forbids</td><td><code>00 00 00 01</code></td><td>4</td><td>&mdash;</td><td>&mdash;</td><td><strong>Rejected:</strong> require even receive socket</td></tr>
+<tr><td>Rejected on width: five octets, the framing RFC 93 later prescribed</td><td><code>00 00 00 00 02</code></td><td>5</td><td>&mdash;</td><td>&mdash;</td><td><strong>Rejected:</strong> require four bytes</td></tr>
+</tbody>
+</table>
+<p>Socket zero is accepted: the check is width and parity, not allocation policy, and RFC 66 states no lower bound on <code>SS</code>. A five-octet reply is rejected here on width, even though a leading message data type code of zero is exactly the framing RFC 93 later prescribed; this lab deliberately reads RFC 66 as it was written in 1970.</p>
+<p>Three later labs in this repository descend from this one and are not repeated here. <code>cmd/icp80</code> walks RFC 80's restatement and its shorter variant through the full message sequence. <code>cmd/datatype93</code> takes up the ambiguity RFC 93 closed, whether the even 32-bit number is preceded by a message data type code. <code>cmd/allocate79</code> works through the conflict RFC 79 reported in RFC 66's ordering, an <code>ALL</code> sent before the connection is open.</p>
+<p>Nothing else in the protocol is modelled: no logger, no Network Control Program, no link numbers, no <code>RTS</code>/<code>STR</code>/<code>CLS</code>/<code>ALL</code> sequencing, no refusal path, no console encoding and no credentials. A malformed scenario envelope fails the run; a reply the validator refuses is reported in its own row so a rejection is visible here. An errata entry is listed for RFC 66; it is editorial, a spelling correction, and does not affect anything computed above.</p>
+<p>Static saved Go output, not a live backend. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

@@ -4,7 +4,7 @@ On 19 January 1971 Bob Metcalfe reported three firsts from the MIT MAC Dynamic M
 
 ## Official record
 
-[Official text](https://www.rfc-editor.org/rfc/rfc89.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc89.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. These are historical documents, not production protocol recommendations.
+[Official text](https://www.rfc-editor.org/rfc/rfc89.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc89.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. An [errata page](https://www.rfc-editor.org/errata/rfc89) is listed; it does not alter the network-ASCII convention this lab implements. These are historical documents, not production protocol recommendations.
 
 ## Applications and exercise
 

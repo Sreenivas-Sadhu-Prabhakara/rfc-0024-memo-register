@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "name": "One user, two worker instances",
+      "a": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "b": {
+        "user": "alice",
+        "instance": "worker-2"
+      },
+      "scopes": [
+        "user",
+        "instance"
+      ]
+    },
+    {
+      "name": "The same worker instance twice",
+      "a": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "b": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "scopes": [
+        "user",
+        "instance"
+      ]
+    },
+    {
+      "name": "Two users that reused one instance tag",
+      "a": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "b": {
+        "user": "bob",
+        "instance": "worker-1"
+      },
+      "scopes": [
+        "user",
+        "instance"
+      ]
+    },
+    {
+      "name": "Rejected: instance scope asked of an untagged endpoint",
+      "a": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "b": {
+        "user": "alice"
+      },
+      "scopes": [
+        "user",
+        "instance"
+      ]
+    }
+  ]
+}

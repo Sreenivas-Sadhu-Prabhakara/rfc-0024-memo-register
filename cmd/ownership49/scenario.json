@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "name": "A process using a socket with its own user code",
+      "requests": [
+        {
+          "actor": "alice",
+          "owner": "alice",
+          "operation": "connect"
+        },
+        {
+          "actor": "alice",
+          "owner": "alice",
+          "operation": "accept"
+        },
+        {
+          "actor": "alice",
+          "owner": "alice",
+          "operation": "send"
+        },
+        {
+          "actor": "alice",
+          "owner": "alice",
+          "operation": "receive"
+        }
+      ]
+    },
+    {
+      "name": "The masquerade RFC 49 calls a dangerous security breach",
+      "requests": [
+        {
+          "actor": "bob",
+          "owner": "alice",
+          "operation": "connect"
+        },
+        {
+          "actor": "bob",
+          "owner": "alice",
+          "operation": "accept"
+        },
+        {
+          "actor": "bob",
+          "owner": "alice",
+          "operation": "send"
+        },
+        {
+          "actor": "bob",
+          "owner": "alice",
+          "operation": "receive"
+        }
+      ]
+    },
+    {
+      "name": "Unmodelled: the NCP and privileged-process exceptions are denied too",
+      "requests": [
+        {
+          "actor": "ncp",
+          "owner": "alice",
+          "operation": "send"
+        },
+        {
+          "actor": "privileged",
+          "owner": "alice",
+          "operation": "accept"
+        }
+      ]
+    },
+    {
+      "name": "Rejected: a missing label and an operation outside the four",
+      "requests": [
+        {
+          "actor": "",
+          "owner": "alice",
+          "operation": "send"
+        },
+        {
+          "actor": "alice",
+          "owner": "",
+          "operation": "send"
+        },
+        {
+          "actor": "alice",
+          "owner": "alice",
+          "operation": "close"
+        }
+      ]
+    }
+  ]
+}

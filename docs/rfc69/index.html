@@ -1,35 +1,59 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 69 Go lab</title><body><h1>RFC 69</h1><pre style="white-space:pre-wrap"># RFC 69: Distribution List Change for MIT
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 69 &middot; Distribution list replacement</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}ins{background:#dcf2e1;text-decoration:none}del{color:#7a4a4a}</style>
+<h1>RFC 69 &middot; Distribution list replacement</h1>
+<p>RFC 69, <em>Distribution List Change for MIT</em>, is one paragraph. A. K. Bhushan wrote from M.I.T. on 22 September 1970 asking everyone who kept a distribution list to delete his name from it and add Mr. Albert Vezza's instead, and gave Vezza's address at Project MAC. Its header records that it <strong>updates RFC 52</strong>, the standing distribution list of eighteen recipients that Postel and Crocker had revised that July; this repository has a separate lab for RFC 52 at <code>cmd/dispatch52</code>. Nothing in the note changes a protocol. It changes who receives the mail, which in 1970 was how the network's working documents reached the people building it.</p>
+<p>This lab performs that one edit. Each case supplies a roster, the entry to delete and the entry to add. Every other entry keeps its position, the replacement lands exactly where the deleted entry was, and the roster handed in is never written to. An edit the note's one-for-one wording cannot describe is refused instead of guessed at: a name that is not on the list, a name the list holds twice, a replacement already present, or a blank name on either side. The rosters below are fictional team identifiers, so no historical contact details appear here.</p>
+<article><h2>The original sample: team-a leaves the list, team-c takes its place</h2>
+<p>Entries: 2 &middot; Delete: <code>team-a</code> &middot; Add: <code>team-c</code> &middot; Applied</p>
 
-Bhushan requested replacement of the MIT distribution contact in September 1970. This administrative update keeps document circulation accurate.
+<table>
+<thead><tr><th scope="col">Position</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><del>team-a</del></td><td><ins>team-c</ins></td></tr>
+<tr><td>2</td><td>team-b</td><td>team-b</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>A replacement in the middle leaves every other position alone</h2>
+<p>Entries: 5 &middot; Delete: <code>records</code> &middot; Add: <code>records-archive</code> &middot; Applied</p>
 
-## Official record
+<table>
+<thead><tr><th scope="col">Position</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ops-east</td><td>ops-east</td></tr>
+<tr><td>2</td><td>ops-west</td><td>ops-west</td></tr>
+<tr><td>3</td><td><del>records</del></td><td><ins>records-archive</ins></td></tr>
+<tr><td>4</td><td>audit</td><td>audit</td></tr>
+<tr><td>5</td><td>billing</td><td>billing</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Refused: the name to add is already a recipient</h2>
+<p>Entries: 3 &middot; Delete: <code>ops-east</code> &middot; Add: <code>audit</code> &middot; Refused</p>
+<p><strong>Refused:</strong> replacement already exists</p>
+<table>
+<thead><tr><th scope="col">Position</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ops-east</td><td>&mdash;</td></tr>
+<tr><td>2</td><td>ops-west</td><td>&mdash;</td></tr>
+<tr><td>3</td><td>audit</td><td>&mdash;</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Refused: the list names the departing recipient twice</h2>
+<p>Entries: 3 &middot; Delete: <code>team-a</code> &middot; Add: <code>team-c</code> &middot; Refused</p>
+<p><strong>Refused:</strong> duplicate old entry</p>
+<table>
+<thead><tr><th scope="col">Position</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>team-a</td><td>&mdash;</td></tr>
+<tr><td>2</td><td>team-b</td><td>&mdash;</td></tr>
+<tr><td>3</td><td>team-a</td><td>&mdash;</td></tr>
+</tbody>
+</table>
+</article>
 
-[Official text](https://www.rfc-editor.org/rfc/rfc69.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc69.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: RFC52; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. All batch numbers are issued. These are historical documents, not production protocol recommendations.
-
-## Applications and exercise
-
-Bank change-notice rosters; cloud on-call contact lists; distributed documentation delivery. Selected: Replace one fictional recipient while preserving roster order and the caller input.
-
-## Boundaries and tradeoffs
-
-No historical contacts are used and no messages are sent. Missing, duplicate or already-present replacement entries fail. Educational model, not historical compliance. Fixed sample CLI inputs can be changed in source to explore alternatives.
-
-## Run from repository root with Go 1.22+
-
-```sh
-go run ./cmd/roster69
-go test -race ./cmd/roster69
-go vet ./cmd/roster69
-go build ./cmd/roster69
-```
-
-Actual executed Go output:
-
-```json
-[&quot;team-c&quot;,&quot;team-b&quot;]
-```
-
-Tests are in main_test.go and exercise valid and invalid decisions. The batch ledger records executed checks and publication verification.
-
-[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc69/) is static saved Go output, not a live backend.
-</pre></body></html>
+<p>Entries are compared as exact byte strings: there is no case folding, no nickname matching and no address normalisation, so <code>ops-east</code> and <code>Ops-East</code> are two different recipients. The lab edits a list and sends nothing; it has no mail transport, no acknowledgement that a holder applied the change, and no record of when a roster was last correct. It is an educational reading of a 1970 administrative note, not a contact-management system.</p>
+<p>Static saved Go output, not a live backend. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

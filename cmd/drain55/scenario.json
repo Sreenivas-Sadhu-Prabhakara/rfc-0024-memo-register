@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Buffer empty, RFNM for the last data message outstanding",
+      "queued": 0,
+      "outstanding": true
+    },
+    {
+      "name": "Buffer empty and last RFNM received: CLS may be issued",
+      "queued": 0,
+      "outstanding": false
+    },
+    {
+      "name": "Data still in the local send buffer, last RFNM received",
+      "queued": 3,
+      "outstanding": false
+    },
+    {
+      "name": "Rejected: a negative queued-message count",
+      "queued": -1,
+      "outstanding": false
+    }
+  ]
+}

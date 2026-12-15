@@ -1,35 +1,18 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 73 Go lab</title><body><h1>RFC 73</h1><pre style="white-space:pre-wrap"># RFC 73: Response to NWG/RFC 67
-
-Crocker favored implementing the agreed protocol and gaining operational experience before optional changes, while recognizing future efficiency and reliability improvements.
-
-## Official record
-
-[Official text](https://www.rfc-editor.org/rfc/rfc73.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc73.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. All batch numbers are issued. These are historical documents, not production protocol recommendations.
-
-## Applications and exercise
-
-Bank API evidence reviews; cloud optimization backlogs; distributed-system experiment planning. Selected: Distinguish necessary changes from optional changes lacking operational observations.
-
-## Boundaries and tradeoffs
-
-Sample count is a modern teaching input, not a quality measure or statistical proof. Nothing automatically authorizes a change. Educational model, not historical compliance. Fixed sample CLI inputs can be changed in source to explore alternatives.
-
-## Run from repository root with Go 1.22+
-
-```sh
-go run ./cmd/evidence73
-go test -race ./cmd/evidence73
-go vet ./cmd/evidence73
-go build ./cmd/evidence73
-```
-
-Actual executed Go output:
-
-```json
-&quot;gather-operational-evidence&quot;
-```
-
-Tests are in main_test.go and exercise valid and invalid decisions. The batch ledger records executed checks and publication verification.
-
-[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc73/) is static saved Go output, not a live backend.
-</pre></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 73 &middot; Change necessity and operational evidence</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 73 &middot; Change necessity and operational evidence</h1>
+<p>RFC 73 is a single page written by Steve Crocker on 25 September 1970, answering Bill Crowther's suggestion in NWG/RFC #67. Crocker calls the suggestion a good one and then declines to act on it: his current policy is to encourage the most rapid implementation of the protocol in document #1, and the suggested modification should be delayed. It seems to him most important, he writes, to gain experience using the network before making changes to the protocol which are not dictated by necessity. He had polled several sites, and reports that sites with NCP implementations under way tended to agree with this policy, while sites further behind tended to want the change.</p>
+<p>On changes in general he is not opposed: he believes changes are necessary to improve the efficiency, provide greater flexibility and guarantee reliability. Many people could suggest changes already, but he suspects clearer ideas will emerge from usage.</p>
+<p>This lab reads that one-page policy as a triage rule and applies it to named proposed changes. A change said to be dictated by necessity is reviewed on that ground, <code>review-necessity</code>. A change that is not, and for which usage has so far produced no operational observations, is delayed: <code>gather-operational-evidence</code>. A change that is not dictated by necessity but does have observations from usage behind it can be reviewed against them, <code>review-with-evidence</code>. Each row below is one proposed change from the committed sample input.</p>
+<table><thead><tr><th scope="col">Proposed change</th><th scope="col">Dictated by necessity</th><th scope="col">Operational observations</th><th scope="col">Decision</th><th scope="col">Delayed for usage</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>Crowther&#39;s suggestion in NWG/RFC #67, as RFC 73 found it</td><td>no</td><td>0</td><td><code>gather-operational-evidence</code></td><td>yes</td><td>no necessity is claimed and no operational observations exist yet, so the change is delayed until experience using the network supplies them</td></tr>
+<tr><td>A change dictated by necessity, reviewed on that ground</td><td>yes</td><td>0</td><td><code>review-necessity</code></td><td>no</td><td>the change is dictated by necessity, so it is reviewed on that ground rather than delayed for usage</td></tr>
+<tr><td>An optional change with observations that emerged from usage</td><td>no</td><td>12</td><td><code>review-with-evidence</code></td><td>no</td><td>no necessity is claimed, but 12 operational observation(s) have emerged from usage, so the change can be reviewed against them</td></tr>
+<tr><td>Rejected: a negative operational observation count</td><td>no</td><td>-1</td><td>&mdash;</td><td>&mdash;</td><td><strong>Rejected:</strong> a change cannot have -1 operational observations: negative sample count</td></tr>
+</tbody></table>
+<p>The observation count is a modern teaching input, not something RFC 73 defines. Crocker never quantifies experience; he polls sites and judges. Counting observations here only separates "usage has told us something" from "usage has told us nothing yet", and a count is not a measure of the observations' quality or a statistical argument. No decision here authorizes a change: every path ends in a review by people, which is what the note itself describes.</p>
+<p>This models the triage only. It does not model the protocol in document #1, Crowther's actual suggestion in NWG/RFC #67, the poll of sites or the split Crocker found between sites that were implementing and sites that were behind. RFC 73 is an administrative policy note rather than a protocol specification, so this lab is an administrative decision tool, not a protocol implementation or standards compliance.</p>
+<p>Static saved Go output; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc73.txt">Official RFC 73</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

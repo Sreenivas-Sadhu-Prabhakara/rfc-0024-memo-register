@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "Two crates, one sent on and delivered: the lab's original fixed example",
+      "initial": { "local": 2, "transit": 0, "remote": 0 },
+      "transfers": [
+        { "from": "local", "to": "transit" },
+        { "from": "transit", "to": "remote" }
+      ]
+    },
+    {
+      "name": "A full round trip returns every crate to the local end",
+      "initial": { "local": 2, "transit": 0, "remote": 0 },
+      "transfers": [
+        { "from": "local", "to": "transit" },
+        { "from": "transit", "to": "remote" },
+        { "from": "remote", "to": "transit" },
+        { "from": "transit", "to": "local" }
+      ]
+    },
+    {
+      "name": "Capacity three: both ends holding crates while one is in flight",
+      "initial": { "local": 1, "transit": 1, "remote": 1 },
+      "transfers": [
+        { "from": "transit", "to": "remote" },
+        { "from": "remote", "to": "transit" },
+        { "from": "local", "to": "transit" }
+      ]
+    },
+    {
+      "name": "Refused: the remote end has no crate to send back",
+      "initial": { "local": 1, "transit": 0, "remote": 0 },
+      "transfers": [
+        { "from": "local", "to": "transit" },
+        { "from": "remote", "to": "local" },
+        { "from": "transit", "to": "remote" }
+      ]
+    }
+  ]
+}

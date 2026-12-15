@@ -1,2 +1,56 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 49 Go lab</title><body><h1>RFC 49: Conversations with S. Crocker (UCLA)</h1><p>Meyer recorded April 1970 design discussions: interrupt handling must work when normal input is blocked, local NCP internals should remain opaque, and user versus process identity affects access to connections.</p><p>RFC Editor status: UNKNOWN; source: Legacy. No updates or obsoleting relationships are recorded. No RFC in this batch is recorded as obsoleted; UNKNOWN is not a standards-track or current deployment recommendation.</p><h2>Applications</h2><p>Bank tenant ownership exercises; cloud resource policy review; process-to-connection ownership experiments.</p><h2>Selected exercise</h2><p>Compare supplied actor and owner labels for four operations.</p><h2>Actual Go output</h2><pre>{&quot;actor&quot;:&quot;bob&quot;,&quot;owner&quot;:&quot;alice&quot;,&quot;operation&quot;:&quot;send&quot;,&quot;allowed&quot;:false,&quot;reason&quot;:&quot;owner mismatch&quot;}
-</pre><h2>Run</h2><pre>printf &#x27;%s&#x27; &#x27;{&quot;actor&quot;:&quot;bob&quot;,&quot;owner&quot;:&quot;alice&quot;,&quot;operation&quot;:&quot;send&quot;}&#x27; | go run ./cmd/ownership49</pre><h2>Tests</h2><p>Matching and mismatching owners across connect, accept, send and receive; missing identities and unsupported operations.</p><p>Local Go race tests, vet and build passed on 2026-12-12.</p><h2>Limits</h2><p>Labels are caller supplied and unauthenticated. Equality illustrates a policy only; it provides no authentication, authorization service, or historical NCP implementation.</p><p>Educational simulation. Static hosted report; no live Go backend. Not historical standards compliance.</p><a href="https://www.rfc-editor.org/info/rfc49/">Official RFC source and status</a> | <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/ownership49">MIT source, tests and instructions</a></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 49 &middot; Socket ownership check</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 49 &middot; Socket ownership check</h1>
+<p>RFC 49 is Edwin Meyer's record of two telephone conversations with Steve Crocker in April 1970 about the host-host protocol: interrupts, socket identifiers, character sets, queueing of connection requests, and how a user should log in to a foreign host. Most of it is unsettled argument, but one point is put as a law. Reviewing a login scheme that would let a logger process borrow a user's own sockets, Meyer objects that a malicious process could tie up sockets 0 and 1 and talk to the logger in a real user's place, and concludes that <em>no process whatsoever may request or accept connections or transmit or receive data over a socket having a user code not its own</em>.</p>
+<p>This lab applies that law literally. Each request names an actor, the user code owning the socket, and one of the four operations the law covers: <code>connect</code> (request a connection), <code>accept</code>, <code>send</code> (transmit data) and <code>receive</code>. The operation is allowed only when the actor and the owner are the same label. A request with a missing label, or an operation outside the four, is rejected before the ownership check rather than decided. RFC 49 excuses an NCP process responsible for the transmission, and a privileged process closing or rejecting someone else's connection; neither exception is modelled here, so both would be denied.</p>
+<article><h2>A process using a socket with its own user code</h2>
+<p>4 requests &middot; Allowed: 4 &middot; Denied: 0 &middot; Rejected: 0</p>
+<table>
+<thead><tr><th scope="col">Actor</th><th scope="col">Socket owner</th><th scope="col">Operation</th><th scope="col">Verdict</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td>alice</td><td>alice</td><td>connect <small>(request a connection)</small></td><td>allowed</td><td>matching owner</td></tr>
+<tr><td>alice</td><td>alice</td><td>accept <small>(accept a connection)</small></td><td>allowed</td><td>matching owner</td></tr>
+<tr><td>alice</td><td>alice</td><td>send <small>(transmit data)</small></td><td>allowed</td><td>matching owner</td></tr>
+<tr><td>alice</td><td>alice</td><td>receive <small>(receive data)</small></td><td>allowed</td><td>matching owner</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>The masquerade RFC 49 calls a dangerous security breach</h2>
+<p>4 requests &middot; Allowed: 0 &middot; Denied: 4 &middot; Rejected: 0</p>
+<table>
+<thead><tr><th scope="col">Actor</th><th scope="col">Socket owner</th><th scope="col">Operation</th><th scope="col">Verdict</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td>bob</td><td>alice</td><td>connect <small>(request a connection)</small></td><td>denied</td><td>owner mismatch</td></tr>
+<tr><td>bob</td><td>alice</td><td>accept <small>(accept a connection)</small></td><td>denied</td><td>owner mismatch</td></tr>
+<tr><td>bob</td><td>alice</td><td>send <small>(transmit data)</small></td><td>denied</td><td>owner mismatch</td></tr>
+<tr><td>bob</td><td>alice</td><td>receive <small>(receive data)</small></td><td>denied</td><td>owner mismatch</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Unmodelled: the NCP and privileged-process exceptions are denied too</h2>
+<p>2 requests &middot; Allowed: 0 &middot; Denied: 2 &middot; Rejected: 0</p>
+<table>
+<thead><tr><th scope="col">Actor</th><th scope="col">Socket owner</th><th scope="col">Operation</th><th scope="col">Verdict</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td>ncp</td><td>alice</td><td>send <small>(transmit data)</small></td><td>denied</td><td>owner mismatch</td></tr>
+<tr><td>privileged</td><td>alice</td><td>accept <small>(accept a connection)</small></td><td>denied</td><td>owner mismatch</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Rejected: a missing label and an operation outside the four</h2>
+<p>3 requests &middot; Allowed: 0 &middot; Denied: 0 &middot; Rejected: 3</p>
+<table>
+<thead><tr><th scope="col">Actor</th><th scope="col">Socket owner</th><th scope="col">Operation</th><th scope="col">Verdict</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td>&mdash;</td><td>alice</td><td>send <small>(transmit data)</small></td><td>rejected</td><td>actor and owner required</td></tr>
+<tr><td>alice</td><td>&mdash;</td><td>send <small>(transmit data)</small></td><td>rejected</td><td>actor and owner required</td></tr>
+<tr><td>alice</td><td>alice</td><td>close <small>(not one of the four RFC 49 operations)</small></td><td>rejected</td><td>unsupported operation</td></tr>
+</tbody>
+</table>
+</article>
+
+<p>Actor and owner are labels supplied by whoever writes the scenario. Nothing here authenticates them, so a matching pair proves only that two strings are equal. The check is a policy illustration, not an authentication or authorization service, and not an implementation of a 1970 NCP.</p>
+<p>Static saved Go output, not a live backend. Run the command line tool for custom input.</p>
+<p><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

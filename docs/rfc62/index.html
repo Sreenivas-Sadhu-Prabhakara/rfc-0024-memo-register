@@ -1,37 +1,31 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 62 lab</title><body><h1>RFC 62</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 62: Systems for Interprocess Communication in a Resource Sharing Computer Network
-
-Walden revised the IPC study in August 1970 and distinguished passing a port number from transferring a port. The old process must stop using a transferred port; the paper also discusses process-driven flow control and mobility.
-
-## Official status
-
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: none; obsoletes: RFC61; obsoleted_by: none. No errata URL is listed in metadata.
-
-[Official text](https://www.rfc-editor.org/rfc/rfc62.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc62.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
-
-## Applications and selected exercise
-
-Bank worker ownership handoff; cloud resource lease teaching; distributed stale-owner rejection. Selected: Transfer symbolic ownership using actor and generation checks.
-
-## Tradeoffs and boundaries
-
-Generation counters are a modern educational addition. No distributed consensus, durable fencing, authenticated capabilities or full IPC implementation. Single-threaded model only. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-go run ./cmd/ownership62
-go test -race ./cmd/ownership62
-go vet ./cmd/ownership62
-go build ./cmd/ownership62
-```
-
-Actual output:
-
-```json
-{&quot;Owner&quot;:&quot;worker-b&quot;,&quot;Generation&quot;:1}
-```
-
-Tests cover successful transfers, stale actor/generation rejection and unchanged state on failure. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc62/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 62 &middot; Port ownership handoff and the stale holder</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 62 &middot; Port ownership handoff and the stale holder</h1>
+<p>RFC 62, D. C. Walden's <em>A System for Interprocess Communication in a Resource Sharing Computer Network</em>, is dated 3 August 1970 and its own header says it supersedes NWG/RFC 61. It is the revised version of that earlier note, so this repository's RFC 61 lab, <code>cmd/rendezvous61</code>, models the document RFC 62 replaced; the two are the same study at two stages.</p>
+<p>Walden builds resource sharing out of processes that talk through <em>ports</em>: a process does a SEND from one port and a RECEIVE into another, and a connection exists when a SEND port and a RECEIVE port have been matched up. The note is careful to separate two things that look alike. Passing a port <em>number</em> only tells another process which port to name. Passing the <em>port</em> moves the right to use it. Of that move RFC 62 says it is crucial that, once a process transfers a port to some other process, the first process no longer use the port. Walden's worked example is a teletype: the scanner-process keeps the SEND port while the RECEIVE port travels from the logger-process to the executive-process, and the numbers were safe to reuse only as long as they reached one copy of the executive at a time. He notes that a protected object system of capabilities, with only one capability for a port in existence at any moment, is one mechanism that would enforce the rule, and that without such a mechanism a port moves implicitly whenever processes merely use it at disjoint times.</p>
+<p>This lab computes that single-holder rule. A port starts out held by a named process at a generation number, and each case makes an ordered series of handoff attempts against it. An attempt is accepted only when the acting process is the current holder and names the generation the port actually stands at; on acceptance the port moves and the generation advances by one. Anything else &mdash; a process that has already given the port away, a generation the port has left behind, a missing actor or receiver &mdash; is refused and changes nothing, which is how a stale holder is caught. The generation counter is a modern educational stand-in for Walden's capability, not something RFC 62 specifies.</p>
+<article><h2>The lab&#39;s original fixed example: worker-a hands the port to worker-b</h2>
+<p>Held at the start by worker-a at generation 0 &middot; Attempts accepted: 1 &middot; Refused: 0 &middot; Held at the end by worker-b at generation 1</p>
+<table><thead><tr><th scope="col">Attempt</th><th scope="col">Acting process</th><th scope="col">Receiving process</th><th scope="col">Generation named</th><th scope="col">Accepted</th><th scope="col">Port after</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>1</td><td>worker-a</td><td>worker-b</td><td>0</td><td>yes</td><td>worker-b at generation 1</td><td>&#34;worker-a&#34; held the port at generation 0, so it passes to &#34;worker-b&#34;</td></tr>
+</tbody></table></article><article><h2>A teletype RECEIVE port travels, and the previous holder tries to use it again</h2>
+<p>Held at the start by logger-process at generation 0 &middot; Attempts accepted: 2 &middot; Refused: 3 &middot; Held at the end by fortran-process at generation 2</p>
+<table><thead><tr><th scope="col">Attempt</th><th scope="col">Acting process</th><th scope="col">Receiving process</th><th scope="col">Generation named</th><th scope="col">Accepted</th><th scope="col">Port after</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>1</td><td>logger-process</td><td>executive-process</td><td>0</td><td>yes</td><td>executive-process at generation 1</td><td>&#34;logger-process&#34; held the port at generation 0, so it passes to &#34;executive-process&#34;</td></tr>
+<tr><td>2</td><td>logger-process</td><td>fortran-process</td><td>1</td><td>no</td><td>executive-process at generation 1</td><td>stale or unauthorized handoff: &#34;logger-process&#34; does not hold the port, &#34;executive-process&#34; does</td></tr>
+<tr><td>3</td><td>executive-process</td><td>fortran-process</td><td>1</td><td>yes</td><td>fortran-process at generation 2</td><td>&#34;executive-process&#34; held the port at generation 1, so it passes to &#34;fortran-process&#34;</td></tr>
+<tr><td>4</td><td>fortran-process</td><td>executive-process</td><td>1</td><td>no</td><td>fortran-process at generation 2</td><td>stale or unauthorized handoff: generation 1 is stale, the port stands at generation 2</td></tr>
+<tr><td>5</td><td>fortran-process</td><td>&mdash;</td><td>2</td><td>no</td><td>fortran-process at generation 2</td><td>stale or unauthorized handoff: the attempt names no receiving process</td></tr>
+</tbody></table></article><article><h2>A port whose generation counter is exhausted cannot move again</h2>
+<p>Held at the start by scanner-process at generation 18446744073709551615 &middot; Attempts accepted: 0 &middot; Refused: 1 &middot; Held at the end by scanner-process at generation 18446744073709551615</p>
+<table><thead><tr><th scope="col">Attempt</th><th scope="col">Acting process</th><th scope="col">Receiving process</th><th scope="col">Generation named</th><th scope="col">Accepted</th><th scope="col">Port after</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>1</td><td>scanner-process</td><td>logger-process</td><td>18446744073709551615</td><td>no</td><td>scanner-process at generation 18446744073709551615</td><td>stale or unauthorized handoff: the generation counter is exhausted and cannot advance</td></tr>
+</tbody></table></article><article><h2>Rejected: a port that starts out held by nobody</h2>
+<p><strong>Rejected:</strong> a port must start out held by some process, but the owner is blank</p>
+</article>
+<p>A refused attempt leaves the port exactly where it was, so the row after a refusal shows the same holder and generation as the row before it. That is the property worth reading: the rule does not merely report a stale holder, it declines to act on one.</p>
+<p>This models symbolic ownership only. It is not an IPC implementation: there are no SEND or RECEIVE system calls, no rendezvous of SEND and RECEIVE ports, no messages, no process-driven flow control, no well-known permanent ports, and no RECEIVE ANY. It has no capabilities, no authentication, no durable fencing and no distributed consensus, so it proves nothing about who really holds a port in a real network; the generation counter stands in for all of that. Cases are independent and the model is single-threaded. An educational model of a historical document, not standards compliance or a production protocol recommendation.</p>
+<p>Static saved Go output; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc62.txt">Official RFC 62</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

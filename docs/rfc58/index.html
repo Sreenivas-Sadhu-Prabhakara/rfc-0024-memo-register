@@ -1,37 +1,43 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 58 lab</title><body><h1>RFC 58</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 58: Logical Message Synchronization
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 58 &middot; Byte-count framing over an undelimited stream</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 58 &middot; Byte-count framing over an undelimited stream</h1>
+<p>RFC 58, written by T. P. Skinner at MIT Project MAC in June 1970, raises a problem instead of settling it. The network meeting had discussed whether a logical message must begin on a physical message boundary, and the solution that &ldquo;seemed most pleasing&rdquo; was to put some sort of bit count or data type specification in front of each logical message. But if the relation between physical and logical messages is severed completely, Skinner points out, the network becomes &ldquo;a virtually infinite bit stream with no physical delineations&rdquo;. A header and a count work &ldquo;as long as there are no errors along the line&rdquo;; once a bit is dropped there is no way to find the start of the next logical message except brute force &mdash; shifting the stream along and &ldquo;seeing if the data looked reasonable&rdquo; &mdash; which is slow and can produce false synchronism.</p>
+<p>This lab reads exactly that kind of stream. Each logical message is preceded by a two-byte big-endian byte count, and nothing else marks where a message starts or ends. The decoder believes the count, because it has nothing else to believe: it cannot tell a good count from a corrupted one, so a damaged count is followed past the end of its message and the failure surfaces somewhere later in the stream, or not at all. Each case below is one octet stream. The chunk column is how many bytes each read returned, which shows that the decoder does not depend on physical read boundaries &mdash; and therefore cannot use them to resynchronize either.</p>
+<article><h2>Two logical messages, each preceded by its byte count</h2>
+<p>Stream: <code>0003 616263 0001 78</code> &middot; 8 byte(s) &middot; Read size: whole stream &middot; Logical messages decoded: 2</p>
 
-Skinner raised logical versus physical framing and false synchronization in June 1970 without prescribing a solution.
+<table>
+<thead><tr><th scope="col">Message</th><th scope="col">Declared byte count</th><th scope="col">Payload bytes</th><th scope="col">Payload as text</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>3</td><td><code>616263</code></td><td><code>abc</code></td></tr>
+<tr><td>2</td><td>1</td><td><code>78</code></td><td><code>x</code></td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>The same stream delivered one byte per read</h2>
+<p>Stream: <code>0003 616263 0001 78</code> &middot; 8 byte(s) &middot; Read size: 1 byte(s) per read &middot; Logical messages decoded: 2</p>
 
-## Official status
+<table>
+<thead><tr><th scope="col">Message</th><th scope="col">Declared byte count</th><th scope="col">Payload bytes</th><th scope="col">Payload as text</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>3</td><td><code>616263</code></td><td><code>abc</code></td></tr>
+<tr><td>2</td><td>1</td><td><code>78</code></td><td><code>x</code></td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Rejected: a single corrupted bit in a byte count derails every later message</h2>
+<p>Stream: <code>0003 6869 0005 7468657265</code> &middot; 11 byte(s) &middot; Read size: whole stream &middot; Logical messages decoded: 0</p>
+<p><strong>Rejected:</strong> frame exceeds 1024 bytes</p>
 
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed in metadata.
+</article>
+<article><h2>Rejected: a logical message cut short mid-payload</h2>
+<p>Stream: <code>0005 6162</code> &middot; 4 byte(s) &middot; Read size: whole stream &middot; Logical messages decoded: 0</p>
+<p><strong>Rejected:</strong> truncated payload: unexpected EOF</p>
 
-[Official text](https://www.rfc-editor.org/rfc/rfc58.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc58.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
+</article>
 
-## Applications and selected exercise
-
-Bank event framing; cloud log corruption teaching; distributed stream parsing. Selected: Two-byte byte-count prefixes with a 1024-byte frame limit; arbitrary read chunks are supported.
-
-## Tradeoffs and boundaries
-
-Modern format, no historical encoding or resynchronization guarantee; accumulated output has no total-memory bound. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-printf &#x27;\000\003abc&#x27; | go run ./cmd/framing58
-go test -race ./cmd/framing58
-go vet ./cmd/framing58
-go build ./cmd/framing58
-```
-
-Actual output:
-
-```json
-[&quot;YWJj&quot;]
-```
-
-Tests cover fragmented reads, truncated headers/payloads, oversize frames, empty stream. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc58/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<p>A rejected stream yields no messages at all here, not a partial list: the decoder stops at the first count it cannot honour, and everything after that point is unreadable without the brute-force search RFC 58 describes. That is the cost the memo is pointing at, and this lab does not implement any recovery from it &mdash; no resynchronization, no error message back to the sending host, no flush-and-restart handshake, and no reinstated physical boundary to scan for a plausible header. Byte counts are an educational modern stand-in for the bit count RFC 58 discusses, with a 1024-byte ceiling per message that the memo does not specify. An educational reading of a 1970 problem statement, not standards compliance or a production framing recommendation.</p>
+<p>Static saved Go output, not a live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc58.txt">Official RFC 58</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

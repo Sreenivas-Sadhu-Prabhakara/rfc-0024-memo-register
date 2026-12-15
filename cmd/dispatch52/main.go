@@ -1,42 +1,57 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
-	"sort"
 )
 
-func audit(expected, actual []string) ([]string, error) {
-	want := map[string]bool{}
-	for _, id := range expected {
-		if id == "" || want[id] {
-			return nil, fmt.Errorf("invalid roster")
-		}
-		want[id] = true
-	}
-	counts := map[string]int{}
-	for _, id := range actual {
-		counts[id]++
-	}
-	out := []string{}
-	for id := range want {
-		if counts[id] != 1 {
-			out = append(out, fmt.Sprintf("%s: expected 1, got %d", id, counts[id]))
-		}
-	}
-	for id := range counts {
-		if !want[id] {
-			out = append(out, id+": unexpected")
-		}
-	}
-	sort.Strings(out)
-	return out, nil
-}
 func main() {
-	out, e := audit([]string{"api", "cloud"}, []string{"api", "api", "extra"})
-	if e != nil {
-		panic(e)
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	json.NewEncoder(os.Stdout).Encode(out)
+}
+
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("dispatch52", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: dispatch52 [-html] < scenario.json")
+	}
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
+	}
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
 }

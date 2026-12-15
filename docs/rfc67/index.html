@@ -1,37 +1,58 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 67 lab</title><body><h1>RFC 67</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 67: Proposed Change to Host/IMP Spec to Eliminate Marking
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 67 &middot; One week notice and the Host readiness gate</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 67 &middot; One week notice and the Host readiness gate</h1>
+<p>RFC 67 carries an observation Dave Walden made before he left for Norway: a simple change to the Host/IMP specifications would eliminate all &ldquo;marking&rdquo; problems. Separate the leader from the text of a regular message and send them as two consecutive messages instead of one packed message, in both directions, and the text then starts on a word boundary no matter what the word lengths of the machines involved. Crowther reports that BBN could see no disadvantages, that Host reactions ranged from neutral to wildly enthusiastic, and that BBN tentatively planned to implement it.</p>
+<p>The note also states the coordination problem that comes with it. The change &ldquo;will involve Host program changes, and &hellip; the new release must be scheduled to coincide with those changes&rdquo;, so BBN proposed sending modified Host spec text &ldquo;along with a one week notice of the new release&rdquo;. This lab computes that release gate. Each case below gives the day the notice went out, the day the new IMP release is scheduled for, and every Host whose program must change with it. The release may proceed only when a full week of notice has elapsed and every listed Host is ready. Days are plain integers on a logical calendar taken from the input; nothing reads a system clock, so the figures below are reproducible.</p>
+<article><h2>One week notice, both Hosts have changed their programs</h2>
+<p>Notice day 0 &middot; release day 7 &middot; notice elapsed: 7 day(s), a full week &middot; Hosts ready: 2 of 2</p>
+<p><strong>Release may proceed</strong></p>
+<p>a full week of notice and every listed Host ready, so the release can be scheduled to coincide with the Host changes</p>
+<table>
+<thead><tr><th scope="col">Host</th><th scope="col">Host program change</th></tr></thead>
+<tbody>
+<tr><td><code>ucla-sigma-7</code></td><td>ready</td></tr>
+<tr><td><code>sri-940</code></td><td>ready</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Six days is short of the one week notice RFC 67 proposes</h2>
+<p>Notice day 0 &middot; release day 6 &middot; notice elapsed: 6 day(s), short of a week &middot; Hosts ready: 1 of 1</p>
+<p><strong>Release held</strong></p>
+<p>the notice ran 6 day(s), short of the one week notice RFC 67 proposes, so the release is held</p>
+<table>
+<thead><tr><th scope="col">Host</th><th scope="col">Host program change</th></tr></thead>
+<tbody>
+<tr><td><code>ucla-sigma-7</code></td><td>ready</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Ample notice, but one Host has not changed its program</h2>
+<p>Notice day 3 &middot; release day 17 &middot; notice elapsed: 14 day(s), a full week &middot; Hosts ready: 2 of 3</p>
+<p><strong>Release held</strong></p>
+<p>Host program changes are still outstanding at ucsb-360-75, so the release is held</p>
+<table>
+<thead><tr><th scope="col">Host</th><th scope="col">Host program change</th></tr></thead>
+<tbody>
+<tr><td><code>ucla-sigma-7</code></td><td>ready</td></tr>
+<tr><td><code>ucsb-360-75</code></td><td>outstanding</td></tr>
+<tr><td><code>utah-pdp-10</code></td><td>ready</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Rejected: the release is dated before the notice went out</h2>
+<p>Notice day 9 &middot; release day 4 &middot; notice elapsed: &mdash; &middot; Hosts ready: 1 of 1</p>
+<p><strong>Rejected: notice day 9 and release day 4: invalid dates</strong></p>
+<p>rejected before the gate was evaluated</p>
+<table>
+<thead><tr><th scope="col">Host</th><th scope="col">Host program change</th></tr></thead>
+<tbody>
+<tr><td><code>sri-940</code></td><td>ready</td></tr>
+</tbody>
+</table>
+</article>
 
-Crowther proposed separating leader and text into consecutive messages so text starts on a word boundary, and coordinating host changes with an IMP release and one week notice. The source does not print a date; metadata lists January 1970.
-
-## Official status
-
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed in metadata.
-
-[Official text](https://www.rfc-editor.org/rfc/rfc67.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc67.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
-
-## Applications and selected exercise
-
-Bank API migration readiness; cloud protocol rollout review; distributed release coordination. Selected: Check seven elapsed logical days of notice and readiness of every listed participant.
-
-## Tradeoffs and boundaries
-
-A modern release-policy tool inspired by the coordination note, not a protocol. All-host readiness and nonempty roster are teaching choices. Integer days, no calendar or automated deployment. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-go run ./cmd/release67
-go test -race ./cmd/release67
-go vet ./cmd/release67
-go build ./cmd/release67
-```
-
-Actual output:
-
-```json
-true
-```
-
-Tests cover notice boundary, missing/unready hosts and invalid date ordering. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc67/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<p>An all-Hosts-ready rule is deliberately strict: one unready Host holds the whole release, because the leader-and-text split is not backwards compatible with a Host that still expects one packed message. A roster with no Hosts on it is treated as not ready rather than as trivially ready, since nothing has been confirmed. Neither rule appears in the note; both are modelling choices.</p>
+<p>This is a release-coordination exercise inspired by a 1970 design note, not a protocol. It does not implement the leader-and-text split itself, carries no Host/IMP message format, no word-boundary arithmetic and no deployment machinery, and its logical day counter is not a calendar: there are no weekends, time zones or notice-delivery delays. An educational model of a historical document, not standards compliance or a production release-policy recommendation.</p>
+<p>Static saved Go output, not a live backend. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

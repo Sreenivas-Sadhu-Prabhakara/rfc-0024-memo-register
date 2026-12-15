@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "name": "The original sample: team-a leaves the list, team-c takes its place",
+      "roster": ["team-a", "team-b"],
+      "delete": "team-a",
+      "add": "team-c"
+    },
+    {
+      "name": "A replacement in the middle leaves every other position alone",
+      "roster": ["ops-east", "ops-west", "records", "audit", "billing"],
+      "delete": "records",
+      "add": "records-archive"
+    },
+    {
+      "name": "Refused: the name to add is already a recipient",
+      "roster": ["ops-east", "ops-west", "audit"],
+      "delete": "ops-east",
+      "add": "audit"
+    },
+    {
+      "name": "Refused: the list names the departing recipient twice",
+      "roster": ["team-a", "team-b", "team-a"],
+      "delete": "team-a",
+      "add": "team-c"
+    }
+  ]
+}

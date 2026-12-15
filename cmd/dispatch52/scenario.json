@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "Release notice to the API and cloud teams",
+      "roster": ["api", "cloud"],
+      "deliveries": ["api", "api", "extra"]
+    },
+    {
+      "name": "Incident bulletin reconciled exactly, out of order",
+      "roster": ["api", "cloud", "ledger"],
+      "deliveries": ["cloud", "ledger", "api"]
+    },
+    {
+      "name": "Courier log missed two recipients and triple-logged another",
+      "roster": ["api", "cloud", "ledger", "treasury"],
+      "deliveries": ["api", "api", "api", "ledger", "mailroom"]
+    }
+  ]
+}

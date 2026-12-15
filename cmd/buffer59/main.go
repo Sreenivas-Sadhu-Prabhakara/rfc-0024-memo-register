@@ -1,18 +1,57 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
 )
 
-func emit(v any) { json.NewEncoder(os.Stdout).Encode(v) }
-func compare(capacity, reserved, used, demand int) (int, int, error) {
-	if capacity < 0 || reserved < 0 || used < 0 || demand < 0 || reserved > capacity || used > reserved {
-		return 0, 0, fmt.Errorf("invalid capacity")
+func main() {
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	fixed := min(demand, reserved-used)
-	shared := min(demand, capacity-used)
-	return fixed, shared, nil
 }
-func main() { a, b, _ := compare(100, 50, 10, 80); emit([]int{a, b}) }
+
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("buffer59", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: buffer59 [-html] < scenario.json")
+	}
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
+	}
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
+}

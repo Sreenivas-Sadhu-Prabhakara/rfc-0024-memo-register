@@ -1,35 +1,68 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 68 Go lab</title><body><h1>RFC 68</h1><pre style="white-space:pre-wrap"># RFC 68: Comments on Memory Allocation Control Commands: CEASE, ALL, GVB, RET, and RFNM
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 68 &middot; Receipt acknowledgment state machine</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 68 &middot; Receipt acknowledgment state machine</h1>
+<p>Michel Elie wrote on 31 August 1970 that the buffer allocation scheme then in the protocol was "rather complicated because it necessitates two parallel mechanisms", and that it was not obvious both were necessary. His specific objection was about the Request for Next Message. The RFNM is sent back from the receiving Imp once the message has been reconstituted and its first packet handed to the host, so, in Elie's words, "nothing insures that the whole message has been accepted and correctly received by the host". The host is free to stop accepting data for any length of time, while the link has already been unblocked, so another message may arrive and congest the Imp's memory.</p>
+<p>Elie's proposal is that the acknowledgment be initiated by the receiving host instead, as a statement about correct reception, in one of three forms: <code>ACK (CONTINUE)</code> when the message arrived and space remains, <code>ACK (CEASE)</code> when no space is left, and <code>NAK (REPEAT)</code> when the message needs sending again. He notes that repetition would also be initiated when no reply comes at all, that CEASE corresponds to the WABT of classic transmission procedures, and that transmission could be resumed by a later CONTINUE or by a RESUME from the receiving end. This folds the memory allocation mechanism into the acknowledgment, so the user process "only sees a varying global transmission speed of its data on a connection".</p>
+<p>This lab is the state machine for one connection carrying one outstanding symbolic message. It tracks three things: whether a message is retained awaiting an acknowledgment, whether the connection is paused by a CEASE, and how many send attempts the session has spent against a budget of three. Each named case below replays an event sequence against a fresh connection and reports which events the machine accepted and which it refused.</p>
+<table><thead><tr><th scope="col">Event</th><th scope="col">RFC 68 form</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>send</code></td><td>message sent</td><td>the sending host transmits a message and retains it until the receiving host answers</td></tr>
+<tr><td><code>continue</code></td><td>ACK (CONTINUE)</td><td>the message was accepted and space remains, so the connection carries on</td></tr>
+<tr><td><code>cease</code></td><td>ACK (CEASE)</td><td>no more space on this connection: the WABT of classic transmission procedures</td></tr>
+<tr><td><code>repeat</code></td><td>NAK (REPEAT)</td><td>the message arrived damaged, so the sending host transmits it again</td></tr>
+<tr><td><code>timeout</code></td><td>no reply</td><td>nothing came back, which RFC 68 says also initiates repetition</td></tr>
+</tbody></table>
+<article><h2>The sequence this lab shipped with: send, NAK (REPEAT), ACK (CEASE)</h2>
+<p>Events: <code>send → repeat → cease</code></p>
 
-Elie questioned whether IMP receipt proved complete, correct host receipt. He proposed host acknowledgments controlling continuation, pausing and repetition.
+<p>Accepted: 3 &middot; Refused: 0 &middot; Attempts spent: 2 of 3 &middot; Final state: paused, awaiting CONTINUE or RESUME</p>
+<table>
+<thead><tr><th scope="col">Step</th><th scope="col">Event</th><th scope="col">RFC 68 form</th><th scope="col">Accepted</th><th scope="col">Message retained</th><th scope="col">Paused</th><th scope="col">Attempts</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>send</code></td><td>message sent</td><td>yes</td><td>yes</td><td>no</td><td>1</td></tr>
+<tr><td>2</td><td><code>repeat</code></td><td>NAK (REPEAT)</td><td>yes</td><td>yes</td><td>no</td><td>2</td></tr>
+<tr><td>3</td><td><code>cease</code></td><td>ACK (CEASE)</td><td>yes</td><td>no</td><td>yes</td><td>2</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>CEASE is the WABT: a paused connection refuses a send until CONTINUE</h2>
+<p>Events: <code>send → cease → send → continue → send</code></p>
 
-## Official record
+<p>Accepted: 4 &middot; Refused: 1 &middot; Attempts spent: 2 of 3 &middot; Final state: awaiting acknowledgment</p>
+<table>
+<thead><tr><th scope="col">Step</th><th scope="col">Event</th><th scope="col">RFC 68 form</th><th scope="col">Accepted</th><th scope="col">Message retained</th><th scope="col">Paused</th><th scope="col">Attempts</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>send</code></td><td>message sent</td><td>yes</td><td>yes</td><td>no</td><td>1</td></tr>
+<tr><td>2</td><td><code>cease</code></td><td>ACK (CEASE)</td><td>yes</td><td>no</td><td>yes</td><td>1</td></tr>
+<tr><td>3</td><td><code>send</code></td><td>message sent</td><td>no &mdash; cannot send</td><td>no</td><td>yes</td><td>1</td></tr>
+<tr><td>4</td><td><code>continue</code></td><td>ACK (CONTINUE)</td><td>yes</td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>5</td><td><code>send</code></td><td>message sent</td><td>yes</td><td>yes</td><td>no</td><td>2</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>No reply, then a NAK, then the retry budget is spent</h2>
+<p>Events: <code>send → timeout → repeat → timeout → continue</code></p>
 
-[Official text](https://www.rfc-editor.org/rfc/rfc68.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc68.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. All batch numbers are issued. These are historical documents, not production protocol recommendations.
+<p>Accepted: 4 &middot; Refused: 1 &middot; Attempts spent: 3 of 3 &middot; Final state: idle, free to send</p>
+<table>
+<thead><tr><th scope="col">Step</th><th scope="col">Event</th><th scope="col">RFC 68 form</th><th scope="col">Accepted</th><th scope="col">Message retained</th><th scope="col">Paused</th><th scope="col">Attempts</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>send</code></td><td>message sent</td><td>yes</td><td>yes</td><td>no</td><td>1</td></tr>
+<tr><td>2</td><td><code>timeout</code></td><td>no reply</td><td>yes</td><td>yes</td><td>no</td><td>2</td></tr>
+<tr><td>3</td><td><code>repeat</code></td><td>NAK (REPEAT)</td><td>yes</td><td>yes</td><td>no</td><td>3</td></tr>
+<tr><td>4</td><td><code>timeout</code></td><td>no reply</td><td>no &mdash; retry budget exhausted</td><td>yes</td><td>no</td><td>3</td></tr>
+<tr><td>5</td><td><code>continue</code></td><td>ACK (CONTINUE)</td><td>yes</td><td>no</td><td>no</td><td>3</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Rejected: RESUME, which RFC 68 names but this lab does not model</h2>
+<p>Events: <code>send → cease → resume</code></p>
+<p><strong>Rejected:</strong> the case was not run: step 3 names &#34;resume&#34;, which is not one of the five events this lab models</p>
 
-## Applications and exercise
+</article>
 
-Bank receipt-versus-commit teaching; cloud ingest backpressure; distributed retry inspection. Selected: One outstanding symbolic message, cease/continue and a three-attempt session budget.
-
-## Boundaries and tradeoffs
-
-No payload retention, checksum, duplicate suppression, real retransmission or payment commit. Budget across the demo is a modern choice. Educational model, not historical compliance. Fixed sample CLI inputs can be changed in source to explore alternatives.
-
-## Run from repository root with Go 1.22+
-
-```sh
-go run ./cmd/receipt68
-go test -race ./cmd/receipt68
-go vet ./cmd/receipt68
-go build ./cmd/receipt68
-```
-
-Actual executed Go output:
-
-```json
-{&quot;Pending&quot;:false,&quot;Paused&quot;:true,&quot;Attempts&quot;:2}
-```
-
-Tests are in main_test.go and exercise valid and invalid decisions. The batch ledger records executed checks and publication verification.
-
-[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc68/) is static saved Go output, not a live backend.
-</pre></body></html>
+<p>A refused event changes nothing: the row after a refusal carries the same state as the row before it, which is how the machine shows that a CEASE with nothing outstanding, or a repeat past the budget, is simply not a legal move. The attempt budget of three is a modern addition and not RFC 68's: the note sets no retry limit, and says only that repetition is initiated on a NAK or on no reply.</p>
+<p>The message here is a symbol, not bytes. The lab retains no payload, computes no check sum, suppresses no duplicates, performs no real retransmission and commits nothing. That matters because the check sum is half of Elie's argument &mdash; he cites DELO 69 for adding error detection redundancy, and warns that an undetected altered bit could have important consequences "if the text is used to update a centralized data base". This machine models only the acknowledgment control flow, not the detection that would justify a REPEAT. One connection, one outstanding message, no RESUME command, no Imp, no link blocking and no parallel allocation mechanism to compare against. It is an educational reading of a 1970 discussion note, not a protocol implementation or standards compliance.</p>
+<p>Static saved Go output, not a live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc68.txt">Official RFC 68</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

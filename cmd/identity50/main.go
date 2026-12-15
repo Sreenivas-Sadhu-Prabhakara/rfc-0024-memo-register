@@ -1,34 +1,57 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
 )
 
-type Endpoint struct {
-	User     string `json:"user"`
-	Instance string `json:"instance"`
+func main() {
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
 
-func match(a, b Endpoint, scope string) (bool, error) {
-	if a.User == "" || b.User == "" {
-		return false, fmt.Errorf("user required")
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("identity50", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
 	}
-	switch scope {
-	case "user":
-		return a.User == b.User, nil
-	case "instance":
-		if a.Instance == "" || b.Instance == "" {
-			return false, fmt.Errorf("instance required")
-		}
-		return a.User == b.User && a.Instance == b.Instance, nil
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: identity50 [-html] < scenario.json")
 	}
-	return false, fmt.Errorf("scope must be user or instance")
-}
-func main() {
-	a, b := Endpoint{"alice", "worker-1"}, Endpoint{"alice", "worker-2"}
-	u, _ := match(a, b, "user")
-	i, _ := match(a, b, "instance")
-	json.NewEncoder(os.Stdout).Encode(map[string]bool{"same_user": u, "same_instance": i})
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
+	}
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
 }

@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "name": "Type 1, 8-bit ASCII: the record this lab shipped with",
+      "record": [1, 65]
+    },
+    {
+      "name": "Type 4, YOUR Local: the second type byte is consumed",
+      "record": [4, 9, 65, 66]
+    },
+    {
+      "name": "Type 0: an arbitrarily long record, no further type bytes",
+      "record": [0, 72, 73]
+    },
+    {
+      "name": "Rejected: type 6, which the meeting did not define",
+      "record": [6, 65]
+    }
+  ]
+}

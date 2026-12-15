@@ -1,60 +1,57 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
 	"io"
 	"os"
 )
 
-type Message struct {
-	ID    string `json:"id"`
-	Class string `json:"class"`
-}
-
-func schedule(in []Message) ([]Message, error) {
-	if len(in) > 1000 {
-		return nil, fmt.Errorf("maximum 1000 messages")
-	}
-	queues := map[string][]Message{"host": {}, "control": {}, "regular": {}}
-	seen := map[string]bool{}
-	for _, m := range in {
-		if m.ID == "" || seen[m.ID] {
-			return nil, fmt.Errorf("empty or duplicate ID")
-		}
-		if _, ok := queues[m.Class]; !ok {
-			return nil, fmt.Errorf("unknown class")
-		}
-		seen[m.ID] = true
-		queues[m.Class] = append(queues[m.Class], m)
-	}
-	out := []Message{}
-	for _, class := range []string{"host", "control", "regular"} {
-		out = append(out, queues[class]...)
-	}
-	return out, nil
-}
-func run(r io.Reader, w io.Writer) error {
-	b, e := io.ReadAll(io.LimitReader(r, 65537))
-	if e != nil {
-		return e
-	}
-	if len(b) > 65536 {
-		return fmt.Errorf("input exceeds 64 KiB")
-	}
-	var in []Message
-	if e = json.Unmarshal(b, &in); e != nil {
-		return e
-	}
-	out, e := schedule(in)
-	if e != nil {
-		return e
-	}
-	return json.NewEncoder(w).Encode(out)
-}
 func main() {
-	if e := run(os.Stdin, os.Stdout); e != nil {
-		fmt.Fprintln(os.Stderr, e)
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+}
+
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("scheduler48", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: scheduler48 [-html] < scenario.json")
+	}
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
+	}
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
 }

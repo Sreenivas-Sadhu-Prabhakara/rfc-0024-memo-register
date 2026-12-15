@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "Type 2 file transfer against a cautious fixed reservation",
+      "capacity": 100,
+      "reserved": 50,
+      "used": 10,
+      "demand": 80
+    },
+    {
+      "name": "Type 1 console connection: the reservation covers it and sits idle",
+      "capacity": 100,
+      "reserved": 10,
+      "used": 1,
+      "demand": 4
+    },
+    {
+      "name": "Reservation exhausted: fixed allocation stops the flow entirely",
+      "capacity": 100,
+      "reserved": 20,
+      "used": 20,
+      "demand": 30
+    },
+    {
+      "name": "Rejected: more reserved than the NCP has buffer space",
+      "capacity": 10,
+      "reserved": 11,
+      "used": 0,
+      "demand": 1
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Crocker proposed in January 1971 a standard data stream for driving a refresh gr
 
 ## Official record
 
-[Official text](https://www.rfc-editor.org/rfc/rfc86.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc86.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: RFC125; obsoletes: none; obsoleted_by: none. No errata URL is listed. These are historical documents, not production protocol recommendations, and RFC 86 calls itself illustrative.
+[Official text](https://www.rfc-editor.org/rfc/rfc86.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc86.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: RFC125; obsoletes: none; obsoleted_by: none. An [errata page](https://www.rfc-editor.org/errata/rfc86) is listed; it does not alter the stream format this lab decodes. These are historical documents, not production protocol recommendations, and RFC 86 calls itself illustrative.
 
 ## Applications and exercise
 

@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Crowther's suggestion in NWG/RFC #67, as RFC 73 found it",
+      "necessary": false,
+      "samples": 0
+    },
+    {
+      "name": "A change dictated by necessity, reviewed on that ground",
+      "necessary": true,
+      "samples": 0
+    },
+    {
+      "name": "An optional change with observations that emerged from usage",
+      "necessary": false,
+      "samples": 12
+    },
+    {
+      "name": "Rejected: a negative operational observation count",
+      "necessary": false,
+      "samples": -1
+    }
+  ]
+}

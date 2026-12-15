@@ -1,24 +1,57 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
 )
 
-func emit(v any) { json.NewEncoder(os.Stdout).Encode(v) }
-
-type Port struct {
-	Owner      string
-	Generation uint64
-}
-
-func (p *Port) handoff(actor, next string, g uint64) error {
-	if actor == "" || next == "" || actor != p.Owner || g != p.Generation || g == ^uint64(0) {
-		return fmt.Errorf("stale or unauthorized handoff")
+func main() {
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	p.Owner = next
-	p.Generation++
-	return nil
 }
-func main() { p := Port{"worker-a", 0}; p.handoff("worker-a", "worker-b", 0); emit(p) }
+
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("ownership62", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: ownership62 [-html] < scenario.json")
+	}
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
+	}
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
+}

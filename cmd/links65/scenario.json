@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "name": "Two destinations take the first free links",
+      "links": 2,
+      "operations": [
+        { "op": "allocate", "destination": "bank-api" },
+        { "op": "allocate", "destination": "cloud-worker" }
+      ]
+    },
+    {
+      "name": "A full table refuses, then reuses the link that was released",
+      "links": 2,
+      "operations": [
+        { "op": "allocate", "destination": "bank-api" },
+        { "op": "allocate", "destination": "cloud-worker" },
+        { "op": "allocate", "destination": "settlement-feed" },
+        { "op": "release", "link": 0 },
+        { "op": "allocate", "destination": "settlement-feed" }
+      ]
+    },
+    {
+      "name": "Releases open earlier links, so the next allocation does not go to the end",
+      "links": 4,
+      "operations": [
+        { "op": "allocate", "destination": "ledger" },
+        { "op": "allocate", "destination": "statements" },
+        { "op": "allocate", "destination": "cards" },
+        { "op": "allocate", "destination": "fraud-scoring" },
+        { "op": "release", "link": 1 },
+        { "op": "release", "link": 2 },
+        { "op": "allocate", "destination": "payments" },
+        { "op": "allocate", "destination": "reconciliation" }
+      ]
+    },
+    {
+      "name": "Rejected: a release names a link outside the table",
+      "links": 2,
+      "operations": [
+        { "op": "allocate", "destination": "bank-api" },
+        { "op": "release", "link": 5 }
+      ]
+    }
+  ]
+}

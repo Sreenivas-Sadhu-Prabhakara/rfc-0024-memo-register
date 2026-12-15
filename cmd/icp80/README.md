@@ -4,7 +4,7 @@ E. Harslem and J. Heafner of RAND circulated this note on 1 December 1970 to sta
 
 ## Official record
 
-[Official text](https://www.rfc-editor.org/rfc/rfc80.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc80.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: RFC93; obsoletes: none; obsoleted_by: RFC123. No errata URL is listed. **RFC 80 is a superseded historical proposal: it was updated by RFC 93 and then obsoleted by RFC 123.** These are historical documents, not production protocol recommendations.
+[Official text](https://www.rfc-editor.org/rfc/rfc80.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc80.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: RFC66; updated_by: RFC93; obsoletes: none; obsoleted_by: RFC123. No errata URL is listed. **RFC 80 is a superseded historical proposal: it was updated by RFC 93 and then obsoleted by RFC 123.** These are historical documents, not production protocol recommendations.
 
 ## Applications and exercise
 

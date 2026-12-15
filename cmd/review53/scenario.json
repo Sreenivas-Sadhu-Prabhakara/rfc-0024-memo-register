@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "Approved after the cutoff, so the new protocol is sent out",
+      "now": 11,
+      "deadline": 10,
+      "criticism": false,
+      "accepted": true,
+      "approved": true
+    },
+    {
+      "name": "At the exact cutoff, comment is still open",
+      "now": 10,
+      "deadline": 10,
+      "criticism": false,
+      "accepted": true,
+      "approved": true
+    },
+    {
+      "name": "Accepted by the community, not yet approved by the ARPA office",
+      "now": 11,
+      "deadline": 10,
+      "criticism": false,
+      "accepted": true,
+      "approved": false
+    },
+    {
+      "name": "Rejected: a negative clock reading",
+      "now": -1,
+      "deadline": 10,
+      "criticism": false,
+      "accepted": false,
+      "approved": false
+    }
+  ]
+}

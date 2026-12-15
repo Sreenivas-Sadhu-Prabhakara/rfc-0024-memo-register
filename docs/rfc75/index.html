@@ -1,35 +1,56 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 75 Go lab</title><body><h1>RFC 75</h1><pre style="white-space:pre-wrap"># RFC 75: Network Meeting
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 75 &middot; Agenda coverage for the November 1970 network meeting</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 75 &middot; Agenda coverage for the November 1970 network meeting</h1>
+<p>RFC 75 is a one-page meeting notice, not a protocol. Taking advantage of the FJCC in Houston, Crocker scheduled a Network Working Group meeting for 8:00 p.m. on Monday 16 November 1970 in room Astro VII of the Astroworld Hotel, to discuss several topics related to the practical use of the network. He listed four: <code>(a)</code> accounting mechanisms, <code>(b)</code> documentation distribution, <code>(c)</code> person-to-person message sending and message storing, and <code>(d)</code> access to systems by foreign users. The notice then says attendees are invited to raise other topics, so those four are a floor rather than a closed list.</p>
+<p>This lab audits a proposed agenda against that floor. For each named agenda it reports which of the four topics are covered, which are missing, and which further topics were raised. The short keys are this lab's own handles for the four items; the notice gives only the prose descriptions. An agenda the validation refuses is shown in place as a rejection.</p>
+<article><h2>The formerly hardcoded agenda: only the notice&#39;s first two topics</h2>
+<p>Topics listed: <code>accounting</code>, <code>documentation</code></p>
 
-Crocker announced a meeting to discuss accounting, documentation, person-to-person messages and foreign-user access. Administrative coordination supported practical network use.
+<p>Missing: <code>messaging</code>, <code>access</code> &middot; Raised beyond the four: none</p>
+<table>
+<thead><tr><th scope="col">RFC 75 item</th><th scope="col">Topic key</th><th scope="col">As the notice words it</th><th scope="col">On this agenda</th></tr></thead>
+<tbody>
+<tr><td>(a)</td><td><code>accounting</code></td><td>accounting mechanisms</td><td>covered</td></tr>
+<tr><td>(b)</td><td><code>documentation</code></td><td>documentation distribution</td><td>covered</td></tr>
+<tr><td>(c)</td><td><code>messaging</code></td><td>person-to-person message sending and message storing</td><td>missing</td></tr>
+<tr><td>(d)</td><td><code>access</code></td><td>access to systems by foreign users</td><td>missing</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>All four topics, plus one raised from the floor as the notice invites</h2>
+<p>Topics listed: <code>accounting</code>, <code>documentation</code>, <code>messaging</code>, <code>access</code>, <code>subsidiary meetings during the FJCC</code></p>
 
-## Official record
+<p>Missing: none &mdash; all four topics are on the agenda &middot; Raised beyond the four: <code>subsidiary meetings during the FJCC</code></p>
+<table>
+<thead><tr><th scope="col">RFC 75 item</th><th scope="col">Topic key</th><th scope="col">As the notice words it</th><th scope="col">On this agenda</th></tr></thead>
+<tbody>
+<tr><td>(a)</td><td><code>accounting</code></td><td>accounting mechanisms</td><td>covered</td></tr>
+<tr><td>(b)</td><td><code>documentation</code></td><td>documentation distribution</td><td>covered</td></tr>
+<tr><td>(c)</td><td><code>messaging</code></td><td>person-to-person message sending and message storing</td><td>covered</td></tr>
+<tr><td>(d)</td><td><code>access</code></td><td>access to systems by foreign users</td><td>covered</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>An empty agenda omits every topic the notice names</h2>
+<p>Topics listed: none</p>
 
-[Official text](https://www.rfc-editor.org/rfc/rfc75.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc75.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. All batch numbers are issued. These are historical documents, not production protocol recommendations.
+<p>Missing: <code>accounting</code>, <code>documentation</code>, <code>messaging</code>, <code>access</code> &middot; Raised beyond the four: none</p>
+<table>
+<thead><tr><th scope="col">RFC 75 item</th><th scope="col">Topic key</th><th scope="col">As the notice words it</th><th scope="col">On this agenda</th></tr></thead>
+<tbody>
+<tr><td>(a)</td><td><code>accounting</code></td><td>accounting mechanisms</td><td>missing</td></tr>
+<tr><td>(b)</td><td><code>documentation</code></td><td>documentation distribution</td><td>missing</td></tr>
+<tr><td>(c)</td><td><code>messaging</code></td><td>person-to-person message sending and message storing</td><td>missing</td></tr>
+<tr><td>(d)</td><td><code>access</code></td><td>access to systems by foreign users</td><td>missing</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Rejected: documentation distribution is listed twice</h2>
+<p>Topics listed: <code>documentation</code>, <code>messaging</code>, <code>documentation</code></p>
+<p><strong>Rejected:</strong> empty or duplicate topic</p>
+</article>
 
-## Applications and exercise
-
-Bank architecture review agendas; cloud platform readiness workshops; distributed service governance. Selected: Audit a fictional agenda for those four topic categories.
-
-## Boundaries and tradeoffs
-
-A modern checklist inspired by a meeting notice, not mandatory RFC policy or invented protocol. Additional topics are allowed; empty and duplicate labels fail. Educational model, not historical compliance. Fixed sample CLI inputs can be changed in source to explore alternatives.
-
-## Run from repository root with Go 1.22+
-
-```sh
-go run ./cmd/agenda75
-go test -race ./cmd/agenda75
-go vet ./cmd/agenda75
-go build ./cmd/agenda75
-```
-
-Actual executed Go output:
-
-```json
-[&quot;messaging&quot;,&quot;access&quot;]
-```
-
-Tests are in main_test.go and exercise valid and invalid decisions. The batch ledger records executed checks and publication verification.
-
-[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc75/) is static saved Go output, not a live backend.
-</pre></body></html>
+<p>This is an administrative checklist, not a protocol implementation: RFC 75 specifies no formats, no messages and no behaviour to implement. Matching is by exact topic key, so it cannot tell that two differently worded entries mean the same subject, and it does not judge whether a listed topic was actually discussed. Nothing here reads the clock: the meeting date and time are quoted from the notice and are not compared against any current time.</p>
+<p>Static saved Go output, not a live backend. <a href="https://www.rfc-editor.org/rfc/rfc75.txt">Official RFC 75</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

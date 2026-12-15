@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "No room for the tables and queues an RFC needs",
+      "valid": true,
+      "capacity": false,
+      "accepted": true,
+      "attempt": 0
+    },
+    {
+      "name": "Broken NCP: an RFC composed of two send sockets",
+      "valid": false,
+      "capacity": false,
+      "accepted": false,
+      "attempt": 0
+    },
+    {
+      "name": "The foreign process really did refuse",
+      "valid": true,
+      "capacity": true,
+      "accepted": false,
+      "attempt": 0
+    },
+    {
+      "name": "Still overflowing after seven attempts",
+      "valid": true,
+      "capacity": false,
+      "accepted": true,
+      "attempt": 7
+    }
+  ]
+}

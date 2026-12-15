@@ -1,37 +1,19 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 64 lab</title><body><h1>RFC 64</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 64: Getting rid of marking
-
-Elie described marking overhead and host-word alignment costs in July 1970, proposing interface counters to separate the 32-bit leader from text. The archived text notes additional hardware diagrams.
-
-## Official status
-
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed in metadata.
-
-[Official text](https://www.rfc-editor.org/rfc/rfc64.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc64.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
-
-## Applications and selected exercise
-
-Bank binary format overhead analysis; cloud serialization planning; networking word-alignment teaching. Selected: Compute padding to place text after a leader on the next host word boundary.
-
-## Tradeoffs and boundaries
-
-Arithmetic only, not the proposed interface hardware, bit transmission or performance benchmark. No claim to reproduce the unavailable diagrams in the text archive. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-go run ./cmd/alignment64
-go test -race ./cmd/alignment64
-go vet ./cmd/alignment64
-go build ./cmd/alignment64
-```
-
-Actual output:
-
-```json
-{&quot;leader_padding_bits&quot;:4}
-```
-
-Tests cover 24-, 32- and 36-bit words, zero size and invalid dimensions. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc64/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 64 &middot; Leader padding at a host word boundary</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 64 &middot; Leader padding at a host word boundary</h1>
+<p>In July 1970 M. Elie of UCLA asked the network to get rid of marking. Marking let the text of a message begin on a word boundary by padding out the last word of the leader and setting a single 1 bit in front of the text. That suited the sending Host. It did not suit a receiving Host with a different word length, which had to find the first 1 after the leader and then shift the whole message &mdash; about 12 microseconds per double word on UCLA's 32 bit Sigma 7, roughly 1.5 milliseconds for a full regular message, around a third of the cost of translating it into the local character code. The padding bits also went over the wire for nothing: a one character text from the Sigma 7 cost 112 transmitted bits to carry 8 bits of information.</p>
+<p>Elie's remedy was a counter to 32 added to the Host-Imp interface at both ends. Once 32 bits of leader have passed, the interface forces a word-complete signal, the unused bits in the last leader word are never transmitted, and the text simply begins at the first bit of the receiving Host's next word.</p>
+<p>This lab computes that boundary. For each named case it takes a leader width and a receiving host's word length and reports the padding bits between the end of the leader and the first bit of text, the bit offset the text starts at, and how many whole host words the padded leader occupies. The padding is <code>(word - leader mod word) mod word</code>, on unsigned 32 bit arithmetic. It is zero exactly when the leader already ends on a word boundary, as it does on the sending Sigma 7 itself.</p>
+<table>
+<thead><tr><th scope="col">Case</th><th scope="col">Leader bits</th><th scope="col">Host word bits</th><th scope="col">Padding bits</th><th scope="col">Text starts at bit</th><th scope="col">Leader words</th></tr></thead>
+<tbody>
+<tr><td>Sigma 7 leader into a 36 bit receiving host (figure 2.2)</td><td>32</td><td>36</td><td>4</td><td>36</td><td>1</td></tr>
+<tr><td>Sigma 7 leader into its own 32 bit word, nothing wasted</td><td>32</td><td>32</td><td>0</td><td>32</td><td>1</td></tr>
+<tr><td>Sigma 7 leader into a 24 bit sending host (figure 2.1)</td><td>32</td><td>24</td><td>16</td><td>48</td><td>2</td></tr>
+<tr><td>Rejected: a host word length of zero bits</td><td>32</td><td>0</td><td colspan="3">Rejected: host word length must be 1..1024 bits, got 0</td></tr>
+</tbody>
+</table>
+<p>This is arithmetic only. It does not build the interface counters Elie sketched, transmit any bits, decode a real leader, or benchmark the shifting cost the note measures on the Sigma 7, and it makes no claim to reproduce the wire diagrams on pages 5 and 6 of the archived text, which are not in the machine-readable version. An educational reading of a 1970 design note, not standards compliance or a production recommendation.</p>
+<p>Static saved Go output, not a live backend. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

@@ -1,0 +1,32 @@
+{
+  "descriptors": [
+    {
+      "name": "Complete descriptor offered by a server HOST",
+      "environment": "ASCII terminal, 72 column line printer, interface to the server operating system",
+      "data": "standard beads: CHAR, FXPNUM1, MOVE; one VECTOR(1;120) binary card image",
+      "control": "sequential; computations execute on the server HOST",
+      "operations": "data manipulation group only, no arithmetic on the user HOST"
+    },
+    {
+      "name": "Front-End transfer, operation section omitted",
+      "environment": "IMLAC display, light pen, 1200 baud line",
+      "data": "graphic beads MOVE and ARC, DEFLECTION 12 bits, ANGLE 15 bits",
+      "control": "front end runs near the user, kernel stays on the server HOST",
+      "operations": ""
+    },
+    {
+      "name": "Network Machine is server, so it defines only data and environment",
+      "environment": "server hardware environment assigned to the user machine",
+      "data": "standard mode beads and structures, known of every HOST",
+      "control": "",
+      "operations": ""
+    },
+    {
+      "name": "Reserved headings with no content are not sections",
+      "environment": "   ",
+      "data": "extended mode: new beads, structures and transformations",
+      "control": "\t\n",
+      "operations": "computation group and data manipulation group"
+    }
+  ]
+}

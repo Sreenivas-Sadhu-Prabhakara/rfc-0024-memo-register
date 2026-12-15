@@ -1,38 +1,142 @@
 # RFC 54: An Official Protocol Proffering
 
-The June 1970 proposal distinguished network-wide message formats from local implementation. It defined simplex connections and receiver-advertised bit credit: the sender begins at zero and must not send beyond available space. It also included connection, close, interrupt, echo and error commands.
+Crocker, Postel, Newkirk and Kraley submitted this note on 18 June 1970 as the protocol they intended to become the initial official host-to-host protocol, inviting criticism until 13 July. It draws a line between network-wide issues, which it says are only message formats and restrictions on message content, and local matters such as the Network Control Program and system calls. Its one substantive change from the protocol already agreed upon was flow control: the receiving host allocates buffer space per connection and advertises it in bits with the `ALL <link> <space>` command, and the sending host keeps a counter it must not overspend.
 
-RFC Editor status: UNKNOWN; source: Legacy. Updated by RFC 57. No RFC in this batch is recorded as obsoleted; UNKNOWN is not a standards-track or current deployment recommendation. All other update/obsoleting relationship lists are empty.
+## Official record
 
-Official [source](https://www.rfc-editor.org/rfc/rfc54.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc54.json), verified 2026-12-12.
+[Official text](https://www.rfc-editor.org/rfc/rfc54.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc54.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: RFC 57; obsoletes: none; obsoleted_by: none. No errata URL is listed. These are historical documents, not production protocol recommendations, and RFC 54 was itself circulated for criticism rather than as a settled specification.
 
-## Applications and selected exercise
+## Applications and exercise
 
 Bank stream backpressure; cloud ingestion budget experiments; distributed receiver capacity simulation. Selected: Model additive bit credit and guarded sends.
 
-## Scope and tradeoffs
+The counter is initialized to zero, increased by control commands sent from the receiving host, and decremented by the text length of any message sent over the connection. The sending host is prohibited from sending text longer than the value of the counter, so the counter never goes below zero. This lab replays an ordered list of `grant` and `send` operations against such a counter and reports, step by step, the counter before and after, whether the operation was accepted or refused, and the per-case totals. Refusing instead of wrapping is the whole point of the exercise: a send larger than the counter is rejected and the counter is left untouched, and so is an allocation that would carry the counter past its ceiling.
 
-Credit prevents modeled overcommit but may reserve unused capacity. This uint64 arithmetic exercise does not implement ALL wire encoding, historical sockets, RFNM gating, connection setup or teardown. This is an educational model inspired by a historical document, not standards compliance or a production protocol recommendation.
+All arithmetic is unsigned 64 bit integer arithmetic. Nothing is accumulated in binary floating point, and the report contains no floating point fields. Every case satisfies `allocated = sent + credit remaining`, because a refused operation changes nothing.
 
-## Run
+## Boundaries and tradeoffs
 
-From the repository root with Go 1.22 or newer:
+Credit prevents modeled overcommit but may reserve unused capacity; RFC 54 says so itself, noting the receiver is not permitted to depend on average buffer usage and that worst case is always assumed. This arithmetic exercise does not implement wire encoding, the 40 bit polarized sockets, link assignment, `STR`/`RTS` connection setup, `CLS` teardown, `INR`/`INS` interrupts, `ECO`/`ERP` echo tests, `ERR` reporting, or the IMP's RFNM gating between successive messages. The adaptive allocation RFC 54 says it examined but did not adopt is also out of scope.
+
+Two modelling choices were made in this upgrade. First, bits are abstract text lengths with no message framing, and each case runs an independent counter that starts at zero, matching the note's initialization rule; there is no way to seed a counter mid-connection. Second, RFC 54's own `<space>` field is a 32 bit unsigned integer, whereas this model keeps a 64 bit counter so that the saturation guard at the top of the range stays observable in the sample input. That is a deliberate departure from the wire format in favour of showing the guard.
+
+This is an educational model inspired by a historical document, not standards compliance and not a production flow-control recommendation.
+
+## Run from repository root with Go 1.22+
 
 ```sh
-go run ./cmd/credit54
+go run ./cmd/credit54 < cmd/credit54/scenario.json
 go test -race ./cmd/credit54
 go vet ./cmd/credit54
-go build -buildvcs=false ./cmd/credit54
+go build ./cmd/credit54
 ```
 
-Actual local output:
+Actual executed Go output:
 
 ```json
-{"Bits":32}
+{
+  "results": [
+    {
+      "name": "Receiver allocates 128 bits, sender spends 96",
+      "steps": [
+        {
+          "index": 1,
+          "kind": "grant",
+          "bits": 128,
+          "credit_before": 0,
+          "credit_after": 128
+        },
+        {
+          "index": 2,
+          "kind": "send",
+          "bits": 96,
+          "credit_before": 128,
+          "credit_after": 32
+        }
+      ],
+      "allocated": 128,
+      "sent": 96,
+      "refused": 0,
+      "credit_remaining": 32
+    },
+    {
+      "name": "Nothing may be sent before an allocation arrives",
+      "steps": [
+        {
+          "index": 1,
+          "kind": "send",
+          "bits": 1,
+          "credit_before": 0,
+          "credit_after": 0,
+          "refused": "insufficient credit"
+        },
+        {
+          "index": 2,
+          "kind": "grant",
+          "bits": 128,
+          "credit_before": 0,
+          "credit_after": 128
+        },
+        {
+          "index": 3,
+          "kind": "send",
+          "bits": 129,
+          "credit_before": 128,
+          "credit_after": 128,
+          "refused": "insufficient credit"
+        },
+        {
+          "index": 4,
+          "kind": "send",
+          "bits": 128,
+          "credit_before": 128,
+          "credit_after": 0
+        }
+      ],
+      "allocated": 128,
+      "sent": 128,
+      "refused": 2,
+      "credit_remaining": 0
+    },
+    {
+      "name": "Allocation refused at the 64 bit counter ceiling",
+      "steps": [
+        {
+          "index": 1,
+          "kind": "grant",
+          "bits": 18446744073709551615,
+          "credit_before": 0,
+          "credit_after": 18446744073709551615
+        },
+        {
+          "index": 2,
+          "kind": "grant",
+          "bits": 1,
+          "credit_before": 18446744073709551615,
+          "credit_after": 18446744073709551615,
+          "refused": "overflow"
+        },
+        {
+          "index": 3,
+          "kind": "send",
+          "bits": 18446744073709551615,
+          "credit_before": 18446744073709551615,
+          "credit_after": 0
+        }
+      ],
+      "allocated": 18446744073709551615,
+      "sent": 18446744073709551615,
+      "refused": 1,
+      "credit_remaining": 0
+    }
+  ]
+}
 ```
 
-## Validation and hosting
+## Input and validation
 
-Tests cover: Send before grant, exact depletion, over-credit send leaves state unchanged, and grant arithmetic overflow leaves state unchanged. Local race tests, vet and build passed with Go 1.23.12 on 2026-12-12.
+One JSON object holding 1..20 named cases, each with 1..200 operations. Case names must be unique, trimmed and 1..100 bytes. Each operation's `kind` is `grant` or `send`, and `bits` is an unsigned 64 bit integer (omitted defaults to zero). Unknown fields, trailing JSON, negative counts, unknown operation kinds and input larger than 64 KiB all exit nonzero. A case whose operations are refused is still a valid case: it reports the refusals and exits zero.
 
-The [hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc54/) is a static report containing actual Go output. It is not a live Go backend or interactive execution service.
+Tests are in `model_test.go` and cover every case the earlier single-case test covered (a send before any grant, exact depletion, an over-credit send leaving the counter unchanged, and a grant overflow leaving the counter unchanged), plus zero-bit operations, case independence, the conservation identity, twelve validation rejections, JSON and HTML rendering, HTML escaping, output write errors and argument handling.
+
+[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc54/) is static saved Go output, not a live backend.

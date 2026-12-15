@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "name": "An independent group tested the NCP and the review passed",
+      "builder": "team-a",
+      "reviewer": "team-b",
+      "passed": true
+    },
+    {
+      "name": "A site that tested its own NCP implementation",
+      "builder": "UCLA - CCN",
+      "reviewer": "UCLA - CCN",
+      "passed": true
+    },
+    {
+      "name": "Independent reviewer, but the review did not pass",
+      "builder": "SDC",
+      "reviewer": "MITRE",
+      "passed": false
+    },
+    {
+      "name": "Rejected: no reviewing group was named",
+      "builder": "Raytheon",
+      "reviewer": "",
+      "passed": true
+    }
+  ]
+}

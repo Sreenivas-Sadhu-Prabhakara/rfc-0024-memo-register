@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Send-logger pair 2/3 calls receive-logger pair 4/5",
+      "send_socket": 2,
+      "receive_socket": 4
+    },
+    {
+      "name": "A second user on the same host takes the next free pair",
+      "send_socket": 100,
+      "receive_socket": 256
+    },
+    {
+      "name": "Rejected: the send-logger offered the odd half of its pair",
+      "send_socket": 3,
+      "receive_socket": 4
+    },
+    {
+      "name": "Rejected: socket zero is the receive-logger's own listening socket",
+      "send_socket": 2,
+      "receive_socket": 0
+    }
+  ]
+}

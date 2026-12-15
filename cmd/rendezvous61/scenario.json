@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "name": "The original fixed example: both operations name the same pair",
+      "sender": { "send_port": "s", "receive_port": "r" },
+      "receiver": { "send_port": "s", "receive_port": "r" },
+      "payload": "ok"
+    },
+    {
+      "name": "The scanner sends to a port the logger is not awaiting",
+      "sender": { "send_port": "scanner-out-41", "receive_port": "logger-in-17" },
+      "receiver": { "send_port": "scanner-out-41", "receive_port": "exec-in-23" },
+      "payload": "LOGIN"
+    },
+    {
+      "name": "A port with no number is not a port, even on both sides",
+      "sender": { "send_port": "", "receive_port": "file-system-in-9" },
+      "receiver": { "send_port": "", "receive_port": "file-system-in-9" },
+      "payload": "OPEN F001"
+    },
+    {
+      "name": "Rejected: a port identifier that is not a single token",
+      "sender": { "send_port": "port 12", "receive_port": "port-13" },
+      "receiver": { "send_port": "port 12", "receive_port": "port-13" },
+      "payload": "RUN FORTRAN"
+    }
+  ]
+}

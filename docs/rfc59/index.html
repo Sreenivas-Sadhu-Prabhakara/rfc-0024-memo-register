@@ -1,37 +1,31 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 59 lab</title><body><h1>RFC 59</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 59: Flow Control - Fixed Versus Demand Allocation
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 59 &middot; Fixed versus demand buffer allocation</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 59 &middot; Fixed versus demand buffer allocation</h1>
+<p>Edwin W. Meyer, Jr. of MIT Project MAC wrote this note on 27 June 1970 to argue against the flow control of RFC 54, which handed a connection a fixed slice of the receiving NCP's buffer space in advance using <code>ALL</code> commands. That scheme has one real advantage: if no more than 100% of the buffers are allocated, a host can never be sent more than it can hold. Meyer lists six disadvantages against it, and prefers the &ldquo;cease on link&rdquo; scheme from UCLA, under which a connection draws on whatever buffer space happens to be free and is quenched only when its input queue grows too large relative to the space that remains.</p>
+<p>The first two objections are the ones this lab measures. On <strong>chronic underutilization</strong>, Meyer writes that a slice dedicated to a single short-message console connection &ldquo;will go perhaps 90% unused&rdquo;, because it sits empty most of the time. On <strong>highly restricted bandwidth</strong>, he writes that a high-volume transfer is &ldquo;unnecessarily slowed because of inadequate buffer allocation&rdquo;: data is sent down the connection up to the allocation limit and then stops, until the receiving process picks some up and a new allocation is issued.</p>
+<p>Each row below is one connection at one instant. Fixed allocation may admit only what is left of that connection's own reservation. Demand allocation may admit anything the NCP's buffers are not already holding. Every quantity is a whole count of equal-sized buffer units, and the arithmetic is integer throughout.</p>
+<table><thead><tr><th scope="col">Case</th><th scope="col">Capacity</th><th scope="col">Reserved / used</th><th scope="col">Demand</th><th scope="col">Fixed admits</th><th scope="col">Demand admits</th><th scope="col">Advantage</th></tr></thead><tbody>
+<tr><td>Type 2 file transfer against a cautious fixed reservation</td><td>100</td><td>50 / 10</td><td>80</td><td>40 <small>(40 waits)</small></td><td>80 <small>(0 waits)</small></td><td>40</td></tr>
+<tr><td>Type 1 console connection: the reservation covers it and sits idle</td><td>100</td><td>10 / 1</td><td>4</td><td>4 <small>(0 waits)</small></td><td>4 <small>(0 waits)</small></td><td>0</td></tr>
+<tr><td>Reservation exhausted: fixed allocation stops the flow entirely</td><td>100</td><td>20 / 20</td><td>30</td><td>0 <small>(30 waits)</small></td><td>30 <small>(0 waits)</small></td><td>30</td></tr>
+<tr><td>Rejected: more reserved than the NCP has buffer space</td><td>10</td><td>11 / 0</td><td>1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+</tbody></table>
+<article><h2>Type 2 file transfer against a cautious fixed reservation</h2>
+<p>Reservation free: 40 &middot; Pool free: 90</p>
+<p>fixed allocation is held to the 40 unit(s) left of its own 50-unit reservation, so 40 of the 80 offered unit(s) wait; demand allocation draws on the 90 free unit(s) in the pool and takes the whole demand; demand allocation admits 40 more unit(s)</p></article>
+<article><h2>Type 1 console connection: the reservation covers it and sits idle</h2>
+<p>Reservation free: 9 &middot; Pool free: 99</p>
+<p>the 9 unit(s) left of the 10-unit reservation already cover the whole demand of 4; demand allocation draws on the 99 free unit(s) in the pool and takes the whole demand; both schemes admit 4, but fixed allocation ties up 9 unit(s) nothing else may use</p></article>
+<article><h2>Reservation exhausted: fixed allocation stops the flow entirely</h2>
+<p>Reservation free: 0 &middot; Pool free: 80</p>
+<p>fixed allocation is held to the 0 unit(s) left of its own 20-unit reservation, so 30 of the 30 offered unit(s) wait; demand allocation draws on the 80 free unit(s) in the pool and takes the whole demand; demand allocation admits 30 more unit(s)</p></article>
+<article><h2>Rejected: more reserved than the NCP has buffer space</h2>
+<p><strong>Rejected:</strong> reserved 11 exceeds total capacity 10</p>
+<p>rejected before the comparison was computed</p></article>
 
-Meyer challenged fixed buffer reservation in June 1970: safety against worst-case demand can waste idle reservations, while demand allocation risks transient overload.
-
-## Official status
-
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. Erratum 1784, editorial and Held for Document Update, changes the cease-on-link reference from RFC 35 to RFC 36.
-
-[Official text](https://www.rfc-editor.org/rfc/rfc59.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc59.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
-
-## Applications and selected exercise
-
-Bank stream capacity planning; cloud pool utilization; distributed backpressure experiments. Selected: Compare admissible demand under one reserved slice versus a shared pool at a supplied snapshot.
-
-## Tradeoffs and boundaries
-
-No cease-on-link, delay, service rate or traffic simulation. Other reservations are omitted from the shared scenario; this is a counterfactual capacity comparison, not a performance prediction. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-go run ./cmd/buffer59
-go test -race ./cmd/buffer59
-go vet ./cmd/buffer59
-go build ./cmd/buffer59
-```
-
-Actual output:
-
-```json
-[40,80]
-```
-
-Tests cover reservation bounds and representative admission totals. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc59/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<p>The advantage column is the cost of guaranteed receptivity, measured one connection at a time. Where it is zero the reservation was large enough, and the idle part of it is the waste Meyer's first objection names: it cannot be revoked, because, as he puts it, an allocation &ldquo;can be taken back only if it is used&rdquo;.</p>
+<p>This is a counterfactual capacity comparison at a single instant, not a performance prediction. It models no clock, no service rate, no message traffic and no &ldquo;cease on link&rdquo; mechanism: no <code>SPD</code> suspend, no <code>RSM</code> resume, no RFNM bit, no maximum permissible queue length recalculated as the pool drains, and none of the drastic queue deletion RFC 59 reserves for a jammed NCP. The reservations of other connections are left out of the shared pool, so demand allocation here competes with nothing; a real NCP's free space would be smaller. Meyer's remaining four objections &mdash; overhead, inflexibility under rising load, optimizing for the wrong case, and allocation synchrony lost to message length indeterminacy &mdash; are arguments this arithmetic cannot express. An educational model of a historical document, not standards compliance or a production buffer-sizing recommendation.</p>
+<p>Static saved Go output; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc59.txt">Official RFC 59</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

@@ -4,7 +4,7 @@ R. T. Braden wrote this memo on 25 January 1971 to tell the ARPA Network what UC
 
 ## Official record
 
-[Official text](https://www.rfc-editor.org/rfc/rfc90.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc90.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. These are historical documents, not production protocol recommendations.
+[Official text](https://www.rfc-editor.org/rfc/rfc90.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc90.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. An [errata page](https://www.rfc-editor.org/errata/rfc90) is listed; it does not alter the admission limits this lab applies. These are historical documents, not production protocol recommendations.
 
 ## Applications and exercise
 

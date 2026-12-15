@@ -4,7 +4,7 @@ George H. Mealy of Harvard circulated this proposal on 27 December 1970, arguing
 
 ## Official record
 
-[Official text](https://www.rfc-editor.org/rfc/rfc91.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc91.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. All batch numbers are issued. These are historical documents, not production protocol recommendations.
+[Official text](https://www.rfc-editor.org/rfc/rfc91.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc91.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. RFC 92 was never issued, so this lab's batch spans RFC 88 to RFC 98 to cover ten issued numbers. These are historical documents, not production protocol recommendations.
 
 ## Applications and exercise
 

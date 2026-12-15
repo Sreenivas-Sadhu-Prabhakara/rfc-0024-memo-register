@@ -1,38 +1,120 @@
 # RFC 50: Comments on the Meyer Proposal
 
-Harslem and Heafner responded in April 1970 to implementation proposals, advocating a simple initial base while discussing user and instance identity, interrupts, and flow-control choices.
+Harslem and Heafner of Rand wrote on 30 April 1970 to back Ed Meyer's connection proposal (Note 46) as the most acceptable so far, precisely because it is simple, suffices for most planned uses of the network, and can be extended later. They then answered the seven issues raised in Note 47, holding that the missing features were not worth delaying the specification over.
 
-RFC Editor status: UNKNOWN; source: Legacy. No updates or obsoleting relationships are recorded. No RFC in this batch is recorded as obsoleted; UNKNOWN is not a standards-track or current deployment recommendation.
+## Official record
 
-Official [source](https://www.rfc-editor.org/rfc/rfc50.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc50.json), verified 2026-12-12.
+[Official text](https://www.rfc-editor.org/rfc/rfc50.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc50.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. These are historical documents, not production protocol recommendations.
 
-## Applications and selected exercise
+## Applications and exercise
 
 Bank session scope review; cloud worker identity; distributed task ownership. Selected: Compare user-wide versus instance-specific identity.
 
-## Scope and tradeoffs
+Item 3 of the letter is what this lab models. Harslem and Heafner favour a separate sub-field for an instance tag identifier, because the network needs both cases: one where multiple processes of a user should appear indistinguishable, and one where a user owning multiple processes must distinguish among them. Program parts that should not distinguish, they write, should simply ignore the instance tag. They reject Tom's alternative of taking the tag out of the user-number sub-field, since that merely reduces the combined sub-fields from 32 bits to 24 and leaves the problem standing. The lab therefore takes two endpoints, each a user identifier plus an optional instance tag, and reports whether they denote the same identity under user scope (instance tag ignored) and under instance scope (both sub-fields must agree).
 
-User scope permits cooperating instances to share identity; instance scope isolates them but requires lifecycle management. This comparison does not authenticate either identity. This is an educational model inspired by a historical document, not standards compliance or a production protocol recommendation.
+## Boundaries and tradeoffs
 
-## Run
+User scope permits cooperating instances to share identity; instance scope isolates them but requires lifecycle management of each tag. The comparison authenticates neither identity: it decides only whether two already-trusted identifiers denote the same thing. A missing instance tag is rejected rather than treated as a wildcard or an empty match, and a rejection is recorded per case so the report still renders the cases around it. Identifiers are compared as exact byte strings, with no normalisation, case folding or hierarchy. Scopes are evaluated in the order given and a case stops at its first rejected scope, so earlier verdicts in that case are still reported and later ones are absent rather than guessed. This is an educational model inspired by a historical document, not the NCP sub-field layout, a socket-numbering scheme, standards compliance, or a production identity or authorization recommendation.
 
-From the repository root with Go 1.22 or newer:
+## Run from repository root with Go 1.22+
 
 ```sh
-go run ./cmd/identity50
+go run ./cmd/identity50 < cmd/identity50/scenario.json
 go test -race ./cmd/identity50
 go vet ./cmd/identity50
-go build -buildvcs=false ./cmd/identity50
+go build ./cmd/identity50
 ```
 
-Actual local output:
+Actual executed Go output:
 
 ```json
-{"same_instance":false,"same_user":true}
+{
+  "results": [
+    {
+      "name": "One user, two worker instances",
+      "a": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "b": {
+        "user": "alice",
+        "instance": "worker-2"
+      },
+      "verdicts": [
+        {
+          "scope": "user",
+          "match": true
+        },
+        {
+          "scope": "instance",
+          "match": false
+        }
+      ]
+    },
+    {
+      "name": "The same worker instance twice",
+      "a": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "b": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "verdicts": [
+        {
+          "scope": "user",
+          "match": true
+        },
+        {
+          "scope": "instance",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "Two users that reused one instance tag",
+      "a": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "b": {
+        "user": "bob",
+        "instance": "worker-1"
+      },
+      "verdicts": [
+        {
+          "scope": "user",
+          "match": false
+        },
+        {
+          "scope": "instance",
+          "match": false
+        }
+      ]
+    },
+    {
+      "name": "Rejected: instance scope asked of an untagged endpoint",
+      "a": {
+        "user": "alice",
+        "instance": "worker-1"
+      },
+      "b": {
+        "user": "alice",
+        "instance": ""
+      },
+      "verdicts": [
+        {
+          "scope": "user",
+          "match": true
+        }
+      ],
+      "error": "scope \"instance\": instance required"
+    }
+  ]
+}
 ```
 
-## Validation and hosting
+Input is one JSON object holding 1..20 named cases, each with endpoints `a` and `b` and 1..2 distinct scopes. Unknown fields, trailing JSON, input over 64 KiB, an empty or oversized case list, a blank, untrimmed, overlong or duplicate case name, a missing, duplicated or oversized scope list, and sub-fields over 100 bytes are all rejected with a nonzero exit. Tests are table-driven in `model_test.go` (both scopes, cross-user mismatch, missing instance, unknown scope, blank user, case independence and every validation rejection) and `main_test.go` (CLI decoding, pinned sample results, HTML escaping and output errors).
 
-Tests cover: Both identity scopes, cross-user mismatch, missing instance, and invalid scope. Local race tests, vet and build passed with Go 1.23.12 on 2026-12-12.
-
-The [hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc50/) is a static report containing actual Go output. It is not a live Go backend or interactive execution service.
+[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc50/) is static saved Go output, not a live backend.

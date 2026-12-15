@@ -1,35 +1,18 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 76 Go lab</title><body><h1>RFC 76</h1><pre style="white-space:pre-wrap"># RFC 76: Connection by name: User oriented protocol
-
-Bouknight, Madden and Grossman proposed connection by symbolic name so users need not manage socket numbers. The proposal distinguishes available, unavailable and absent targets and includes a terminal control language.
-
-## Official record
-
-[Official text](https://www.rfc-editor.org/rfc/rfc76.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc76.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. All batch numbers are issued. These are historical documents, not production protocol recommendations.
-
-## Applications and exercise
-
-Bank service catalogs; cloud service discovery teaching; distributed symbolic endpoint lookup. Selected: Resolve an exact symbolic name in an in-memory directory.
-
-## Boundaries and tradeoffs
-
-No RFSNL/AORP encoding, dynamic availability, name grammar, DNS, retries or authentication. Missing names fail closed; exact matching is a modern simplification. Educational model, not historical compliance. Fixed sample CLI inputs can be changed in source to explore alternatives.
-
-## Run from repository root with Go 1.22+
-
-```sh
-go run ./cmd/names76
-go test -race ./cmd/names76
-go vet ./cmd/names76
-go build ./cmd/names76
-```
-
-Actual executed Go output:
-
-```json
-&quot;sandbox-endpoint&quot;
-```
-
-Tests are in main_test.go and exercise valid and invalid decisions. The batch ledger records executed checks and publication verification.
-
-[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc76/) is static saved Go output, not a live backend.
-</pre></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 76 &middot; Connection by name: resolving a label to a socket number</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 76 &middot; Connection by name</h1>
+<p>RFC 76, <em>Connection-By-Name: User-Oriented Protocol</em>, was written by J. Bouknight, J. Madden and G. Grossman at the University of Illinois Center for Advanced Computation on 28 October 1970. The Center was about to join the ARPA network as a port node: a site with no computing power of its own, borrowing all of it from other hosts. Its users were not data communications people, and what the authors found confused them most was having to deal with protocol at what they called the &ldquo;nitty-gritty&rdquo; level of sockets and links. In their own systems those users already referred to a disk, a line printer or a file by name and let the software work out the rest.</p>
+<p>So they proposed two additions to the host-to-host protocol. A host that wants a connection sends a request for socket number for this label on the control link, <code>&lt;RFSNL&gt; &lt;my socket #&gt; &lt;0&gt; &lt;label&gt;</code>, and the destination host answers with one of three things: <code>&lt;AORP&gt;</code> with the requested socket number, meaning the user, device or process exists and is available; <code>&lt;AORN&gt;</code> with the socket number, meaning it exists but is not currently available for connection; or <code>&lt;AORN&gt;</code> with zero, meaning no such user, device or process exists. The point of putting the lookup at the far end is that only the responding host knows its own socket-number space at any given instant, which is why the note rejects the &ldquo;telephone book&rdquo; approach of each user keeping a list of numbers. A <code>&lt;label&gt;</code> is either a device name or a <code>&lt;usercode&gt;/&lt;filename&gt;</code> pair, and the note suggests a standard set of device names: <code>LP</code>, <code>CR</code>, <code>CP</code>, <code>PTR</code>, <code>PTP</code>, <code>MT</code>, <code>DSK</code>, <code>TTY</code>.</p>
+<p>This lab is the responding host's half of that exchange, and only that. Each row below is one named case from the committed sample input: a directory of the labels a host has published, each with the socket number it would answer with, and one label requested of it. An exact match returns that socket number. A blank label, a label the directory does not publish, or a published label with no socket number behind it returns nothing and is shown as a rejection.</p>
+<table><thead><tr><th scope="col">Case</th><th scope="col">Label requested</th><th scope="col">Directory published by the host</th><th scope="col">Socket number returned</th></tr></thead><tbody>
+<tr><td>bank-api: the request this lab shipped with</td><td><code>bank-api</code></td><td><code>bank-api → sandbox-endpoint</code></td><td><code>sandbox-endpoint</code></td></tr>
+<tr><td>GROSSMAN/ALPHA: the usercode/filename label from the sample dialogue</td><td><code>GROSSMAN/ALPHA</code></td><td><code>DSK → socket-17, GROSSMAN/ALPHA → socket-45, LP → socket-21</code></td><td><code>socket-45</code></td></tr>
+<tr><td>Rejected: lp in lower case does not match the published LP<br><strong>Rejected:</strong> no socket number was returned: unresolved name</td><td><code>lp</code></td><td><code>DSK → socket-17, LP → socket-21</code></td><td>&mdash;</td></tr>
+<tr><td>Rejected: TECO is published with no socket number behind it<br><strong>Rejected:</strong> no socket number was returned: unresolved name</td><td><code>TECO</code></td><td><code>DSK → socket-17, TECO → (none)</code></td><td>&mdash;</td></tr>
+</tbody></table>
+<p>Matching is exact, byte for byte: nothing is trimmed and nothing is case folded, so <code>lp</code> does not find <code>LP</code>. RFC 76's own character set for a label is upper-case letters, digits, the full stop and the comma, which makes case folding tempting, but folding would be a modern addition and this lab does not make it. The directory values stand in for the socket numbers a responding host would return; the lab never dials one.</p>
+<p>The lab answers one request against one directory and stops there. It does not encode or transmit RFSNL, AORP or AORN messages, does not carry the requesting host's own socket number, does not distinguish &ldquo;exists but unavailable&rdquo; from &ldquo;does not exist&rdquo; as the two AORN forms do, and has no notion of availability changing over time or of the <code>QUEUE</code> retries the note's control language offers. It does not parse the <code>&lt;label&gt;</code> grammar, implement any of the PDP-11 terminal control language in the appendix, or resemble DNS. This is an educational reading of a 1970 proposal that was never adopted as written, not a name-resolution protocol.</p>
+<p>Static saved Go output; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc76.txt">Official RFC 76</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

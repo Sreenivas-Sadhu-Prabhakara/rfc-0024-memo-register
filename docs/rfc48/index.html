@@ -1,2 +1,59 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 48 Go lab</title><body><h1>RFC 48: Possible protocol plateau</h1><p>Postel and Crocker, April 1970, explored a provisional host protocol while implementers were still negotiating an NCP. They separated networking from higher-level login and considered output priorities and resource exhaustion.</p><p>RFC Editor status: UNKNOWN; source: Legacy. No updates or obsoleting relationships are recorded. No RFC in this batch is recorded as obsoleted; UNKNOWN is not a standards-track or current deployment recommendation.</p><h2>Applications</h2><p>Bank API control-work queues; cloud worker scheduling; network output arbitration.</p><h2>Selected exercise</h2><p>Stable host/control/regular priority for a finite, all-ready-at-zero batch.</p><h2>Actual Go output</h2><pre>[{&quot;id&quot;:&quot;h1&quot;,&quot;class&quot;:&quot;host&quot;},{&quot;id&quot;:&quot;c1&quot;,&quot;class&quot;:&quot;control&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;class&quot;:&quot;control&quot;},{&quot;id&quot;:&quot;r1&quot;,&quot;class&quot;:&quot;regular&quot;}]
-</pre><h2>Run</h2><pre>printf &#x27;%s&#x27; &#x27;[{&quot;id&quot;:&quot;r1&quot;,&quot;class&quot;:&quot;regular&quot;},{&quot;id&quot;:&quot;c1&quot;,&quot;class&quot;:&quot;control&quot;},{&quot;id&quot;:&quot;h1&quot;,&quot;class&quot;:&quot;host&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;class&quot;:&quot;control&quot;}]&#x27; | go run ./cmd/scheduler48</pre><h2>Tests</h2><p>FIFO within class, invalid classes, duplicate IDs, and oversized CLI input.</p><p>Local Go race tests, vet and build passed on 2026-12-12.</p><h2>Limits</h2><p>Priority is simple and predictable but can starve low-priority work under continuous arrivals; this finite model has no arrival clock, per-host fairness, or NCP wire format.</p><p>Educational simulation. Static hosted report; no live Go backend. Not historical standards compliance.</p><a href="https://www.rfc-editor.org/info/rfc48/">Official RFC source and status</a> | <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/scheduler48">MIT source, tests and instructions</a></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 48 &middot; Output Scheduler class priority</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 48 &middot; Output Scheduler class priority</h1>
+<p>RFC 48 sketches a Network Control Program built from five component programs. One of them, the Output Scheduler, drains three queues of messages bound for the Imp: <code>HIQ</code> holds Host-to-Imp messages, <code>OCCQ</code> holds control messages, and <code>ORMQ</code> holds regular messages. Postel and Crocker suggest a priority among the three classes, in that order, with the scheduler always handing the highest priority message to the Output Handler.</p>
+<p>This lab takes a finite batch of messages that are all already queued and reports the order they would leave in: every host message first, then every control message, then the regular ones, and inside each class the order they arrived. The arrival column shows where each message sat in the offered batch, so the effect of the priority rule is visible.</p>
+<article><h2>Interleaved arrivals, priority restores the RFC 48 ordering</h2>
+<p>Offered: 5 &middot; Host: 1 &middot; Control: 2 &middot; Regular: 2 &middot; Moved by priority: 3</p>
+
+<table>
+<thead><tr><th scope="col">Dispatch order</th><th scope="col">Message</th><th scope="col">Class</th><th scope="col">Queue</th><th scope="col">Arrival position</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>h1</td><td>host</td><td><code>HIQ</code></td><td>3 (moved)</td></tr>
+<tr><td>2</td><td>c1</td><td>control</td><td><code>OCCQ</code></td><td>2</td></tr>
+<tr><td>3</td><td>c2</td><td>control</td><td><code>OCCQ</code></td><td>4 (moved)</td></tr>
+<tr><td>4</td><td>r1</td><td>regular</td><td><code>ORMQ</code></td><td>1 (moved)</td></tr>
+<tr><td>5</td><td>r2</td><td>regular</td><td><code>ORMQ</code></td><td>5</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>A Host-to-Imp message that arrived last still leaves first</h2>
+<p>Offered: 4 &middot; Host: 1 &middot; Control: 1 &middot; Regular: 2 &middot; Moved by priority: 4</p>
+
+<table>
+<thead><tr><th scope="col">Dispatch order</th><th scope="col">Message</th><th scope="col">Class</th><th scope="col">Queue</th><th scope="col">Arrival position</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>imp-nop</td><td>host</td><td><code>HIQ</code></td><td>4 (moved)</td></tr>
+<tr><td>2</td><td>rfc-to-socket-9</td><td>control</td><td><code>OCCQ</code></td><td>1 (moved)</td></tr>
+<tr><td>3</td><td>text-block-1</td><td>regular</td><td><code>ORMQ</code></td><td>2 (moved)</td></tr>
+<tr><td>4</td><td>text-block-2</td><td>regular</td><td><code>ORMQ</code></td><td>3 (moved)</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Control work pushes a long regular batch to the back</h2>
+<p>Offered: 8 &middot; Host: 0 &middot; Control: 3 &middot; Regular: 5 &middot; Moved by priority: 8</p>
+
+<table>
+<thead><tr><th scope="col">Dispatch order</th><th scope="col">Message</th><th scope="col">Class</th><th scope="col">Queue</th><th scope="col">Arrival position</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ctl-close</td><td>control</td><td><code>OCCQ</code></td><td>4 (moved)</td></tr>
+<tr><td>2</td><td>ctl-init</td><td>control</td><td><code>OCCQ</code></td><td>6 (moved)</td></tr>
+<tr><td>3</td><td>ctl-listen</td><td>control</td><td><code>OCCQ</code></td><td>8 (moved)</td></tr>
+<tr><td>4</td><td>text-1</td><td>regular</td><td><code>ORMQ</code></td><td>1 (moved)</td></tr>
+<tr><td>5</td><td>text-2</td><td>regular</td><td><code>ORMQ</code></td><td>2 (moved)</td></tr>
+<tr><td>6</td><td>text-3</td><td>regular</td><td><code>ORMQ</code></td><td>3 (moved)</td></tr>
+<tr><td>7</td><td>text-4</td><td>regular</td><td><code>ORMQ</code></td><td>5 (moved)</td></tr>
+<tr><td>8</td><td>text-5</td><td>regular</td><td><code>ORMQ</code></td><td>7 (moved)</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Rejected: a message class RFC 48 does not define</h2>
+<p>Offered: 3 &middot; Host: 1 &middot; Control: 0 &middot; Regular: 1 &middot; Moved by priority: 0</p>
+<p><strong>Rejected:</strong> unknown class</p>
+
+</article>
+
+<p>Strict class priority is predictable, but with a continuous stream of host and control work it would starve the regular queue. This batch is finite and every message is ready at the start, so the model has no arrival clock, no flow control, no link assignment, no per-host fairness and no Imp wire format. It is an educational reading of a 1970 design note, not a protocol implementation.</p>
+<p>Static saved Go output, not a live backend. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

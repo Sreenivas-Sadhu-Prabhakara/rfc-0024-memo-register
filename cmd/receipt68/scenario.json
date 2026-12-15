@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "name": "The sequence this lab shipped with: send, NAK (REPEAT), ACK (CEASE)",
+      "events": ["send", "repeat", "cease"]
+    },
+    {
+      "name": "CEASE is the WABT: a paused connection refuses a send until CONTINUE",
+      "events": ["send", "cease", "send", "continue", "send"]
+    },
+    {
+      "name": "No reply, then a NAK, then the retry budget is spent",
+      "events": ["send", "timeout", "repeat", "timeout", "continue"]
+    },
+    {
+      "name": "Rejected: RESUME, which RFC 68 names but this lab does not model",
+      "events": ["send", "cease", "resume"]
+    }
+  ]
+}

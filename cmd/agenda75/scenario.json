@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "name": "The formerly hardcoded agenda: only the notice's first two topics",
+      "topics": ["accounting", "documentation"]
+    },
+    {
+      "name": "All four topics, plus one raised from the floor as the notice invites",
+      "topics": ["accounting", "documentation", "messaging", "access", "subsidiary meetings during the FJCC"]
+    },
+    {
+      "name": "An empty agenda omits every topic the notice names",
+      "topics": []
+    },
+    {
+      "name": "Rejected: documentation distribution is listed twice",
+      "topics": ["documentation", "messaging", "documentation"]
+    }
+  ]
+}

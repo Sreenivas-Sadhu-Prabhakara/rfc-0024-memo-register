@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "name": "The word 40 the pre-upgrade lab hardcoded, marker at bit 3",
+      "word": 40
+    },
+    {
+      "name": "Marker alone in the top bit, the whole rest of the word is pad",
+      "word": 9223372036854775808
+    },
+    {
+      "name": "Every bit set, so the marker is already the low-order bit",
+      "word": 18446744073709551615
+    },
+    {
+      "name": "Rejected: an all-zero word has no low-order 1 bit",
+      "word": 0
+    }
+  ]
+}

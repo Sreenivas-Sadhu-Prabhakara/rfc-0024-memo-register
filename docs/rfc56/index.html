@@ -1,2 +1,51 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 56 Go lab</title><body><h1>RFC 56: Third Level Protocol</h1><p>The June 1970 logger proposal separated a short bootstrap exchange from ongoing terminal communication. A well-known socket initiates contact, paired simplex links provide duplex communication, and handlers take over. It also discussed ASCII, out-of-band interruption, batching and local echo.</p><p>RFC Editor status: UNKNOWN; source: Legacy. No updates or obsoleting relationships are recorded. No RFC in this batch is recorded as obsoleted; UNKNOWN is not a standards-track or current deployment recommendation.</p><h2>Applications</h2><p>Bank sandbox session bootstrap visualization; cloud control/data-plane handoff; distributed duplex handshake teaching.</p><h2>Selected exercise</h2><p>Generate a symbolic bootstrap/callback/forward-link lifecycle for even receive sockets.</p><h2>Actual Go output</h2><pre>[&quot;bootstrap 3 -\u003e remote:0&quot;,&quot;accept then close bootstrap&quot;,&quot;callback 5 -\u003e local:2&quot;,&quot;forward 3 -\u003e remote:4&quot;,&quot;activate handlers&quot;,&quot;close both data links&quot;]
-</pre><h2>Run</h2><pre>go run ./cmd/logger56</pre><h2>Tests</h2><p>Expected callback and forward endpoints; odd and zero socket rejection on both sides.</p><p>Local Go race tests, vet and build passed on 2026-12-12.</p><h2>Limits</h2><p>This deterministic trace has no network, shell, credentials, authentication or terminal handler. It is unsuitable as a remote-login system. Pair allocation and failure recovery remain outside scope.</p><p>Educational simulation. Static hosted report; no live Go backend. Not historical standards compliance.</p><a href="https://www.rfc-editor.org/info/rfc56/">Official RFC source and status</a> | <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/logger56">MIT source, tests and instructions</a></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 56 &middot; Logger link lifecycle</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 56 &middot; Logger link lifecycle</h1>
+<p>RFC 56 explains how a user's teletype reaches a foreign monitor. Four programs do the work in two pairs: a send-logger and a receive-logger set up the connection, then a sender and a receiver carry the traffic. The receive-logger is user zero at the foreign host and always listens to <code>socket 0</code>.</p>
+<p>To open a session the send-logger takes an unused even/odd socket pair <code>2N</code> and <code>2N+1</code> from its free pool and connects from <code>2N+1</code> to socket zero at the foreign host. The receive-logger accepts that bootstrap link and closes it straight away, so other hosts can call socket zero again; refusing it is how a full host says no. It then takes its own pair <code>2M</code> and <code>2M+1</code> and connects from <code>2M+1</code> back to <code>2N</code>. The send-logger accepts, and connects from <code>2N+1</code> to <code>2M</code>, which the receive-logger accepts. Two simplex links now make one full duplex connection, the loggers hand over to the sender and receiver handlers, and when the user escapes back to his own monitor the sender closes both links.</p>
+<p>This lab takes a pair of socket numbers and prints that lifecycle with the numbers filled in, so the sockets named at each stage can be checked against the note's own twelve-step outline. Only the even half of each pair is supplied; the odd initiating sockets follow from it. A pairing where either socket is odd, or is socket zero, is rejected rather than traced. Nothing here connects, listens or closes: it is a naming and ordering exercise.</p>
+<article><h2>Send-logger pair 2/3 calls receive-logger pair 4/5</h2>
+<p>Send-logger listens on socket 2 &middot; receive-logger listens on socket 4</p>
+
+<table>
+<thead><tr><th scope="col">Stage</th><th scope="col">Link action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>bootstrap 3 -&gt; remote:0</td></tr>
+<tr><td>2</td><td>accept then close bootstrap</td></tr>
+<tr><td>3</td><td>callback 5 -&gt; local:2</td></tr>
+<tr><td>4</td><td>forward 3 -&gt; remote:4</td></tr>
+<tr><td>5</td><td>activate handlers</td></tr>
+<tr><td>6</td><td>close both data links</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>A second user on the same host takes the next free pair</h2>
+<p>Send-logger listens on socket 100 &middot; receive-logger listens on socket 256</p>
+
+<table>
+<thead><tr><th scope="col">Stage</th><th scope="col">Link action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>bootstrap 101 -&gt; remote:0</td></tr>
+<tr><td>2</td><td>accept then close bootstrap</td></tr>
+<tr><td>3</td><td>callback 257 -&gt; local:100</td></tr>
+<tr><td>4</td><td>forward 101 -&gt; remote:256</td></tr>
+<tr><td>5</td><td>activate handlers</td></tr>
+<tr><td>6</td><td>close both data links</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Rejected: the send-logger offered the odd half of its pair</h2>
+<p>Send-logger listens on socket 3 &middot; receive-logger listens on socket 4</p>
+<p><strong>Rejected:</strong> send socket 2N=3 and receive socket 2M=4 must both be even and greater than zero; socket zero is the receive-logger&#39;s own well-known socket</p>
+
+</article>
+<article><h2>Rejected: socket zero is the receive-logger&#39;s own listening socket</h2>
+<p>Send-logger listens on socket 2 &middot; receive-logger listens on socket 0</p>
+<p><strong>Rejected:</strong> send socket 2N=2 and receive socket 2M=0 must both be even and greater than zero; socket zero is the receive-logger&#39;s own well-known socket</p>
+
+</article>
+
+<p>Static saved Go output; there is no live backend. Run the command line tool for other socket pairs.</p>
+<p><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

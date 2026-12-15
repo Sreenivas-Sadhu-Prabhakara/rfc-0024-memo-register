@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Sigma 7 leader into a 36 bit receiving host (figure 2.2)",
+      "leader_bits": 32,
+      "word_bits": 36
+    },
+    {
+      "name": "Sigma 7 leader into its own 32 bit word, nothing wasted",
+      "leader_bits": 32,
+      "word_bits": 32
+    },
+    {
+      "name": "Sigma 7 leader into a 24 bit sending host (figure 2.1)",
+      "leader_bits": 32,
+      "word_bits": 24
+    },
+    {
+      "name": "Rejected: a host word length of zero bits",
+      "leader_bits": 32,
+      "word_bits": 0
+    }
+  ]
+}

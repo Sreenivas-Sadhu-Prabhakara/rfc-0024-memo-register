@@ -1,35 +1,18 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 77 Go lab</title><body><h1>RFC 77</h1><pre style="white-space:pre-wrap"># RFC 77: Network meeting report
-
-Postel reported November 1970 meetings on testing, protocol changes, documentation, accounting and terminal interaction. Independent comprehensive testing was urged as NCP implementations appeared.
-
-## Official record
-
-[Official text](https://www.rfc-editor.org/rfc/rfc77.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc77.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. All batch numbers are issued. These are historical documents, not production protocol recommendations.
-
-## Applications and exercise
-
-Bank independent test evidence; cloud release assurance; distributed interoperability review. Selected: Require distinct supplied builder/reviewer labels and passing evidence.
-
-## Boundaries and tradeoffs
-
-Administrative audit inspired by meeting discussion, not a protocol or proof of actual independence. Labels are unauthenticated; no test suite is executed by this predicate. Educational model, not historical compliance. Fixed sample CLI inputs can be changed in source to explore alternatives.
-
-## Run from repository root with Go 1.22+
-
-```sh
-go run ./cmd/independent77
-go test -race ./cmd/independent77
-go vet ./cmd/independent77
-go build ./cmd/independent77
-```
-
-Actual executed Go output:
-
-```json
-true
-```
-
-Tests are in main_test.go and exercise valid and invalid decisions. The batch ledger records executed checks and publication verification.
-
-[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc77/) is static saved Go output, not a live backend.
-</pre></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 77 &middot; Independent test evidence register</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}</style>
+<h1>RFC 77 &middot; Independent test evidence register</h1>
+<p>RFC 77 is a meeting report, not a protocol. Postel wrote it up after three Network Working Group sessions at the Fall Joint Computer Conference in Houston on 16, 17 and 18 November 1970. The sessions opened with a list of topics of concern, and the first one asked that a site or group be designated as protocol testers, so that NCP implementations would be subjected to comprehensive testing by an independent group. The report also records that RAND and UCSB had just tested their own NCP implementations and that things worked well, which is exactly the case the concern is about.</p>
+<p>So this lab is an administrative tool rather than an implementation of anything. It keeps a register of submitted test evidence and applies the one rule the meeting asked for: evidence counts only when the group that reviewed the work is a different group from the group that built it, and when the review is recorded as having passed. Both conditions must hold. An entry missing either group label is refused outright and shown as a rejection.</p>
+<table>
+<thead><tr><th scope="col">Register entry</th><th scope="col">Built by</th><th scope="col">Reviewed by</th><th scope="col">Independent</th><th scope="col">Review</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><td>An independent group tested the NCP and the review passed</td><td>team-a</td><td>team-b</td><td>yes</td><td>passed</td><td>Counted as independent test evidence</td></tr>
+<tr><td>A site that tested its own NCP implementation</td><td>UCLA - CCN</td><td>UCLA - CCN</td><td>no</td><td>passed</td><td>Not counted: the same group built and reviewed</td></tr>
+<tr><td>Independent reviewer, but the review did not pass</td><td>SDC</td><td>MITRE</td><td>yes</td><td>not passed</td><td>Not counted: the review is not recorded as passing</td></tr>
+<tr><td>Rejected: no reviewing group was named</td><td>Raytheon</td><td></td><td colspan="3"><strong>Rejected:</strong> missing identity</td></tr>
+</tbody>
+</table>
+<p>The register compares labels; it does not authenticate them, so nothing here proves that two differently named groups are actually independent of each other, and nothing stops a group from filing its own evidence under another name. No test suite is run: the passed flag is a claim the submitter makes. The rule is also all-or-nothing, with no notion of partial coverage, of which protocol version was tested, or of when the test happened. RFC 77 names no designated tester, defines no evidence format and sets no acceptance rule, so the register and its fields are this lab's invention, read out of the meeting's first topic of concern rather than specified by it.</p>
+<p>Static saved Go output, not a live backend. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

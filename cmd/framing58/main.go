@@ -1,41 +1,57 @@
 package main
 
 import (
-	"encoding/binary"
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
 	"io"
 	"os"
 )
 
-// decode uses a modern two-byte byte-count prefix, not an RFC-defined format.
-func decode(r io.Reader) ([][]byte, error) {
-	out := [][]byte{}
-	for {
-		var h [2]byte
-		n, e := io.ReadFull(r, h[:])
-		if e == io.EOF && n == 0 {
-			return out, nil
-		}
-		if e != nil {
-			return nil, fmt.Errorf("truncated header: %w", e)
-		}
-		size := int(binary.BigEndian.Uint16(h[:]))
-		if size > 1024 {
-			return nil, fmt.Errorf("frame exceeds 1024 bytes")
-		}
-		b := make([]byte, size)
-		if _, e = io.ReadFull(r, b); e != nil {
-			return nil, fmt.Errorf("truncated payload: %w", e)
-		}
-		out = append(out, b)
-	}
-}
 func main() {
-	v, e := decode(os.Stdin)
-	if e != nil {
-		fmt.Fprintln(os.Stderr, e)
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	json.NewEncoder(os.Stdout).Encode(v)
+}
+
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("framing58", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: framing58 [-html] < scenario.json")
+	}
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
+	}
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
 }

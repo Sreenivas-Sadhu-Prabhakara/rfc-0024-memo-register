@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "bank-api: the request this lab shipped with",
+      "label": "bank-api",
+      "directory": {
+        "bank-api": "sandbox-endpoint"
+      }
+    },
+    {
+      "name": "GROSSMAN/ALPHA: the usercode/filename label from the sample dialogue",
+      "label": "GROSSMAN/ALPHA",
+      "directory": {
+        "DSK": "socket-17",
+        "GROSSMAN/ALPHA": "socket-45",
+        "LP": "socket-21"
+      }
+    },
+    {
+      "name": "Rejected: lp in lower case does not match the published LP",
+      "label": "lp",
+      "directory": {
+        "DSK": "socket-17",
+        "LP": "socket-21"
+      }
+    },
+    {
+      "name": "Rejected: TECO is published with no socket number behind it",
+      "label": "TECO",
+      "directory": {
+        "DSK": "socket-17",
+        "TECO": ""
+      }
+    }
+  ]
+}

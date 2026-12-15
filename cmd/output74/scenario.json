@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Teletype declaration x'60', asking about the alphanumeric class",
+      "byte": 96,
+      "classes": [1]
+    },
+    {
+      "name": "The same x'60' declaration across all three output classes",
+      "byte": 96,
+      "classes": [1, 2, 3]
+    },
+    {
+      "name": "Bits 3-7 set: not examined, so they suppress nothing",
+      "byte": 31,
+      "classes": [1, 2, 3]
+    },
+    {
+      "name": "Rejected: an output class RFC 74 does not define",
+      "byte": 96,
+      "classes": [1, 4]
+    }
+  ]
+}

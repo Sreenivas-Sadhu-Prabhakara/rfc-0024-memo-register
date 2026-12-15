@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "The lab's original fixed example: worker-a hands the port to worker-b",
+      "owner": "worker-a",
+      "generation": 0,
+      "handoffs": [
+        { "actor": "worker-a", "next": "worker-b", "generation": 0 }
+      ]
+    },
+    {
+      "name": "A teletype RECEIVE port travels, and the previous holder tries to use it again",
+      "owner": "logger-process",
+      "generation": 0,
+      "handoffs": [
+        { "actor": "logger-process", "next": "executive-process", "generation": 0 },
+        { "actor": "logger-process", "next": "fortran-process", "generation": 1 },
+        { "actor": "executive-process", "next": "fortran-process", "generation": 1 },
+        { "actor": "fortran-process", "next": "executive-process", "generation": 1 },
+        { "actor": "fortran-process", "next": "", "generation": 2 }
+      ]
+    },
+    {
+      "name": "A port whose generation counter is exhausted cannot move again",
+      "owner": "scanner-process",
+      "generation": 18446744073709551615,
+      "handoffs": [
+        { "actor": "scanner-process", "next": "logger-process", "generation": 18446744073709551615 }
+      ]
+    },
+    {
+      "name": "Rejected: a port that starts out held by nobody",
+      "owner": "",
+      "generation": 0,
+      "handoffs": [
+        { "actor": "worker-a", "next": "worker-b", "generation": 0 }
+      ]
+    }
+  ]
+}

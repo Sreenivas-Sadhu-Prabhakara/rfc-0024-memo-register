@@ -1,15 +1,57 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
 )
 
-func trace(n, m uint32) ([]string, error) {
-	if n == 0 || m == 0 || n%2 != 0 || m%2 != 0 || n == ^uint32(0) || m == ^uint32(0) {
-		return nil, fmt.Errorf("require positive even receive sockets")
+func main() {
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	return []string{fmt.Sprintf("bootstrap %d -> remote:0", n+1), "accept then close bootstrap", fmt.Sprintf("callback %d -> local:%d", m+1, n), fmt.Sprintf("forward %d -> remote:%d", n+1, m), "activate handlers", "close both data links"}, nil
 }
-func main() { s, _ := trace(2, 4); json.NewEncoder(os.Stdout).Encode(s) }
+
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("logger56", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: logger56 [-html] < scenario.json")
+	}
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
+	}
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
+}

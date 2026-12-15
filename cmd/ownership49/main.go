@@ -1,49 +1,57 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
 )
 
-type Request struct {
-	Actor     string `json:"actor"`
-	Owner     string `json:"owner"`
-	Operation string `json:"operation"`
-}
-type Result struct {
-	Request
-	Allowed bool   `json:"allowed"`
-	Reason  string `json:"reason"`
+func main() {
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
 
-func check(r Request) (Result, error) {
-	v := Result{Request: r}
-	if r.Actor == "" || r.Owner == "" {
-		return v, fmt.Errorf("actor and owner required")
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("ownership49", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
 	}
-	switch r.Operation {
-	case "connect", "accept", "send", "receive":
-	default:
-		return v, fmt.Errorf("unsupported operation")
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: ownership49 [-html] < scenario.json")
 	}
-	v.Allowed = r.Actor == r.Owner
-	v.Reason = "owner mismatch"
-	if v.Allowed {
-		v.Reason = "matching owner"
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
 	}
-	return v, nil
-}
-func main() {
-	var r Request
-	if e := json.NewDecoder(os.Stdin).Decode(&r); e != nil {
-		fmt.Fprintln(os.Stderr, e)
-		os.Exit(1)
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
 	}
-	v, e := check(r)
-	if e != nil {
-		fmt.Fprintln(os.Stderr, e)
-		os.Exit(1)
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
 	}
-	json.NewEncoder(os.Stdout).Encode(v)
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
 }

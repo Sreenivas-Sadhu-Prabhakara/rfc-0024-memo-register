@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "Interleaved arrivals, priority restores the RFC 48 ordering",
+      "messages": [
+        { "id": "r1", "class": "regular" },
+        { "id": "c1", "class": "control" },
+        { "id": "h1", "class": "host" },
+        { "id": "c2", "class": "control" },
+        { "id": "r2", "class": "regular" }
+      ]
+    },
+    {
+      "name": "A Host-to-Imp message that arrived last still leaves first",
+      "messages": [
+        { "id": "rfc-to-socket-9", "class": "control" },
+        { "id": "text-block-1", "class": "regular" },
+        { "id": "text-block-2", "class": "regular" },
+        { "id": "imp-nop", "class": "host" }
+      ]
+    },
+    {
+      "name": "Control work pushes a long regular batch to the back",
+      "messages": [
+        { "id": "text-1", "class": "regular" },
+        { "id": "text-2", "class": "regular" },
+        { "id": "text-3", "class": "regular" },
+        { "id": "ctl-close", "class": "control" },
+        { "id": "text-4", "class": "regular" },
+        { "id": "ctl-init", "class": "control" },
+        { "id": "text-5", "class": "regular" },
+        { "id": "ctl-listen", "class": "control" }
+      ]
+    },
+    {
+      "name": "Rejected: a message class RFC 48 does not define",
+      "messages": [
+        { "id": "h1", "class": "host" },
+        { "id": "u1", "class": "urgent" },
+        { "id": "r1", "class": "regular" }
+      ]
+    }
+  ]
+}

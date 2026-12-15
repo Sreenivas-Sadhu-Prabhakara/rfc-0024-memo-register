@@ -1,37 +1,57 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 60 lab</title><body><h1>RFC 60</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 60: A Simplified NCP Protocol
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 60 &middot; Crates in circulation on a duplex link</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 60 &middot; Crates in circulation on a duplex link</h1>
+<p>Richard Kalin wrote RFC 60 in July 1970 to propose an NCP simple enough for a very small computer. Its central premise is that every user-to-user connection should be bi-directional: a single duplex link identified by a pair of socket numbers, half the number then required. Associated with the link are some number of <strong>crates</strong>, or message containers, which travel back and forth carrying messages from one side to the other. A buffer is allocated at each end to hold a crate and the message it carries, and Kalin's conclusion is the reason the design is cheap: &ldquo;Worst case buffer requirements are equal to the number of crates in circulation, or the <em>capacity</em> of the link.&rdquo; Because that number is known in advance, a conservative NCP needs no resource allocation or storage control machinery, and there can be no overflow error.</p>
+<p>This lab counts where a link's crates are. Every crate sits in one of three places &mdash; at the local end, in transit over the network, or at the remote end &mdash; and each transfer moves exactly one crate from one of those places to another. A transfer out of an empty place is refused and changes nothing, so the total can never drift: it stays equal to the link's capacity for the whole run. That conservation is the property the RFC relies on, and each table below shows it holding transfer by transfer. Counts are exact integers.</p>
+<article><h2>Two crates, one sent on and delivered: the lab&#39;s original fixed example</h2>
+<p>Capacity (crates in circulation): 2 &middot; Start: local 2, transit 0, remote 0 &middot; Transfers offered: 2 &middot; Applied: 2 &middot; End: local 1, transit 0, remote 1 &middot; Total conserved: yes</p>
 
-Kalin proposed duplex links with circulating crates in July 1970, so capacity and worst-case storage can be counted explicitly. Optional recovery and growth mechanisms extend a minimal design.
+<table>
+<thead><tr><th scope="col">Transfer</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Local</th><th scope="col">In transit</th><th scope="col">Remote</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>local</code></td><td><code>transit</code></td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+<tr><td>2</td><td><code>transit</code></td><td><code>remote</code></td><td>1</td><td>0</td><td>1</td><td>2</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>A full round trip returns every crate to the local end</h2>
+<p>Capacity (crates in circulation): 2 &middot; Start: local 2, transit 0, remote 0 &middot; Transfers offered: 4 &middot; Applied: 4 &middot; End: local 2, transit 0, remote 0 &middot; Total conserved: yes</p>
 
-## Official status
+<table>
+<thead><tr><th scope="col">Transfer</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Local</th><th scope="col">In transit</th><th scope="col">Remote</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>local</code></td><td><code>transit</code></td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+<tr><td>2</td><td><code>transit</code></td><td><code>remote</code></td><td>1</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><td>3</td><td><code>remote</code></td><td><code>transit</code></td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+<tr><td>4</td><td><code>transit</code></td><td><code>local</code></td><td>2</td><td>0</td><td>0</td><td>2</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Capacity three: both ends holding crates while one is in flight</h2>
+<p>Capacity (crates in circulation): 3 &middot; Start: local 1, transit 1, remote 1 &middot; Transfers offered: 3 &middot; Applied: 3 &middot; End: local 0, transit 2, remote 1 &middot; Total conserved: yes</p>
 
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed in metadata.
+<table>
+<thead><tr><th scope="col">Transfer</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Local</th><th scope="col">In transit</th><th scope="col">Remote</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>transit</code></td><td><code>remote</code></td><td>1</td><td>0</td><td>2</td><td>3</td></tr>
+<tr><td>2</td><td><code>remote</code></td><td><code>transit</code></td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
+<tr><td>3</td><td><code>local</code></td><td><code>transit</code></td><td>0</td><td>2</td><td>1</td><td>3</td></tr>
+</tbody>
+</table>
+</article>
+<article><h2>Refused: the remote end has no crate to send back</h2>
+<p>Capacity (crates in circulation): 1 &middot; Start: local 1, transit 0, remote 0 &middot; Transfers offered: 3 &middot; Applied: 1 &middot; End: local 0, transit 1, remote 0 &middot; Total conserved: yes</p>
+<p><strong>Refused:</strong> transfer 2, &#34;remote&#34; to &#34;local&#34;: invalid transfer</p>
+<table>
+<thead><tr><th scope="col">Transfer</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Local</th><th scope="col">In transit</th><th scope="col">Remote</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>local</code></td><td><code>transit</code></td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody>
+</table>
+</article>
 
-[Official text](https://www.rfc-editor.org/rfc/rfc60.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc60.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
-
-## Applications and selected exercise
-
-Bank message budget teaching; cloud token pools; distributed in-flight conservation. Selected: Move tokens between local, in-transit and remote counts without changing their total.
-
-## Tradeoffs and boundaries
-
-The three counters abstract token location, not the RFC four-state buffer cycle. No network, RFDL, recovery, or wire compliance. Pool state is trusted and single-threaded. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-go run ./cmd/crates60
-go test -race ./cmd/crates60
-go vet ./cmd/crates60
-go build ./cmd/crates60
-```
-
-Actual output:
-
-```json
-{&quot;Local&quot;:1,&quot;Transit&quot;:0,&quot;Remote&quot;:1}
-```
-
-Tests cover full round trip conservation and rejected empty-source transfer without mutation. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc60/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<p>Three counters abstract where a crate is; they are not the RFC's four-state buffer cycle (empty, holding a message-laden crate to unload, holding an empty crate, holding a message-laden crate to send). The lab carries no messages, so it does not distinguish a laden crate from an empty one, and in-transit crates have no propagation delay or ordering. It implements none of the control messages: no RFDL or ACDL to open a link and agree a buffer count, no DEC to shrink it, no INC or INCR to add crates for throughput, no ABEND, and no STOP/LINQ/START error recovery &mdash; which is the one place the RFC itself counts local crates against capacity to decide whether messages are still in transit. Capacity here is whatever the input starts with, and both ends are trusted and single-threaded. An educational reading of a 1970 design note, not a protocol implementation.</p>
+<p>Static saved Go output, not a live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc60.txt">Official RFC 60</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

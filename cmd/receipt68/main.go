@@ -1,54 +1,57 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
 )
 
-type State struct {
-	Pending  bool
-	Paused   bool
-	Attempts int
+func main() {
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
 
-func (s *State) Apply(event string) error {
-	switch event {
-	case "send":
-		if s.Pending || s.Paused {
-			return fmt.Errorf("cannot send")
-		}
-		s.Pending = true
-		s.Attempts++
-	case "continue":
-		if !s.Pending && !s.Paused {
-			return fmt.Errorf("unexpected acknowledgment")
-		}
-		s.Pending = false
-		s.Paused = false
-	case "cease":
-		if !s.Pending {
-			return fmt.Errorf("unexpected acknowledgment")
-		}
-		s.Pending = false
-		s.Paused = true
-	case "repeat", "timeout":
-		if !s.Pending {
-			return fmt.Errorf("nothing retained")
-		}
-		if s.Attempts >= 3 {
-			return fmt.Errorf("retry budget exhausted")
-		}
-		s.Attempts++
-	default:
-		return fmt.Errorf("unknown event")
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("receipt68", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
 	}
-	return nil
-}
-func main() {
-	s := State{}
-	s.Apply("send")
-	s.Apply("repeat")
-	s.Apply("cease")
-	json.NewEncoder(os.Stdout).Encode(s)
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: receipt68 [-html] < scenario.json")
+	}
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
+	}
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
 }

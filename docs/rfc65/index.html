@@ -1,37 +1,60 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 65 lab</title><body><h1>RFC 65</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 65: Comments on Host/Host Protocol document #1
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 65 &middot; Bounded link table allocation</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 65 &middot; Bounded link table allocation</h1>
+<p>RFC 65 is Dave Walden's page-by-page commentary, written on 29 August 1970, on Host-Host Protocol Document No. 1. His comment on page 6 is the one this lab models. Links, he writes, have no host-to-host purpose beyond identifying a connection so that socket numbers need not travel in every message; but with a 9-bit destination number there are possibly 512 links carrying the same number, so links do not aid table look-ups very much, and &ldquo;finding the next available link to a particular destination is very ugly&rdquo;. He suggests limiting the links to a total of n for all destinations, where n is 32, 64, 256 or some other good number, so that a particular link is in use to one destination at a time. That change, he argues, &ldquo;makes picking the next available link very simple&rdquo;.</p>
+<p>This lab keeps one bounded table of links shared by every destination and shows how simple the picking becomes. An allocation scans from the start of the table and takes the first free link. A release puts a link back, and the next allocation reuses that link rather than running on to the end. When every link is in use the table is full and the allocation is refused. Each row below shows one operation and the whole table it left behind.</p>
+<article><h2>Two destinations take the first free links</h2>
+<p>Links in table: 2 &middot; Allocated: 2 &middot; Released: 0 &middot; Refused: 0 &middot; In use at end: 2</p>
 
-Walden commented on host protocol in August 1970: separate leader and text, use directories, simplify link lookup with a bounded global namespace, and consider end-to-end acknowledgments.
+<table>
+<thead><tr><th scope="col">Step</th><th scope="col">Operation</th><th scope="col">Destination</th><th scope="col">Link</th><th scope="col">Table after</th><th scope="col">Outcome</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>allocate</code></td><td>bank-api</td><td>0</td><td>0: bank-api, 1: free</td><td>ok</td></tr>
+<tr><td>2</td><td><code>allocate</code></td><td>cloud-worker</td><td>1</td><td>0: bank-api, 1: cloud-worker</td><td>ok</td></tr>
+</tbody>
+</table>
+<p>Final table: 0: bank-api, 1: cloud-worker</p>
+</article>
+<article><h2>A full table refuses, then reuses the link that was released</h2>
+<p>Links in table: 2 &middot; Allocated: 3 &middot; Released: 1 &middot; Refused: 1 &middot; In use at end: 2</p>
 
-## Official status
+<table>
+<thead><tr><th scope="col">Step</th><th scope="col">Operation</th><th scope="col">Destination</th><th scope="col">Link</th><th scope="col">Table after</th><th scope="col">Outcome</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>allocate</code></td><td>bank-api</td><td>0</td><td>0: bank-api, 1: free</td><td>ok</td></tr>
+<tr><td>2</td><td><code>allocate</code></td><td>cloud-worker</td><td>1</td><td>0: bank-api, 1: cloud-worker</td><td>ok</td></tr>
+<tr><td>3</td><td><code>allocate</code></td><td>settlement-feed</td><td>&mdash;</td><td>0: bank-api, 1: cloud-worker</td><td>refused: full</td></tr>
+<tr><td>4</td><td><code>release</code></td><td>&mdash;</td><td>0</td><td>0: free, 1: cloud-worker</td><td>ok</td></tr>
+<tr><td>5</td><td><code>allocate</code></td><td>settlement-feed</td><td>0</td><td>0: settlement-feed, 1: cloud-worker</td><td>ok</td></tr>
+</tbody>
+</table>
+<p>Final table: 0: settlement-feed, 1: cloud-worker</p>
+</article>
+<article><h2>Releases open earlier links, so the next allocation does not go to the end</h2>
+<p>Links in table: 4 &middot; Allocated: 6 &middot; Released: 2 &middot; Refused: 0 &middot; In use at end: 4</p>
 
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed in metadata.
+<table>
+<thead><tr><th scope="col">Step</th><th scope="col">Operation</th><th scope="col">Destination</th><th scope="col">Link</th><th scope="col">Table after</th><th scope="col">Outcome</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>allocate</code></td><td>ledger</td><td>0</td><td>0: ledger, 1: free, 2: free, 3: free</td><td>ok</td></tr>
+<tr><td>2</td><td><code>allocate</code></td><td>statements</td><td>1</td><td>0: ledger, 1: statements, 2: free, 3: free</td><td>ok</td></tr>
+<tr><td>3</td><td><code>allocate</code></td><td>cards</td><td>2</td><td>0: ledger, 1: statements, 2: cards, 3: free</td><td>ok</td></tr>
+<tr><td>4</td><td><code>allocate</code></td><td>fraud-scoring</td><td>3</td><td>0: ledger, 1: statements, 2: cards, 3: fraud-scoring</td><td>ok</td></tr>
+<tr><td>5</td><td><code>release</code></td><td>&mdash;</td><td>1</td><td>0: ledger, 1: free, 2: cards, 3: fraud-scoring</td><td>ok</td></tr>
+<tr><td>6</td><td><code>release</code></td><td>&mdash;</td><td>2</td><td>0: ledger, 1: free, 2: free, 3: fraud-scoring</td><td>ok</td></tr>
+<tr><td>7</td><td><code>allocate</code></td><td>payments</td><td>1</td><td>0: ledger, 1: payments, 2: free, 3: fraud-scoring</td><td>ok</td></tr>
+<tr><td>8</td><td><code>allocate</code></td><td>reconciliation</td><td>2</td><td>0: ledger, 1: payments, 2: reconciliation, 3: fraud-scoring</td><td>ok</td></tr>
+</tbody>
+</table>
+<p>Final table: 0: ledger, 1: payments, 2: reconciliation, 3: fraud-scoring</p>
+</article>
+<article><h2>Rejected: a release names a link outside the table</h2>
+<p>Links in table: 2 &middot; Allocated: 0 &middot; Released: 0 &middot; Refused: 0 &middot; In use at end: 0</p>
+<p><strong>Rejected:</strong> operation 2 releases link 5, outside a 2-link table</p>
 
-[Official text](https://www.rfc-editor.org/rfc/rfc65.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc65.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
+</article>
 
-## Applications and selected exercise
-
-Bank connection-slot planning; cloud handle allocation; distributed resource registry teaching. Selected: Allocate the first free symbolic slot and reuse explicitly freed slots.
-
-## Tradeoffs and boundaries
-
-A shared namespace simplifies lookup but caps total active destinations. No pseudo-link wire field, acknowledgment protocol, concurrency or stale-handle protection. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-go run ./cmd/links65
-go test -race ./cmd/links65
-go vet ./cmd/links65
-go build ./cmd/links65
-```
-
-Actual output:
-
-```json
-[&quot;bank-api&quot;,&quot;cloud-worker&quot;]
-```
-
-Tests cover exhaustion, distinct assignments and reuse after release. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc65/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<p>A single bounded namespace makes the next free link trivial to find, but it caps the number of connections a host can hold open at once across all destinations, and the cap is shared: one busy destination can exhaust the table for every other. The model stops where the commentary's own scope does. It carries no pseudo-link field, no RFNM or acknowledgement protocol, no socket or host numbers, no wire format, and no concurrency or stale-handle protection. Destinations are opaque names, and a link's identity is only its index. This is an educational reading of a 1970 commentary, not a protocol implementation.</p>
+<p>Static saved Go output, not a live backend. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

@@ -56,3 +56,33 @@ jobs:
       - run: go run ./cmd/response96 -html < cmd/response96/commands.json | diff -u docs/rfc96/index.html -
       - run: go run ./cmd/keys97 -html < cmd/keys97/keystrokes.json | diff -u docs/rfc97/index.html -
       - run: go run ./cmd/login98 -html < cmd/login98/traces.json | diff -u docs/rfc98/index.html -
+      - run: go run ./cmd/scheduler48 -html < cmd/scheduler48/scenario.json | diff -u docs/rfc48/index.html -
+      - run: go run ./cmd/ownership49 -html < cmd/ownership49/scenario.json | diff -u docs/rfc49/index.html -
+      - run: go run ./cmd/identity50 -html < cmd/identity50/scenario.json | diff -u docs/rfc50/index.html -
+      - run: go run ./cmd/descriptor51 -html < cmd/descriptor51/scenario.json | diff -u docs/rfc51/index.html -
+      - run: go run ./cmd/dispatch52 -html < cmd/dispatch52/scenario.json | diff -u docs/rfc52/index.html -
+      - run: go run ./cmd/review53 -html < cmd/review53/scenario.json | diff -u docs/rfc53/index.html -
+      - run: go run ./cmd/credit54 -html < cmd/credit54/scenario.json | diff -u docs/rfc54/index.html -
+      - run: go run ./cmd/drain55 -html < cmd/drain55/scenario.json | diff -u docs/rfc55/index.html -
+      - run: go run ./cmd/logger56 -html < cmd/logger56/scenario.json | diff -u docs/rfc56/index.html -
+      - run: go run ./cmd/failure57 -html < cmd/failure57/scenario.json | diff -u docs/rfc57/index.html -
+      - run: go run ./cmd/framing58 -html < cmd/framing58/scenario.json | diff -u docs/rfc58/index.html -
+      - run: go run ./cmd/buffer59 -html < cmd/buffer59/scenario.json | diff -u docs/rfc59/index.html -
+      - run: go run ./cmd/crates60 -html < cmd/crates60/scenario.json | diff -u docs/rfc60/index.html -
+      - run: go run ./cmd/rendezvous61 -html < cmd/rendezvous61/scenario.json | diff -u docs/rfc61/index.html -
+      - run: go run ./cmd/ownership62 -html < cmd/ownership62/scenario.json | diff -u docs/rfc62/index.html -
+      - run: go run ./cmd/record63 -html < cmd/record63/scenario.json | diff -u docs/rfc63/index.html -
+      - run: go run ./cmd/alignment64 -html < cmd/alignment64/scenario.json | diff -u docs/rfc64/index.html -
+      - run: go run ./cmd/links65 -html < cmd/links65/scenario.json | diff -u docs/rfc65/index.html -
+      - run: go run ./cmd/bootstrap66 -html < cmd/bootstrap66/scenario.json | diff -u docs/rfc66/index.html -
+      - run: go run ./cmd/release67 -html < cmd/release67/scenario.json | diff -u docs/rfc67/index.html -
+      - run: go run ./cmd/receipt68 -html < cmd/receipt68/scenario.json | diff -u docs/rfc68/index.html -
+      - run: go run ./cmd/roster69 -html < cmd/roster69/scenario.json | diff -u docs/rfc69/index.html -
+      - run: go run ./cmd/padding70 -html < cmd/padding70/scenario.json | diff -u docs/rfc70/index.html -
+      - run: go run ./cmd/barrier71 -html < cmd/barrier71/scenario.json | diff -u docs/rfc71/index.html -
+      - run: go run ./cmd/freeze72 -html < cmd/freeze72/scenario.json | diff -u docs/rfc72/index.html -
+      - run: go run ./cmd/evidence73 -html < cmd/evidence73/scenario.json | diff -u docs/rfc73/index.html -
+      - run: go run ./cmd/output74 -html < cmd/output74/scenario.json | diff -u docs/rfc74/index.html -
+      - run: go run ./cmd/agenda75 -html < cmd/agenda75/scenario.json | diff -u docs/rfc75/index.html -
+      - run: go run ./cmd/names76 -html < cmd/names76/scenario.json | diff -u docs/rfc76/index.html -
+      - run: go run ./cmd/independent77 -html < cmd/independent77/scenario.json | diff -u docs/rfc77/index.html -

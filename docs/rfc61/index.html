@@ -1,37 +1,48 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 61 lab</title><body><h1>RFC 61</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 61: Note on Interprocess Communication in a Resource Sharing Computer Network
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 61 &middot; SEND/RECEIVE port rendezvous</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}.note{background:#fff3cd;border:1px solid #e0c86a;padding:.8rem 1rem}</style>
+<h1>RFC 61 &middot; SEND/RECEIVE port rendezvous</h1>
+<p class="note"><strong>RFC 61 was obsoleted by <a href="https://www.rfc-editor.org/rfc/rfc62.txt">RFC 62</a>.</strong> Walden circulated it in July 1970 as a draft of a study he was still working on, and replaced it the following month. It is a superseded historical proposal, not a protocol in use.</p>
+<p>RFC 61 argues that resource sharing between autonomous computers is really a problem of interprocess communication, and that a process should reach the outside world only through <em>ports</em>: a port is "a particular data path to or from a process", identified by a unique number. Two processes talk by naming the same two port numbers from opposite ends. Process A executes a <code>RECEIVE</code> at port N from port M; process B executes a <code>SEND</code> to port N from port M; the monitor matches up the port numbers and transfers the message from B to A. Until both halves are present nothing moves &mdash; "when a SEND is executed, nothing happens until a matching RECEIVE is executed" &mdash; which is how the design gets its flow control for free. In the distributed version the unmatched halves wait in a <em>rendezvous table</em> at a rendezvous site, and a matching pair is cleared from the table as soon as the match is made.</p>
+<p>This lab computes that one matching decision. Each case below offers the monitor a <code>SEND</code> and a <code>RECEIVE</code> at the same moment, with the port pair each one names and a payload. The payload is handed across only when both port numbers are present and the two operations agree on both of them; otherwise the two entries simply sit in the table unmatched. A delivered payload is a copy, so the receiving process never shares storage with the sender.</p>
+<article><h2>The original fixed example: both operations name the same pair</h2>
+<table><thead><tr><th scope="col">Operation</th><th scope="col">To / at port</th><th scope="col">From port</th></tr></thead><tbody>
+<tr><td><code>SEND</code></td><td>r</td><td>s</td></tr>
+<tr><td><code>RECEIVE</code></td><td>r</td><td>s</td></tr>
+</tbody></table>
+<p>Payload offered: <code>ok</code> &middot; 2 byte(s)</p>
+<p><strong>Rendezvous: the message is transferred</strong> &mdash; both operations name port &#34;r&#34; from port &#34;s&#34;, so the monitor matches them up and transfers the message</p>
+<p>Delivered to the receiving process: <code>ok</code></p>
+</article>
+<article><h2>The scanner sends to a port the logger is not awaiting</h2>
+<table><thead><tr><th scope="col">Operation</th><th scope="col">To / at port</th><th scope="col">From port</th></tr></thead><tbody>
+<tr><td><code>SEND</code></td><td>logger-in-17</td><td>scanner-out-41</td></tr>
+<tr><td><code>RECEIVE</code></td><td>exec-in-23</td><td>scanner-out-41</td></tr>
+</tbody></table>
+<p>Payload offered: <code>LOGIN</code> &middot; 5 byte(s)</p>
+<p><strong>No rendezvous: the message is not transferred</strong> &mdash; the SEND is to port &#34;logger-in-17&#34; but the RECEIVE is pending at port &#34;exec-in-23&#34;, so the entries stay unmatched in the rendezvous table</p>
 
-Walden explored process-oriented resource sharing in July 1970, using matched SEND/RECEIVE port pairs and distributed rendezvous rather than permanent host connections.
+</article>
+<article><h2>A port with no number is not a port, even on both sides</h2>
+<table><thead><tr><th scope="col">Operation</th><th scope="col">To / at port</th><th scope="col">From port</th></tr></thead><tbody>
+<tr><td><code>SEND</code></td><td>file-system-in-9</td><td>(none)</td></tr>
+<tr><td><code>RECEIVE</code></td><td>file-system-in-9</td><td>(none)</td></tr>
+</tbody></table>
+<p>Payload offered: <code>OPEN F001</code> &middot; 9 byte(s)</p>
+<p><strong>No rendezvous: the message is not transferred</strong> &mdash; the SEND does not name both port numbers, so there is nothing for the monitor to match</p>
 
-## Official status
+</article>
+<article><h2>Rejected: a port identifier that is not a single token</h2>
+<table><thead><tr><th scope="col">Operation</th><th scope="col">To / at port</th><th scope="col">From port</th></tr></thead><tbody>
+<tr><td><code>SEND</code></td><td>port-13</td><td>port 12</td></tr>
+<tr><td><code>RECEIVE</code></td><td>port-13</td><td>port 12</td></tr>
+</tbody></table>
+<p>Payload offered: <code>RUN FORTRAN</code> &middot; 11 byte(s)</p>
+<p><strong>Rejected:</strong> the SEND from-port &#34;port 12&#34; contains whitespace, so it is not one port identifier</p>
+</article>
 
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: none; obsoletes: none; obsoleted_by: RFC62. No errata URL is listed in metadata.
-
-[Official text](https://www.rfc-editor.org/rfc/rfc61.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc61.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
-
-## Applications and selected exercise
-
-Bank request/response matching; cloud job rendezvous; distributed message admission. Selected: Allow a copied payload only when nonempty sender and receiver port pairs agree.
-
-## Tradeoffs and boundaries
-
-RFC 61 is obsolete. No pending table, timeouts, remote routing, authentication or blocking is implemented; this is a predicate and copy exercise. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-go run ./cmd/rendezvous61
-go test -race ./cmd/rendezvous61
-go vet ./cmd/rendezvous61
-go build ./cmd/rendezvous61
-```
-
-Actual output:
-
-```json
-&quot;ok&quot;
-```
-
-Tests cover matching and mismatching pairs and empty identities. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc61/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<p>Note that two operations naming an identical pair still fail to match when a port number is missing: an absent port is not a port whose number happens to be blank, and RFC 61's monitor has nothing to look up for it.</p>
+<p>This is the matching predicate and the copy, nothing more. There is no rendezvous table held across cases, no <code>RECEIVE ANY</code> or <code>SEND FROM ANY</code>, no timeout for an unmatched half, no table-overflow notification, no restart locations, no site parameter or remote rendezvous site, no <code>UNIQUE</code> number allocation and no protection or capability mechanism. Ports here are opaque bounded identifiers rather than the unique numbers the note assumes. An educational reading of a superseded 1970 design note, not standards compliance or a production protocol recommendation.</p>
+<p>Static saved Go output; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc61.txt">Official RFC 61</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

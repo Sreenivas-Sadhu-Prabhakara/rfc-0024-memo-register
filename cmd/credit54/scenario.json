@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "name": "Receiver allocates 128 bits, sender spends 96",
+      "ops": [
+        {
+          "kind": "grant",
+          "bits": 128
+        },
+        {
+          "kind": "send",
+          "bits": 96
+        }
+      ]
+    },
+    {
+      "name": "Nothing may be sent before an allocation arrives",
+      "ops": [
+        {
+          "kind": "send",
+          "bits": 1
+        },
+        {
+          "kind": "grant",
+          "bits": 128
+        },
+        {
+          "kind": "send",
+          "bits": 129
+        },
+        {
+          "kind": "send",
+          "bits": 128
+        }
+      ]
+    },
+    {
+      "name": "Allocation refused at the 64 bit counter ceiling",
+      "ops": [
+        {
+          "kind": "grant",
+          "bits": 18446744073709551615
+        },
+        {
+          "kind": "grant",
+          "bits": 1
+        },
+        {
+          "kind": "send",
+          "bits": 18446744073709551615
+        }
+      ]
+    }
+  ]
+}

@@ -1,48 +1,57 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
 )
 
-func emit(v any) { json.NewEncoder(os.Stdout).Encode(v) }
-
-type Recovery struct{ Draining, Outstanding, Returned bool }
-
-func (s *Recovery) Apply(e string) error {
-	switch e {
-	case "error":
-		if s.Draining {
-			return fmt.Errorf("already draining")
-		}
-		s.Draining = true
-		s.Returned = false
-	case "rfnm":
-		if !s.Outstanding {
-			return fmt.Errorf("no outstanding message")
-		}
-		s.Outstanding = false
-	case "ret":
-		if !s.Draining || s.Outstanding {
-			return fmt.Errorf("not clear")
-		}
-		s.Returned = true
-	case "allocate":
-		if !s.Draining || !s.Returned {
-			return fmt.Errorf("barrier incomplete")
-		}
-		s.Draining = false
-		s.Returned = false
-	default:
-		return fmt.Errorf("unknown event")
-	}
-	return nil
-}
 func main() {
-	s := Recovery{Outstanding: true}
-	for _, e := range []string{"error", "rfnm", "ret", "allocate"} {
-		s.Apply(e)
+	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	emit(s)
+}
+
+func run(args []string, input io.Reader, output io.Writer) error {
+	flags := flag.NewFlagSet("barrier71", flag.ContinueOnError)
+	html := flags.Bool("html", false, "render a static HTML report")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return fmt.Errorf("usage: barrier71 [-html] < scenario.json")
+	}
+	const maxInput = 64 << 10
+	data, err := io.ReadAll(io.LimitReader(input, maxInput+1))
+	if err != nil {
+		return err
+	}
+	if len(data) > maxInput {
+		return fmt.Errorf("input exceeds 64 KiB")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	var scenario Scenario
+	if err := decoder.Decode(&scenario); err != nil {
+		return err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return fmt.Errorf("expected one JSON object")
+	}
+	report, err := plan(scenario)
+	if err != nil {
+		return err
+	}
+	if *html {
+		return page.Execute(output, report)
+	}
+	encoder := json.NewEncoder(output)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
 }

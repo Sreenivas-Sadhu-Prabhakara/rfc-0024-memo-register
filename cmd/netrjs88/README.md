@@ -4,7 +4,7 @@ Braden and Wolfe described NETRJS in January 1971 so a program on a remote ARPA 
 
 ## Official record
 
-[Official text](https://www.rfc-editor.org/rfc/rfc88.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc88.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; obsoleted_by: RFC189; updates, updated_by and obsoletes: none. No errata URL is listed. These are historical documents, not production protocol recommendations.
+[Official text](https://www.rfc-editor.org/rfc/rfc88.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc88.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; obsoleted_by: RFC189; updates, updated_by and obsoletes: none. An [errata page](https://www.rfc-editor.org/errata/rfc88) is listed; it does not alter the channel, block-size or socket rules this lab checks. These are historical documents, not production protocol recommendations.
 
 ## Applications and exercise
 

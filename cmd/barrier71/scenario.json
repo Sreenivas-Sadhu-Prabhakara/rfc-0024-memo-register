@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Error, RFNM, RET, new ALL: the sequence this lab shipped with",
+      "outstanding": true,
+      "events": ["error", "rfnm", "ret", "allocate"]
+    },
+    {
+      "name": "Sending host not waiting for a RFNM: the RET goes back at once",
+      "outstanding": false,
+      "events": ["error", "ret", "allocate"]
+    },
+    {
+      "name": "The new ALL is refused until the RET has been received",
+      "outstanding": true,
+      "events": ["error", "rfnm", "allocate", "ret", "allocate"]
+    },
+    {
+      "name": "Rejected: a case with no events at all",
+      "outstanding": false,
+      "events": []
+    }
+  ]
+}

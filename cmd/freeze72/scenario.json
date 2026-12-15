@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "An efficiency-only change while the freeze holds: the case this lab shipped with",
+      "kind": "efficiency",
+      "frozen": true
+    },
+    {
+      "name": "The same efficiency change once the moratorium has lapsed",
+      "kind": "efficiency",
+      "frozen": false
+    },
+    {
+      "name": "A major design problem still comes forward during the freeze",
+      "kind": "major-design",
+      "frozen": true
+    },
+    {
+      "name": "Rejected: a change type RFC 72 does not name",
+      "kind": "cosmetic",
+      "frozen": true
+    }
+  ]
+}

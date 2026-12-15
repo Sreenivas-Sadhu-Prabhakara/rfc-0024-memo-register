@@ -1,2 +1,27 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 53 Go lab</title><body><h1>RFC 53: An Official Protocol Mechanism</h1><p>Crocker described a June 1970 process: publish proposed changes, solicit feedback until a cutoff, stop for substantial criticism, and obtain ARPA approval before issuing the official protocol. This is governance rather than a wire protocol.</p><p>RFC Editor status: UNKNOWN; source: Legacy. No updates or obsoleting relationships are recorded. No RFC in this batch is recorded as obsoleted; UNKNOWN is not a standards-track or current deployment recommendation.</p><h2>Applications</h2><p>Bank API change review; cloud architecture decision tracking; distributed schema migration approvals.</p><h2>Selected exercise</h2><p>Evaluate a review gate from a cutoff and explicit acceptance/approval inputs.</p><h2>Actual Go output</h2><pre>&quot;publish&quot;
-</pre><h2>Run</h2><pre>go run ./cmd/review53</pre><h2>Tests</h2><p>Deadline boundary, criticism stops publication, undecided acceptance, authority gate, publication and negative time rejection.</p><p>Local Go race tests, vet and build passed on 2026-12-12.</p><h2>Limits</h2><p>Boolean acceptance is supplied by a reviewer; the tool cannot measure community consensus. Integer time has no timezone interpretation. At the exact cutoff review remains open.</p><p>Educational simulation. Static hosted report; no live Go backend. Not historical standards compliance.</p><a href="https://www.rfc-editor.org/info/rfc53/">Official RFC source and status</a> | <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register/tree/main/cmd/review53">MIT source, tests and instructions</a></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 53 &middot; Official protocol review gate</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 53 &middot; Official protocol review gate</h1>
+<p>RFC 53 records the rules Larry Roberts, Barry Wessler, Cordell Green, Jon Postel and Steve Crocker agreed in June 1970 for establishing and modifying the official Host-Host protocol. A change is distributed as an RFC, networkers respond with approval or criticism, and every proposal carries a cutoff date. After the cutoff one of two situations prevails: either the network community has substantially accepted the proposal, or substantial criticism has been generated, in which case the process stops and nothing changes. An accepted proposal goes to the ARPA office, where Barry Wessler or his successor approves or disapproves the whole of it, and only then is the new official protocol sent out.</p>
+<p>This lab turns that sequence into a decision function. Each case supplies a clock reading, the cutoff, and three reviewer-supplied facts, and the lab reports which stage of RFC 53 the proposal is in:</p>
+<ul>
+<li><code>review</code> &mdash; the clock has not passed the cutoff, so comment is still open (item 3).</li>
+<li><code>stopped</code> &mdash; substantial criticism was generated, so the process stops and the official protocol is unchanged (item 4).</li>
+<li><code>undecided</code> &mdash; the cutoff passed without substantial acceptance, so neither branch of item 4 has been reached.</li>
+<li><code>awaiting-authority</code> &mdash; accepted by the community and forwarded, but the ARPA office has not approved it (item 5).</li>
+<li><code>publish</code> &mdash; approved, so the new protocol is sent out (item 6).</li>
+</ul>
+<p>At the exact cutoff review remains open: the document says &ldquo;after the cutoff date&rdquo;, so equality is still inside the comment window.</p>
+<table>
+<thead><tr><th scope="col">Case</th><th scope="col">Clock</th><th scope="col">Cutoff</th><th scope="col">Substantial criticism</th><th scope="col">Substantially accepted</th><th scope="col">ARPA approved</th><th scope="col">Outcome</th></tr></thead>
+<tbody>
+<tr><td>Approved after the cutoff, so the new protocol is sent out</td><td>11</td><td>10</td><td>no</td><td>yes</td><td>yes</td><td><code>publish</code></td></tr>
+<tr><td>At the exact cutoff, comment is still open</td><td>10</td><td>10</td><td>no</td><td>yes</td><td>yes</td><td><code>review</code></td></tr>
+<tr><td>Accepted by the community, not yet approved by the ARPA office</td><td>11</td><td>10</td><td>no</td><td>yes</td><td>no</td><td><code>awaiting-authority</code></td></tr>
+<tr><td>Rejected: a negative clock reading</td><td>-1</td><td>10</td><td>no</td><td>no</td><td>no</td><td><strong>rejected:</strong> invalid time: now and deadline must not be negative</td></tr>
+</tbody>
+</table>
+<p>Acceptance and criticism are booleans supplied by a reviewer; the lab cannot measure community consensus, count responses or weigh them. The clock and the cutoff are plain integers in the same unspecified unit, with no timezone or calendar interpretation. A negative reading is rejected rather than guessed at. This is an educational model of a governance process described in a historical document, not standards compliance and not a production change-management recommendation.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc53.txt">Official RFC 53</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p></html>

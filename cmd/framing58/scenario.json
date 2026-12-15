@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "name": "Two logical messages, each preceded by its byte count",
+      "stream": "0003 616263 0001 78"
+    },
+    {
+      "name": "The same stream delivered one byte per read",
+      "stream": "0003 616263 0001 78",
+      "chunk": 1
+    },
+    {
+      "name": "Rejected: a single corrupted bit in a byte count derails every later message",
+      "stream": "0003 6869 0005 7468657265"
+    },
+    {
+      "name": "Rejected: a logical message cut short mid-payload",
+      "stream": "0005 6162"
+    }
+  ]
+}

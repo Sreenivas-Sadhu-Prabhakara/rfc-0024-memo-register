@@ -1,37 +1,26 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 63 lab</title><body><h1>RFC 63</h1><p>Educational static report; actual saved Go output, no live backend.</p><pre># RFC 63: Belated Network Meeting Report
-
-Cerf reported the May meeting in July 1970: logical records may start within messages, the first record starts with the connection, and type bytes describe formats independently of flow control.
-
-## Official status
-
-RFC Editor status UNKNOWN, source Legacy. updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed in metadata.
-
-[Official text](https://www.rfc-editor.org/rfc/rfc63.txt) and [metadata](https://www.rfc-editor.org/rfc/rfc63.json) reviewed; metadata and errata freshly checked in this run. These historical documents are not production protocol recommendations.
-
-## Applications and selected exercise
-
-Bank envelope inspection; cloud format registries; distributed record metadata teaching. Selected: Inspect one externally delimited record type and preserve its payload; local types consume a second type byte.
-
-## Tradeoffs and boundaries
-
-Administrative meeting report inspires an inspector, not an invented transport. Does not discover record lengths, translate EBCDIC, validate character encodings or parse a whole stream. Educational exercise, not historical standards compliance. Commands 59–67 run fixed examples; modify source inputs to explore alternatives. RFC 58 reads binary stdin.
-
-## Run from repository root (Go 1.22+)
-
-```sh
-go run ./cmd/record63
-go test -race ./cmd/record63
-go vet ./cmd/record63
-go build ./cmd/record63
-```
-
-Actual output:
-
-```json
-[&quot;ascii8&quot;,&quot;A&quot;]
-```
-
-Tests cover local prefix consumption, missing types and unsupported types. Local validation results and remote publication status are recorded in the batch ledger.
-
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc63/) displays saved Go output; no live backend is claimed.
-</pre></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 63 &middot; Record type byte inspector</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 63 &middot; Record type byte inspector</h1>
+<p>RFC 63 is Vint Cerf's belated report, written on 31 July 1970, of a Network Working Group meeting hosted at Lincoln Labs on 8 May 1970. One of the three topics was records, messages and format in host-to-host information exchange, and it turned into a long discussion of NWG/RFC #42, which had proposed that every message be preceded by an 8-bit type byte declaring the format of what followed.</p>
+<p>The meeting decided that records may begin anywhere within a message, that the first 8 bits of a record are reserved for type information, and that the first transmission on a connection starts a record. It also settled that messages and records are independent of the flow-control protocol: receiving a message carries no semantic importance, while receiving a record may start an interpretation process. Type 0 was agreed to mean that an arbitrarily long record follows and that no further type bytes will be present. RFC #42's proposals were then permuted into six values:</p>
+<table><thead><tr><th scope="col">Type byte</th><th scope="col">Name here</th><th scope="col">RFC 63 wording</th></tr></thead><tbody>
+<tr><td>0</td><td><code>bits</code></td><td>bit string of arbitrary length follows</td></tr>
+<tr><td>1</td><td><code>ascii8</code></td><td>8-bit ASCII follows</td></tr>
+<tr><td>2</td><td><code>ebcdic</code></td><td>EBCDIC follows</td></tr>
+<tr><td>3</td><td><code>ascii7</code></td><td>MOD 33 TTY 7-bit ASCII</td></tr>
+<tr><td>4</td><td><code>your-local</code></td><td>YOUR Local, followed by another type byte</td></tr>
+<tr><td>5</td><td><code>my-local</code></td><td>MY Local, followed by another type byte</td></tr>
+</tbody></table>
+<p>This lab inspects one record at a time. It reads the type byte off the front, names the type, consumes the second type byte that a local type carries, and reports everything after that as the payload, byte for byte. A record whose type byte is not one of the six, or a local record that stops before its second type byte arrives, is refused and reported as a rejection below. Each row is one named record from the committed sample input.</p>
+<table><thead><tr><th scope="col">Case</th><th scope="col">Record octets</th><th scope="col">Type byte</th><th scope="col">Type</th><th scope="col">Second type byte</th><th scope="col">Payload octets</th><th scope="col">Payload as ASCII</th></tr></thead><tbody>
+<tr><td>Type 1, 8-bit ASCII: the record this lab shipped with</td><td><code>1 65</code></td><td>1</td><td><code>ascii8</code></td><td>&mdash;</td><td><code>65</code></td><td><code>A</code></td></tr>
+<tr><td>Type 4, YOUR Local: the second type byte is consumed</td><td><code>4 9 65 66</code></td><td>4</td><td><code>your-local</code></td><td>9</td><td><code>65 66</code></td><td><code>AB</code></td></tr>
+<tr><td>Type 0: an arbitrarily long record, no further type bytes</td><td><code>0 72 73</code></td><td>0</td><td><code>bits</code></td><td>&mdash;</td><td><code>72 73</code></td><td><code>HI</code></td></tr>
+<tr><td>Rejected: type 6, which the meeting did not define<br><strong>Rejected:</strong> the record was not inspected: unknown type</td><td><code>6 65</code></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><code>(none)</code></td><td>&mdash;</td></tr>
+</tbody></table>
+<p>The payload is never translated, only passed through: the ASCII column is one reading of the bytes and means nothing for a bit string or an EBCDIC record, and bytes outside printable ASCII are shown escaped as <code>\xNN</code>. A local type's second byte is reported but not interpreted, because RFC 63 leaves its meaning to the pair of hosts that agreed on it.</p>
+<p>This inspects the front of a single record. It does not discover record lengths, which RFC 63 does not define, does not find where one record ends and the next begins inside a message, does not translate EBCDIC or validate character encodings, and does not parse a stream or a connection. The 1970 meeting report is an administrative note; the inspector is an educational reading of its type table, not a transport implementation or standards compliance.</p>
+<p>Static saved Go output; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc63.txt">Official RFC 63</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>
