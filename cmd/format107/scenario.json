@@ -1,0 +1,56 @@
+{
+  "str_byte_size": 8,
+  "word_bits": 36,
+  "messages": [
+    {
+      "name": "Eight bit bytes, filled out to a 36 bit word boundary",
+      "byte_size": 8,
+      "byte_count": 8,
+      "text_bytes_supplied": 8,
+      "m1": 0,
+      "m2": 0,
+      "m3_bits": 8,
+      "m3_value": 0
+    },
+    {
+      "name": "C of zero: legal, meaningless, still uses allocation",
+      "byte_size": 8,
+      "byte_count": 0,
+      "text_bytes_supplied": 0,
+      "m1": 0,
+      "m2": 0,
+      "m3_bits": 0,
+      "m3_value": 0
+    },
+    {
+      "name": "Rejected: byte size changed part way through the connection",
+      "byte_size": 32,
+      "byte_count": 4,
+      "text_bytes_supplied": 4,
+      "m1": 0,
+      "m2": 0,
+      "m3_bits": 0,
+      "m3_value": 0
+    },
+    {
+      "name": "Rejected: M1 left non-zero, and no M3 bits to reach the word boundary",
+      "byte_size": 8,
+      "byte_count": 3,
+      "text_bytes_supplied": 3,
+      "m1": 1,
+      "m2": 0,
+      "m3_bits": 0,
+      "m3_value": 0
+    },
+    {
+      "name": "Rejected: fewer text bytes supplied than C claims",
+      "byte_size": 8,
+      "byte_count": 10,
+      "text_bytes_supplied": 6,
+      "m1": 0,
+      "m2": 0,
+      "m3_bits": 0,
+      "m3_value": 0
+    }
+  ]
+}

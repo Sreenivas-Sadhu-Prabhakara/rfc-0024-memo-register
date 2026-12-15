@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 106 &middot; Network HOST questionnaire tabulator</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white;margin-bottom:2rem}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}p.warn{background:#fff3cd;border:1px solid #d9b84c;padding:.8rem}</style>
+<h1>RFC 106 &middot; Network HOST questionnaire tabulator</h1>
+<p>On 3 March 1971 T.C. O&rsquo;Sullivan of RDS circulated this questionnaire, for the USER/SERVER SITE PROTOCOL Committee, to the Technical Liaison contact at every HOST site. The answers were to inform early versions of TELNET and a full TELNET protocol specification. A committee member would telephone each site to record the answers, and a separate form was to be filled out for each HOST directly interfaced to an IMP. The note says the results will be tabulated and distributed as an RFC; this page is that tabulation.</p>
+<p>Four of the ten questions carry structured answers: how keyboard input is handled (a line at a time, a character at a time, or both), the maximum input and output buffer sizes in characters, what each of the keying conventions CR, LF, NL and CR,LF does, and which characters awaken a process during data entry. The tabulator checks each returned form for missing answers, then summarises the answers across forms and lists the invited HOSTs that have not replied, since chasing non-responders is the real work of a survey.</p>
+<p class="warn"><strong>The answers below are illustrative, not historical.</strong> RFC 106 contains the blank questionnaire only; it carries no site's replies. The site and system names are the era's, but every answer here was invented for this lab and is not a record of what any installation reported.</p>
+
+<h2>Returned forms</h2>
+<p>5 of 7 invited HOSTs returned a form; 1 of those are incomplete. A &ldquo;both&rdquo; answer to question 1 with no explanation counts as incomplete, as the form asks for one.</p>
+<table>
+<thead><tr><th scope="col">Installation</th><th scope="col">HOST</th><th scope="col">Prepared by</th><th scope="col">Complete</th><th scope="col">Missing answers</th></tr></thead>
+<tbody>
+<tr><td>UCLA</td><td>SIGMA 7</td><td>Technical Liaison, UCLA</td><td>yes</td><td>complete</td></tr>
+<tr><td>SRI</td><td>SDS 940</td><td>Technical Liaison, SRI</td><td>yes</td><td>complete</td></tr>
+<tr><td>UCSB</td><td>IBM 360/75</td><td>Technical Liaison, UCSB</td><td>yes</td><td>complete</td></tr>
+<tr><td>Utah</td><td>PDP-10</td><td>Technical Liaison, Utah</td><td>yes</td><td>complete</td></tr>
+<tr><td>BBN</td><td>PDP-10 (TENEX)</td><td>Technical Liaison, BBN</td><td>no</td><td>question 1 explanation for a both answer; question 3 NL; question 4 wake-up characters</td></tr>
+</tbody>
+</table>
+
+<h2>Question 1 &middot; keyboard input handling</h2>
+<table>
+<thead><tr><th scope="col">Answer</th><th scope="col">Systems</th></tr></thead>
+<tbody>
+<tr><td>Line at a time</td><td>2</td></tr>
+<tr><td>Character at a time</td><td>2</td></tr>
+<tr><td>Both</td><td>1</td></tr>
+</tbody>
+</table>
+
+<h2>Question 2 &middot; maximum buffer sizes</h2>
+<p>Characters per physical line of keyboard input, and per unit of output to a terminal, printer or screen. All figures are integers. For an even number of responses the median reported is the lower of the two middle values, so it stays an exact character count that some system actually reported.</p>
+<table>
+<thead><tr><th scope="col">Direction</th><th scope="col">Minimum</th><th scope="col">Median</th><th scope="col">Maximum</th></tr></thead>
+<tbody>
+<tr><td>Input</td><td>80</td><td>150</td><td>200</td></tr>
+<tr><td>Output</td><td>72</td><td>132</td><td>255</td></tr>
+</tbody>
+</table>
+
+<h2>Question 3 &middot; keying conventions</h2>
+<p>Counted per returned form, for the terminal type that form names. &ldquo;Unavailable&rdquo; is the form's <em>key not available</em>; &ldquo;meaningless&rdquo; is its <em>available but has no meaning</em>.</p>
+<table>
+<thead><tr><th scope="col">Key strokes</th><th scope="col">Implemented</th><th scope="col">Unavailable</th><th scope="col">Meaningless</th><th scope="col">Not answered</th></tr></thead>
+<tbody>
+<tr><td><code>CR</code></td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><code>LF</code></td><td>3</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td><code>NL</code></td><td>1</td><td>3</td><td>0</td><td>1</td></tr>
+<tr><td><code>CR,LF</code></td><td>3</td><td>1</td><td>1</td><td>0</td></tr>
+</tbody>
+</table>
+
+<h2>Question 4 &middot; characters that awaken a process</h2>
+<table>
+<thead><tr><th scope="col">Character</th><th scope="col">Reported by</th></tr></thead>
+<tbody>
+<tr><td><code>ATTN</code></td><td>UCSB</td></tr>
+<tr><td><code>break</code></td><td>UCLA</td></tr>
+<tr><td><code>control C</code></td><td>SRI, Utah</td></tr>
+<tr><td><code>control Z</code></td><td>Utah</td></tr>
+</tbody>
+</table>
+
+<h2>Invited HOSTs still to answer</h2>
+<table>
+<thead><tr><th scope="col">Installation</th><th scope="col">HOST</th></tr></thead>
+<tbody>
+<tr><td>UCLA</td><td>IBM 360/91</td></tr>
+<tr><td>MIT</td><td>GE 645 (Multics)</td></tr>
+</tbody>
+</table>
+
+<p>Completeness here is structural: the tabulator can see that an answer is missing, but it cannot tell whether an answer that is present is true. Questions 5 to 10 of the form are free prose and are not modelled. This is an educational reconstruction of an administrative tabulation, not a protocol implementation and not a production recommendation.</p>
+<p>Static saved Go output; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc106.txt">Official RFC 106</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p></html>

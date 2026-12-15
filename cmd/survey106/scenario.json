@@ -1,0 +1,132 @@
+{
+  "invited": [
+    {
+      "site": "UCLA",
+      "hosts": [
+        "SIGMA 7",
+        "IBM 360/91"
+      ]
+    },
+    {
+      "site": "SRI",
+      "hosts": [
+        "SDS 940"
+      ]
+    },
+    {
+      "site": "UCSB",
+      "hosts": [
+        "IBM 360/75"
+      ]
+    },
+    {
+      "site": "Utah",
+      "hosts": [
+        "PDP-10"
+      ]
+    },
+    {
+      "site": "BBN",
+      "hosts": [
+        "PDP-10 (TENEX)"
+      ]
+    },
+    {
+      "site": "MIT",
+      "hosts": [
+        "GE 645 (Multics)"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "site": "UCLA",
+      "host": "SIGMA 7",
+      "prepared_by": "Technical Liaison, UCLA",
+      "mode": "line",
+      "input_chars": 120,
+      "output_chars": 132,
+      "terminal_type": "Teletype Model 33",
+      "keying": {
+        "cr": "implemented",
+        "lf": "implemented",
+        "nl": "unavailable",
+        "cr_lf": "implemented"
+      },
+      "wake_up": [
+        "break"
+      ]
+    },
+    {
+      "site": "SRI",
+      "host": "SDS 940",
+      "prepared_by": "Technical Liaison, SRI",
+      "mode": "character",
+      "input_chars": 150,
+      "output_chars": 72,
+      "terminal_type": "Teletype Model 35",
+      "keying": {
+        "cr": "implemented",
+        "lf": "meaningless",
+        "nl": "unavailable",
+        "cr_lf": "implemented"
+      },
+      "wake_up": [
+        "control C"
+      ]
+    },
+    {
+      "site": "UCSB",
+      "host": "IBM 360/75",
+      "prepared_by": "Technical Liaison, UCSB",
+      "mode": "line",
+      "input_chars": 80,
+      "output_chars": 132,
+      "terminal_type": "IBM 2741",
+      "keying": {
+        "cr": "implemented",
+        "lf": "unavailable",
+        "nl": "implemented",
+        "cr_lf": "unavailable"
+      },
+      "wake_up": [
+        "ATTN"
+      ]
+    },
+    {
+      "site": "Utah",
+      "host": "PDP-10",
+      "prepared_by": "Technical Liaison, Utah",
+      "mode": "character",
+      "input_chars": 160,
+      "output_chars": 80,
+      "terminal_type": "Teletype Model 33",
+      "keying": {
+        "cr": "implemented",
+        "lf": "implemented",
+        "nl": "unavailable",
+        "cr_lf": "meaningless"
+      },
+      "wake_up": [
+        "control C",
+        "control Z"
+      ]
+    },
+    {
+      "site": "BBN",
+      "host": "PDP-10 (TENEX)",
+      "prepared_by": "Technical Liaison, BBN",
+      "mode": "both",
+      "input_chars": 200,
+      "output_chars": 255,
+      "terminal_type": "Teletype Model 37",
+      "keying": {
+        "cr": "implemented",
+        "lf": "implemented",
+        "nl": "",
+        "cr_lf": "implemented"
+      },
+      "wake_up": []
+    }
+  ]
+}

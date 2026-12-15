@@ -86,3 +86,13 @@ jobs:
       - run: go run ./cmd/agenda75 -html < cmd/agenda75/scenario.json | diff -u docs/rfc75/index.html -
       - run: go run ./cmd/names76 -html < cmd/names76/scenario.json | diff -u docs/rfc76/index.html -
       - run: go run ./cmd/independent77 -html < cmd/independent77/scenario.json | diff -u docs/rfc77/index.html -
+      - run: go run ./cmd/meeting99 -html < cmd/meeting99/scenario.json | diff -u docs/rfc99/index.html -
+      - run: go run ./cmd/guide100 -html < cmd/guide100/scenario.json | diff -u docs/rfc100/index.html -
+      - run: go run ./cmd/readiness101 -html < cmd/readiness101/scenario.json | diff -u docs/rfc101/index.html -
+      - run: go run ./cmd/glitch102 -html < cmd/glitch102/scenario.json | diff -u docs/rfc102/index.html -
+      - run: go run ./cmd/interrupt103 -html < cmd/interrupt103/scenario.json | diff -u docs/rfc103/index.html -
+      - run: go run ./cmd/link104 -html < cmd/link104/scenario.json | diff -u docs/rfc104/index.html -
+      - run: go run ./cmd/rje105 -html < cmd/rje105/scenario.json | diff -u docs/rfc105/index.html -
+      - run: go run ./cmd/survey106 -html < cmd/survey106/scenario.json | diff -u docs/rfc106/index.html -
+      - run: go run ./cmd/format107 -html < cmd/format107/scenario.json | diff -u docs/rfc107/index.html -
+      - run: go run ./cmd/attendance108 -html < cmd/attendance108/scenario.json | diff -u docs/rfc108/index.html -

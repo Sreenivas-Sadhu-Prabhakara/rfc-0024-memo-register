@@ -1,0 +1,53 @@
+{
+  "space": {
+    "first": 0,
+    "last": 255
+  },
+  "ranges": [
+    {
+      "name": "Host-to-host traffic links (illustrative)",
+      "start": 0,
+      "end": 63,
+      "claim": "Illustrative reconstruction: regular host-to-host use"
+    },
+    {
+      "name": "Site experiment links (illustrative)",
+      "start": 64,
+      "end": 95,
+      "claim": "Illustrative reconstruction: per-site experiments"
+    },
+    {
+      "name": "Block 192-223 (illustrative)",
+      "start": 192,
+      "end": 223,
+      "claim": "Illustrative reconstruction: the 32-link block the first calculation did not count"
+    },
+    {
+      "name": "Top block 224-255 (illustrative)",
+      "start": 224,
+      "end": 255,
+      "claim": "Illustrative reconstruction: reserved, never available for measurement"
+    }
+  ],
+  "readings": [
+    {
+      "name": "First calculation, as reported in RFC 104",
+      "ranges": [
+        "Host-to-host traffic links (illustrative)",
+        "Site experiment links (illustrative)",
+        "Top block 224-255 (illustrative)"
+      ],
+      "note": "Block 192-223 not taken into account; yields 223"
+    },
+    {
+      "name": "Corrected calculation",
+      "ranges": [
+        "Host-to-host traffic links (illustrative)",
+        "Site experiment links (illustrative)",
+        "Block 192-223 (illustrative)",
+        "Top block 224-255 (illustrative)"
+      ],
+      "note": "Block 192-223 taken into account; yields 191"
+    }
+  ]
+}

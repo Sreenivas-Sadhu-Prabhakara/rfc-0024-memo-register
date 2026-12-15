@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 99 &middot; Network meeting room window and reservation planner</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white;margin:1rem 0}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}.bad{background:#fdecec}.peak{background:#eef7ec}</style>
+<h1>RFC 99 &middot; Network meeting room window and reservation planner</h1>
+<p>On 22 February 1971 P. Karp of MITRE announced the next Network Working Group meeting, in Atlantic City, New Jersey, coincident with the SJCC. The Wicker Room of the Dennis Hotel was reserved from Sunday 16 May at 8:00 pm through Thursday 20 May at 6:00 pm &mdash; one continuous booking, not a set of day bookings. A block of hotel rooms could not be reserved, so MITRE handled reservations centrally in order to place everyone in the same hotel, and prospective attendees were asked to contact Karp's secretary.</p>
+<p>Two administrative facts fall out of that: one room is held for one continuous window, and one desk knows who is staying where. This planner checks both. It asks whether each session fits inside the held window, which sessions collide in the single room, how much of the window is actually scheduled, whether each attendee's hotel stay covers the sessions they are expected at, how many attendees came through the central desk rather than booking independently, and how many beds each night of the meeting needs.</p>
+<p><strong>Only the window, the venue and the central-reservation arrangement come from RFC 99.</strong> The announcement lists no sessions and no attendees, so every session and every person below is illustrative, invented for this lab. <strong>RFC 99 is updated by RFC 116.</strong></p>
+
+<h2>Booked window</h2>
+<p>The Wicker Room, Dennis Hotel, Atlantic City, New Jersey (RFC 99)</p>
+<p><code>1971-05-16T20:00</code> through <code>1971-05-20T18:00</code>, read as plain UTC timestamps from the input. No system clock is consulted, so this page is the same every time it is generated.</p>
+
+<h2>Session fit</h2>
+<p>A session is held only if it falls entirely inside the booked window. <strong>1 session(s) fall outside it &mdash; the room is simply not held then.</strong></p>
+<table><thead><tr><th scope="col">Session</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Minutes</th><th scope="col">Fit</th></tr></thead><tbody>
+<tr><td>Opening session and introductions</td><td>1971-05-16T20:00</td><td>1971-05-16T22:00</td><td>120</td><td>inside the window</td></tr>
+<tr><td>Host-host protocol review</td><td>1971-05-17T09:00</td><td>1971-05-17T12:00</td><td>180</td><td>inside the window</td></tr>
+<tr><td>Terminal handling discussion</td><td>1971-05-17T11:00</td><td>1971-05-17T13:00</td><td>120</td><td>inside the window</td></tr>
+<tr><td>Data transfer and file access</td><td>1971-05-18T09:00</td><td>1971-05-18T12:30</td><td>210</td><td>inside the window</td></tr>
+<tr><td>Graphics display protocol</td><td>1971-05-19T14:00</td><td>1971-05-19T17:00</td><td>180</td><td>inside the window</td></tr>
+<tr class="bad"><td>Closing plenary and action items</td><td>1971-05-20T16:00</td><td>1971-05-20T19:30</td><td>210</td><td>over-runs the window by 90 min</td></tr>
+</tbody></table>
+
+<h2>Session overlaps</h2>
+<p>One room cannot host two sessions at once. Boundaries are half-open: a session that ends exactly when the next begins is not a collision, and each colliding pair is listed once.</p>
+<table><thead><tr><th scope="col">Session</th><th scope="col">Collides with</th><th scope="col">Overlap (min)</th></tr></thead><tbody>
+<tr class="bad"><td>Host-host protocol review</td><td>Terminal handling discussion</td><td>60</td></tr>
+</tbody></table>
+
+<h2>Window utilisation</h2>
+<p>The window holds 5640 minutes. 870 minutes are scheduled (sessions clipped to the window and merged, so overlaps are not double-counted), leaving 4770 minutes idle.</p>
+<p>That is 15.4% of the raw span, and <strong>the raw percentage is not a meaningful measure of how well the room is used</strong>: the window runs continuously from a Sunday evening to a Thursday evening, so it spans four nights during which nothing could plausibly be scheduled. Read the idle figure as mostly overnight and meal time, not as waste.</p>
+
+<h2>Reservations</h2>
+<p>4 attendee(s) booked through the central desk; 3 booked independently. Central handling is the whole point of the announcement &mdash; with no room block, it is the only thing keeping the group in one hotel, so every independent booking is a person who may end up elsewhere.</p>
+<h3>Stays that do not cover an expected session</h3>
+<table><thead><tr><th scope="col">Attendee</th><th scope="col">Session</th><th scope="col">Why not covered</th></tr></thead><tbody>
+<tr class="bad"><td>Attendee D</td><td>Host-host protocol review</td><td>arrives 1971-05-18, after the session starts 1971-05-17T09:00</td></tr>
+<tr class="bad"><td>Attendee E</td><td>Graphics display protocol</td><td>departs 1971-05-18, before the session ends 1971-05-19T17:00</td></tr>
+</tbody></table>
+<h3>Per-night occupancy</h3>
+<p>A stay occupies the night of arrival and does not occupy the departure night, so a stay of <em>n</em> nights fills the nights dated arrival through departure minus one. Busiest night: <strong>1971-05-19</strong> with 6 attendee(s).</p>
+<table><thead><tr><th scope="col">Night of</th><th scope="col">Attendees</th></tr></thead><tbody>
+<tr><td>1971-05-16</td><td>4</td></tr>
+<tr><td>1971-05-17</td><td>5</td></tr>
+<tr><td>1971-05-18</td><td>5</td></tr>
+<tr class="peak"><td>1971-05-19</td><td>6</td></tr>
+<tr><td>1971-05-20</td><td>3</td></tr>
+</tbody></table>
+
+<p>All date and time arithmetic is pure: every timestamp is parsed from the input as UTC, nothing is read from the clock, and the same input always produces this same page. This is an educational administrative exercise built from a one-page meeting announcement, not a historical record of the May 1971 meeting and not a production booking system.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc99.txt">Official RFC 99</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p></html>

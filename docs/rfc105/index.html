@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 105 &middot; RJE prologue and card-image lab</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem;white-space:pre;font-size:.8rem}.f{color:#8a3b00}</style>
+<h1>RFC 105 &middot; RJE prologue and card-image lab</h1>
+<p>UCSB accepted pseudo card files for batch processing at socket x'200', site 3. RJE served one user at a time; while it was not in core the Logger rejected the first call, read RJE in and dispatched it, so a user whose first request was rejected simply reissued it. A second rejection meant the NCP's resources were exhausted.</p>
+<p>The conversation then opened with two bytes. The <strong>first byte is zeros</strong>, indicating message Type 0; RJE discards it <em>unexamined</em>, so a non-zero first byte is a finding about the sender, not something RJE would have noticed. The <strong>second byte is flags</strong> describing the file: bits 0-1 give the class, where <code>00</code> is Class A (stream-oriented), <code>01</code> is not defined and should not occur, <code>10</code> is Class B (variable-length record) and <code>11</code> is Class C (fixed-length record). Bits 2-7 are not examined by RJE but should be zeros, so this lab reports both facts. The declaration prevails for the life of the connection. <em>Bits are numbered 0-7 from left to right, the convention RFC 105 states for itself.</em></p>
+<p>Whatever the class, the file travels as card images, and each one is <strong>padded on the right with blanks or truncated on the right to 80 bytes</strong>. A connection is terminated if RJE waits longer than the limit for a transmission &mdash; currently one minute per record. Here the limit is <strong>60 seconds</strong>, and a wait equal to the limit is within it: only a strictly greater wait terminates the connection.</p>
+<article><h2>Class A stream, every card already 80 bytes</h2>
+<p>Prologue <code>0000</code> &middot; first byte <code>00</code>: zeros, message Type 0, discarded unexamined either way &middot; flag byte <code>00000000</code></p>
+<p>Bits 0-1 = <code>00</code>: Class A (stream-oriented) &middot; bits 2-7 = <code>000000</code>: zeros, as they should be</p>
+<p>Cards padded: 0 &middot; truncated: 0 &middot; already exact: 2</p>
+<table><thead><tr><th scope="col">Record</th><th scope="col">Wait (s)</th><th scope="col">Original length</th><th scope="col">Result</th><th scope="col">Normalised 80-byte card</th><th scope="col">Dropped from the right</th></tr></thead><tbody>
+<tr><td>1</td><td>5</td><td>80</td><td>exact</td><td><code>//UCLA01  JOB (1025,UCLA),&#39;CHECKOUT&#39;,CLASS=A,MSGLEVEL=(1,1)                     </code></td><td>&mdash;</td></tr>
+<tr><td>2</td><td>7</td><td>80</td><td>exact</td><td><code>//STEP1   EXEC PGM=IEFBR14                                                      </code></td><td>&mdash;</td></tr>
+</tbody></table>
+<p>Login: <strong>connected</strong></p>
+<table><thead><tr><th scope="col">Request</th><th scope="col">Outcome</th><th scope="col">State</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>1</td><td>accepted</td><td>connected</td><td>in contact with RJE; RJE considers the user logged in</td></tr>
+</tbody></table>
+</article>
+<article><h2>Class C fixed-record file with a short and an over-length card</h2>
+<p>Prologue <code>00c0</code> &middot; first byte <code>00</code>: zeros, message Type 0, discarded unexamined either way &middot; flag byte <code>11000000</code></p>
+<p>Bits 0-1 = <code>11</code>: Class C (fixed-length record) &middot; bits 2-7 = <code>000000</code>: zeros, as they should be</p>
+<p>Cards padded: 1 &middot; truncated: 1 &middot; already exact: 1</p>
+<table><thead><tr><th scope="col">Record</th><th scope="col">Wait (s)</th><th scope="col">Original length</th><th scope="col">Result</th><th scope="col">Normalised 80-byte card</th><th scope="col">Dropped from the right</th></tr></thead><tbody>
+<tr><td>1</td><td>12</td><td>38</td><td>padded (42 blanks added)</td><td><code>//UTAH02  JOB (1025,UTAH),&#39;SETUP TEST&#39;                                          </code></td><td>&mdash;</td></tr>
+<tr><td>2</td><td>20</td><td>112</td><td>truncated</td><td><code>//SYSIN    DD *                                                                 </code></td><td><code> TRAILING BYTES BEYOND COLUMN 80</code></td></tr>
+<tr><td>3</td><td>9</td><td>80</td><td>exact</td><td><code>/*SETUP        VOL001 , VOL002                                                  </code></td><td>&mdash;</td></tr>
+</tbody></table>
+<p>Login: <strong>connected</strong></p>
+<table><thead><tr><th scope="col">Request</th><th scope="col">Outcome</th><th scope="col">State</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>1</td><td>rejected</td><td>should reissue</td><td>RJE was not in core: the Logger rejects the first call, reads RJE in and dispatches it, so reissue the request</td></tr>
+<tr><td>2</td><td>accepted</td><td>connected</td><td>in contact with RJE; RJE considers the user logged in</td></tr>
+</tbody></table>
+</article>
+<article><h2>Prologue declaring the undefined 01 class, with stray bits 2-7</h2>
+<p>Prologue <code>0041</code> &middot; first byte <code>00</code>: zeros, message Type 0, discarded unexamined either way &middot; flag byte <code>01000001</code></p>
+<p>Bits 0-1 = <code>01</code>: <span class="f">not defined, should not occur</span> &middot; bits 2-7 = <code>000001</code>: <span class="f">not zeros; RJE does not examine them, but RFC 105 says they should be zero</span></p>
+<p>Cards padded: 1 &middot; truncated: 0 &middot; already exact: 0</p>
+<table><thead><tr><th scope="col">Record</th><th scope="col">Wait (s)</th><th scope="col">Original length</th><th scope="col">Result</th><th scope="col">Normalised 80-byte card</th><th scope="col">Dropped from the right</th></tr></thead><tbody>
+<tr><td>1</td><td>3</td><td>43</td><td>padded (37 blanks added)</td><td><code>//SRI03    JOB (1025,SRI),&#39;UNDEFINED CLASS&#39;                                     </code></td><td>&mdash;</td></tr>
+</tbody></table>
+<p>Login: <strong>resources exhausted</strong></p>
+<table><thead><tr><th scope="col">Request</th><th scope="col">Outcome</th><th scope="col">State</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>1</td><td>rejected</td><td>should reissue</td><td>RJE was not in core: the Logger rejects the first call, reads RJE in and dispatches it, so reissue the request</td></tr>
+<tr><td>2</td><td>rejected</td><td>resources exhausted</td><td>a second rejection indicates the NCP&#39;s resources were exhausted</td></tr>
+</tbody></table>
+</article>
+<article><h2>Non-zero first byte, then a record wait over the limit</h2>
+<p>Prologue <code>01c0</code> &middot; first byte <code>01</code>: <span class="f">not zeros, so not message Type 0</span>, discarded unexamined either way &middot; flag byte <code>11000000</code></p>
+<p>Bits 0-1 = <code>11</code>: Class C (fixed-length record) &middot; bits 2-7 = <code>000000</code>: zeros, as they should be</p>
+<p>Cards padded: 0 &middot; truncated: 0 &middot; already exact: 1 &middot; <span class="f">connection terminated waiting for record 2; 2 record(s) were not processed</span></p>
+<table><thead><tr><th scope="col">Record</th><th scope="col">Wait (s)</th><th scope="col">Original length</th><th scope="col">Result</th><th scope="col">Normalised 80-byte card</th><th scope="col">Dropped from the right</th></tr></thead><tbody>
+<tr><td>1</td><td>15</td><td>80</td><td>exact</td><td><code>//UCLA01  JOB (1025,UCLA),&#39;CHECKOUT&#39;,CLASS=A,MSGLEVEL=(1,1)                     </code></td><td>&mdash;</td></tr>
+</tbody></table>
+<p>Login: <strong>connected</strong></p>
+<table><thead><tr><th scope="col">Request</th><th scope="col">Outcome</th><th scope="col">State</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>1</td><td>accepted</td><td>connected</td><td>in contact with RJE; RJE considers the user logged in</td></tr>
+</tbody></table>
+</article>
+
+<p>This lab decodes a prologue and normalises card images on paper. It opens no socket, speaks to no NCP, submits no job to HASP, and does not implement the Class A break character, the Class B record headers or the remote job output retrieval half of RFC 105. The printable-ASCII restriction on card text and the 160-byte input bound are this lab's conventions, not the note's; RFC 105 requires valid EBCDIC characters outside SYSIN data sets and states no input bound. Historical document, not a production protocol recommendation.</p>
+<p>Static saved Go output, not a live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc105.txt">Official RFC 105</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source and run instructions</a></p>

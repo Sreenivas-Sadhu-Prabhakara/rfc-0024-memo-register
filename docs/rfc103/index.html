@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 103 &middot; Interrupt sync stream splitter</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}</style>
+<h1>RFC 103 &middot; Interrupt sync stream splitter</h1>
+<p>A program interrupt key &mdash; the break key, the help request button &mdash; does two things at once. It suspends the user process, and it switches the keyboard input stream to a dormant supervisory process. Whatever was typed before the key stays buffered for the suspended process; whatever is typed after it belongs to the supervisor.</p>
+<p>The NCP of early 1971 did only the first half. Its INS and INR control messages suspend a remote process, but they say nothing about <em>where</em> the stream should be cut. The reason is plain once stated: those control messages travel on the control link, while the typing travels on the user's keyboard link, and the two links run concurrently. An INS can overtake or fall behind the characters it was meant to divide, so the receiving host cannot read arrival times as synchronising information. It is told to switch, and it cannot tell which characters are the user's and which are the supervisor's.</p>
+<p>RFC 103's answer is to move the switch point into the band that carries the typing. Character messages use eight bit fields; every defined ASCII code leaves the leftmost bit zero, so a character is octal 000 to 177; an <strong>interrupt sync character</strong>, arbitrarily given the code octal 200, is placed in the data stream at the correct point in the typing sequence; and all codes from octal 201 to octal 377 are officially ignored by a receiving host, reserved for later control information. Because the sync character is filtered out by the system and never reaches a user's input buffer, reserving it costs nobody a character. This page is that receiving host's bookkeeping: for each stream, what the user process keeps, what the supervisory routine gets, and what was dropped.</p>
+<p>Control codes are shown in caret notation, so CARRIAGE RETURN reads as <code>^M</code> and octal 177 as <code>^?</code>.</p>
+<article><h2>Clean split: DIR typed, interrupt key, then QUIT to the supervisor</h2>
+<p>8 octets &middot; switch point: byte 3 &middot; delivered: 7 &middot; ignored as reserved: 0</p>
+<table>
+<thead><tr><th scope="col">Destination</th><th scope="col">Octets</th><th scope="col">Characters</th></tr></thead>
+<tbody>
+<tr><td>User process (before the sync)</td><td>3</td><td><code>DIR</code></td></tr>
+<tr><td>Supervisory routine (after the sync)</td><td>4</td><td><code>QUIT</code></td></tr>
+</tbody>
+</table>
+
+
+
+</article>
+<article><h2>No interrupt key pressed: the whole line stays with the user process</h2>
+<p>6 octets &middot; switch point: no interrupt sync character; nothing switched &middot; delivered: 6 &middot; ignored as reserved: 0</p>
+<table>
+<thead><tr><th scope="col">Destination</th><th scope="col">Octets</th><th scope="col">Characters</th></tr></thead>
+<tbody>
+<tr><td>User process (before the sync)</td><td>6</td><td><code>LOGIN^M</code></td></tr>
+<tr><td>Supervisory routine (after the sync)</td><td>0</td><td>&mdash; nothing delivered</td></tr>
+</tbody>
+</table>
+
+
+<p>No interrupt sync character appeared, so nothing switched and the whole typing sequence stayed with the user process. That is a finding, not an error.</p>
+</article>
+<article><h2>Reserved codes on both sides of the sync are ignored, not delivered</h2>
+<p>9 octets &middot; switch point: byte 3 &middot; delivered: 6 &middot; ignored as reserved: 2</p>
+<table>
+<thead><tr><th scope="col">Destination</th><th scope="col">Octets</th><th scope="col">Characters</th></tr></thead>
+<tbody>
+<tr><td>User process (before the sync)</td><td>2</td><td><code>HI</code></td></tr>
+<tr><td>Supervisory routine (after the sync)</td><td>4</td><td><code>STOP</code></td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th scope="col">Ignored byte</th><th scope="col">Code</th><th scope="col">Dropped from</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>octal 201</td><td>user process</td></tr>
+<tr><td>4</td><td>octal 377</td><td>supervisory</td></tr>
+</tbody>
+</table>
+
+
+</article>
+<article><h2>Two interrupt keys: the first switches, the second is reported</h2>
+<p>5 octets &middot; switch point: byte 1 &middot; delivered: 3 &middot; ignored as reserved: 0</p>
+<table>
+<thead><tr><th scope="col">Destination</th><th scope="col">Octets</th><th scope="col">Characters</th></tr></thead>
+<tbody>
+<tr><td>User process (before the sync)</td><td>1</td><td><code>A</code></td></tr>
+<tr><td>Supervisory routine (after the sync)</td><td>2</td><td><code>BC</code></td></tr>
+</tbody>
+</table>
+
+<p>Further interrupt sync characters at byte 3. RFC 103 does not say what a second sync means, so this lab chose a rule: the first sync switches the stream, and later ones are reported here and filtered out of both streams, never delivered as text.</p>
+
+</article>
+
+<h2>The tension with RFC 89</h2>
+<p>Three weeks earlier, <a href="https://www.rfc-editor.org/rfc/rfc89.txt">RFC 89</a> reported the MIT&ndash;Multics firsts and the local agreement that made them work. That agreement also put 7-bit ASCII into 8-bit fields, but right-adjusted with the most significant bit <strong>set</strong>: <code>A</code>, octal 101, went on the wire as octal 301. RFC 103 requires the opposite. Its rule 2 demands the leading bit be <strong>clear</strong> for every defined character, because the whole high half, octal 200 through 377, is reserved for control &mdash; the sync character and whatever came later. Read together, the same octet means different things three weeks apart: octal 301 is the letter <code>A</code> under one convention and an ignored reserved code under the other. That is what a local site-pair agreement looks like next to a proposed network rule, and why the network needed the rule. The RFC 89 convention has its own lab in this repository, <code>cmd/netascii89</code>.</p>
+<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc103.txt">Official RFC 103</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

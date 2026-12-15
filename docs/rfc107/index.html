@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 107 &middot; Host-host message format layout checker</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white;margin:1rem 0}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}.bad{color:#8b1a1a}</style>
+<h1>RFC 107 &middot; Host-host message format layout checker</h1>
+<p>The Host-Host Protocol Glitch Cleaning Committee met at UCLA on 8 and 9 March 1971. Before it, a connection was a stream of bits. After it, a connection is a stream of <em>bytes</em>, and the byte size <code>S</code> is declared in the STR command that creates the connection, repeated in every message on it, and constant for that connection's whole life, within <code>1 &lt;= S &lt;= 255</code>. This lab takes a connection declaration and some messages, lays each message out field by field, and says which ones conform.</p>
+<p><strong>RFC 107 entirely supersedes RFC 102</strong>, the output of the committee's first meeting, and is an official modification of Document&nbsp;#1. This repository has a lab for RFC 102 at <code>cmd/glitch102</code>; read it as the superseded draft of what you see here, not as a parallel rule set. RFC 107 section III also <strong>removes the notion of message data types</strong>: no data type is defined at the second level at all, and third-level protocols may define one but cannot synchronise it on message boundaries. The data types that <code>cmd/datatype93</code> is about are therefore gone from the format this page checks.</p>
+<h2>The message format</h2>
+<p>Every message opens with the same five fixed fields, so the text always begins at the same place. This lab adds those widths up rather than hardcoding the answer, and then checks the sum against the figure RFC 107 states.</p>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Width</th><th scope="col">Must contain</th></tr></thead><tbody>
+<tr><td>leader</td><td>0</td><td>32</td><td>&mdash;</td></tr>
+<tr><td>M1</td><td>32</td><td>8</td><td>zero</td></tr>
+<tr><td>S (byte size)</td><td>40</td><td>8</td><td>the STR's byte size, 1..255</td></tr>
+<tr><td>C (byte count)</td><td>48</td><td>16</td><td>the number of text bytes</td></tr>
+<tr><td>M2</td><td>64</td><td>8</td><td>zero</td></tr>
+<tr><td>text</td><td>72</td><td>C &times; S</td><td>C bytes, each S bits wide</td></tr>
+<tr><td>M3</td><td>72 + C &times; S</td><td>zero or more</td><td>all zero; may fill out to a word boundary</td></tr>
+<tr><td>padding</td><td>after M3</td><td>&mdash;</td><td>a one followed by zeroes</td></tr>
+</tbody></table>
+<p>Computed text offset: <strong>72 bits</strong> &mdash; matches the 72 bits RFC 107 states.</p>
+<p>Two rules catch people out. A <strong>zero value in C is legal</strong>: RFC 107 says it serves no purpose but is explicitly permitted, has no meaning, and still uses up resource allocation, so this lab accepts it rather than rejecting it. And for <strong>flow control</strong> the length of a message is <code>C &times; S</code> only &mdash; the leader and the other fixed-format fields are not counted against the bit allocation.</p>
+<h2>Connection</h2>
+<p>STR byte size: <strong>8</strong> &middot; word size for M3 alignment: <strong>36 bits</strong> &middot; messages: <strong>5</strong> &middot; conforming: <strong>2</strong> &middot; total flow-control bits: <strong>296</strong></p>
+<article><h3>Eight bit bytes, filled out to a 36 bit word boundary</h3>
+<p>S 8 &middot; C 8 &middot; text bytes supplied 8 &middot; flow-control bits (C &times; S) 64 &middot; total message length 144 bits &middot; <strong>conforms</strong></p>
+<p>Text starts at bit 72 (72, as stated) &middot; M3 carries 8 bits, 8 needed to reach the next 36 bit word boundary &middot; word aligned</p>
+
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>leader</td><td>0</td><td>32</td></tr>
+<tr><td>M1</td><td>32</td><td>8</td></tr>
+<tr><td>S (byte size)</td><td>40</td><td>8</td></tr>
+<tr><td>C (byte count)</td><td>48</td><td>16</td></tr>
+<tr><td>M2</td><td>64</td><td>8</td></tr>
+<tr><td>text</td><td>72</td><td>64</td></tr>
+<tr><td>M3</td><td>136</td><td>8</td></tr>
+</tbody></table></article>
+<article><h3>C of zero: legal, meaningless, still uses allocation</h3>
+<p>S 8 &middot; C 0 &middot; text bytes supplied 0 &middot; flow-control bits (C &times; S) 0 &middot; total message length 72 bits &middot; <strong>conforms</strong></p>
+<p>Text starts at bit 72 (72, as stated) &middot; M3 carries 0 bits, 0 needed to reach the next 36 bit word boundary &middot; word aligned</p>
+
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>leader</td><td>0</td><td>32</td></tr>
+<tr><td>M1</td><td>32</td><td>8</td></tr>
+<tr><td>S (byte size)</td><td>40</td><td>8</td></tr>
+<tr><td>C (byte count)</td><td>48</td><td>16</td></tr>
+<tr><td>M2</td><td>64</td><td>8</td></tr>
+<tr><td>text</td><td>72</td><td>0</td></tr>
+<tr><td>M3</td><td>72</td><td>0</td></tr>
+</tbody></table></article>
+<article><h3>Rejected: byte size changed part way through the connection</h3>
+<p>S 32 &middot; C 4 &middot; text bytes supplied 4 &middot; flow-control bits (C &times; S) 128 &middot; total message length 200 bits &middot; <strong class="bad">rejected</strong></p>
+<p>Text starts at bit 72 (72, as stated) &middot; M3 carries 0 bits, 16 needed to reach the next 36 bit word boundary &middot; not word aligned</p>
+<ul><li class="bad">byte size 32 does not match the 8 declared in the STR, and S is constant for the life of the connection</li></ul>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>leader</td><td>0</td><td>32</td></tr>
+<tr><td>M1</td><td>32</td><td>8</td></tr>
+<tr><td>S (byte size)</td><td>40</td><td>8</td></tr>
+<tr><td>C (byte count)</td><td>48</td><td>16</td></tr>
+<tr><td>M2</td><td>64</td><td>8</td></tr>
+<tr><td>text</td><td>72</td><td>128</td></tr>
+<tr><td>M3</td><td>200</td><td>0</td></tr>
+</tbody></table></article>
+<article><h3>Rejected: M1 left non-zero, and no M3 bits to reach the word boundary</h3>
+<p>S 8 &middot; C 3 &middot; text bytes supplied 3 &middot; flow-control bits (C &times; S) 24 &middot; total message length 96 bits &middot; <strong class="bad">rejected</strong></p>
+<p>Text starts at bit 72 (72, as stated) &middot; M3 carries 0 bits, 12 needed to reach the next 36 bit word boundary &middot; not word aligned</p>
+<ul><li class="bad">M1 is 1; it must contain zero</li></ul>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>leader</td><td>0</td><td>32</td></tr>
+<tr><td>M1</td><td>32</td><td>8</td></tr>
+<tr><td>S (byte size)</td><td>40</td><td>8</td></tr>
+<tr><td>C (byte count)</td><td>48</td><td>16</td></tr>
+<tr><td>M2</td><td>64</td><td>8</td></tr>
+<tr><td>text</td><td>72</td><td>24</td></tr>
+<tr><td>M3</td><td>96</td><td>0</td></tr>
+</tbody></table></article>
+<article><h3>Rejected: fewer text bytes supplied than C claims</h3>
+<p>S 8 &middot; C 10 &middot; text bytes supplied 6 &middot; flow-control bits (C &times; S) 80 &middot; total message length 152 bits &middot; <strong class="bad">rejected</strong></p>
+<p>Text starts at bit 72 (72, as stated) &middot; M3 carries 0 bits, 28 needed to reach the next 36 bit word boundary &middot; not word aligned</p>
+<ul><li class="bad">6 text bytes were supplied but C says 10</li></ul>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Bit offset</th><th scope="col">Bit width</th></tr></thead><tbody>
+<tr><td>leader</td><td>0</td><td>32</td></tr>
+<tr><td>M1</td><td>32</td><td>8</td></tr>
+<tr><td>S (byte size)</td><td>40</td><td>8</td></tr>
+<tr><td>C (byte count)</td><td>48</td><td>16</td></tr>
+<tr><td>M2</td><td>64</td><td>8</td></tr>
+<tr><td>text</td><td>72</td><td>80</td></tr>
+<tr><td>M3</td><td>152</td><td>0</td></tr>
+</tbody></table></article>
+
+<p>This lab validates and lays out messages on paper. There is no NCP, no connection is ever opened, and the STR byte size is an input declaration rather than a command this program sends or receives. It checks a layout; it moves no data.</p>
+<p>Static saved Go output, not a live backend. Run the CLI for your own input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc107.txt">Official RFC 107</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

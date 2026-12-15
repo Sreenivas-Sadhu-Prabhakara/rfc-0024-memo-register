@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 104 &middot; Highest unassigned link calculator</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white;margin:1rem 0}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}.note{background:#fff6e5;border:1px solid #e3c88a;padding:.8rem 1rem}</style>
+<h1>RFC 104 &middot; Highest unassigned link calculator</h1>
+<p>RFC 104, <em>Link 191</em>, by Jon Postel and Charley Crocker of UCLA, is dated 25 February 1971. It is one paragraph. At the Network meeting at the University of Illinois it was agreed to reserve a link for use in measurements, and the link chosen was the highest unassigned link. That number was <strong>incorrectly calculated to be 223</strong>. The correct number is <strong>191</strong>. Link 191 was therefore assigned for measurement use, and use of it was to be cleared with the Liaison Officer at the Network Measurement Center.</p>
+<p>The note is an arithmetic correction, so this lab makes the arithmetic reproducible. Give it a link-number space and a set of named reserved or assigned ranges. It removes those ranges from the space, lists what is left free, and reports the highest link number still unassigned. Then give it <em>readings</em>: each reading names the subset of ranges that one particular calculation took into account. Two readings that differ by a single overlooked block return two different answers, and the table below shows how many links apart they land.</p>
+<p>The published numbers differ by <code>223 - 191 = 32</code>. That is an observation the two numbers support on their own: a correction of exactly 32 links is consistent with a block of 32 links having been left out of the first calculation. It is not a claim about what RFC 104 says.</p>
+<div class="note"><p><strong>Two things this page does not know.</strong> RFC 104 gives <em>no reason</em> for the miscalculation; the cause is not recorded in the document, and nothing here should be read as explaining it. RFC 104 also gives no link assignment table. The ranges below are <strong>illustrative reconstructions, invented for this lab</strong> and chosen so that the two readings reproduce the published arithmetic. They are not the 1971 assignments.</p></div>
+
+<h2>Link space 0&ndash;255 (256 links)</h2>
+<table><caption>Declared ranges (illustrative)</caption>
+<thead><tr><th scope="col">Range</th><th scope="col">Links</th><th scope="col">Claimed by or for</th></tr></thead>
+<tbody><tr><td>Host-to-host traffic links (illustrative)</td><td>0&ndash;63</td><td>Illustrative reconstruction: regular host-to-host use</td></tr>
+<tr><td>Site experiment links (illustrative)</td><td>64&ndash;95</td><td>Illustrative reconstruction: per-site experiments</td></tr>
+<tr><td>Block 192-223 (illustrative)</td><td>192&ndash;223</td><td>Illustrative reconstruction: the 32-link block the first calculation did not count</td></tr>
+<tr><td>Top block 224-255 (illustrative)</td><td>224&ndash;255</td><td>Illustrative reconstruction: reserved, never available for measurement</td></tr>
+</tbody></table>
+
+<h2>Readings side by side</h2>
+<table>
+<thead><tr><th scope="col">Reading</th><th scope="col">Ranges counted</th><th scope="col">Assigned links</th><th scope="col">Free links</th><th scope="col">Free ranges</th><th scope="col">Highest unassigned link</th></tr></thead>
+<tbody><tr><td>First calculation, as reported in RFC 104<br><small>Block 192-223 not taken into account; yields 223</small></td><td>Host-to-host traffic links (illustrative); Site experiment links (illustrative); Top block 224-255 (illustrative)</td><td>128</td><td>128</td><td>96-223</td><td><strong>223</strong></td></tr>
+<tr><td>Corrected calculation<br><small>Block 192-223 taken into account; yields 191</small></td><td>Host-to-host traffic links (illustrative); Site experiment links (illustrative); Block 192-223 (illustrative); Top block 224-255 (illustrative)</td><td>160</td><td>96</td><td>96-191</td><td><strong>191</strong></td></tr>
+</tbody></table>
+
+<h2>Difference between consecutive readings</h2>
+<table>
+<thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Highest unassigned, from</th><th scope="col">Highest unassigned, to</th><th scope="col">Links apart</th></tr></thead>
+<tbody><tr><td>First calculation, as reported in RFC 104</td><td>Corrected calculation</td><td>223</td><td>191</td><td><strong>32</strong></td></tr>
+</tbody></table>
+
+<h2>Counting every declared range</h2>
+<p>Taking all 4 declared ranges into account, 160 links are assigned and 96 are free (96-191). The highest unassigned link is <strong>191</strong>.</p>
+
+<h2>What the model does and does not do</h2>
+<p>Overlapping ranges are counted once, not twice, and ranges that touch are merged. A reading that leaves no free link at all is reported as having no highest unassigned link; that is a result, not an error. Arithmetic is integer throughout. A range outside the space, a start above its end, an empty space, a blank name, a reading naming a range that does not exist, and spaces or collections past the stated bounds are rejected with an error rather than a guess. The lab does not model link semantics, the 1971 assignment process, or any real reservation: no link is actually reserved by running it.</p>
+<p>These are historical documents, not production protocol recommendations.</p>
+<p>Static saved Go output; there is no live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc104.txt">Official RFC 104</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>
+</html>

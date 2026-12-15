@@ -1,0 +1,69 @@
+{
+  "wait_limit_seconds": 60,
+  "submissions": [
+    {
+      "name": "Class A stream, every card already 80 bytes",
+      "prologue": "00 00",
+      "cards": [
+        "//UCLA01  JOB (1025,UCLA),'CHECKOUT',CLASS=A,MSGLEVEL=(1,1)                     ",
+        "//STEP1   EXEC PGM=IEFBR14                                                      "
+      ],
+      "wait_seconds": [
+        5,
+        7
+      ],
+      "connection_outcomes": [
+        "accepted"
+      ]
+    },
+    {
+      "name": "Class C fixed-record file with a short and an over-length card",
+      "prologue": "00 c0",
+      "cards": [
+        "//UTAH02  JOB (1025,UTAH),'SETUP TEST'",
+        "//SYSIN    DD *                                                                  TRAILING BYTES BEYOND COLUMN 80",
+        "/*SETUP        VOL001 , VOL002                                                  "
+      ],
+      "wait_seconds": [
+        12,
+        20,
+        9
+      ],
+      "connection_outcomes": [
+        "rejected",
+        "accepted"
+      ]
+    },
+    {
+      "name": "Prologue declaring the undefined 01 class, with stray bits 2-7",
+      "prologue": "00 41",
+      "cards": [
+        "//SRI03    JOB (1025,SRI),'UNDEFINED CLASS'"
+      ],
+      "wait_seconds": [
+        3
+      ],
+      "connection_outcomes": [
+        "rejected",
+        "rejected"
+      ]
+    },
+    {
+      "name": "Non-zero first byte, then a record wait over the limit",
+      "prologue": "01 c0",
+      "cards": [
+        "//UCLA01  JOB (1025,UCLA),'CHECKOUT',CLASS=A,MSGLEVEL=(1,1)                     ",
+        "//STEP2   EXEC PGM=SORT                                                         ",
+        "//SYSOUT   DD SYSOUT=A                                                          "
+      ],
+      "wait_seconds": [
+        15,
+        95,
+        20
+      ],
+      "connection_outcomes": [
+        "accepted"
+      ]
+    }
+  ]
+}

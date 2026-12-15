@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RFC 102 &middot; Glitch committee recommendation conformance</title>
+<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code{background:#e8eef5;padding:0 .2rem}p.flag{background:#fff3cd;border-left:4px solid #b26a00;padding:.6rem 1rem}ul{margin:.3rem 0}</style>
+<h1>RFC 102 &middot; Glitch committee recommendation conformance</h1>
+<p class="flag"><strong>RFC 102 was entirely superseded by RFC 107.</strong> It is the output of the committee's first meeting only. The committee said it would canvas the network community, reconvene at UCLA on 8 March 1971 and then write a second document; RFC 107 is that document and is the authority. Read this lab as a reading of a historical draft, not as a protocol recommendation.</p>
+<h2>What the committee settled, and what it did not</h2>
+<p>At the NWG meeting in Urbana on 17-19 February 1971 a committee of nine, chaired by Steve Crocker, was asked which Host/Host protocol changes were immediately desirable. On some topics it reached consensus and issued a specific recommendation. On others it recorded the alternatives and no consensus at all. This checker reports the two separately, because collapsing them is how an open design question quietly becomes a decision nobody made.</p>
+<p>The settled recommendations checked here: <code>ECO</code> and <code>ERP</code> are each 8 bits (1); <code>ERR</code> is 96 bits (2); Message Data Types are eliminated at this level, and a third-level protocol may reinstate such a mechanism (3); the Cease mechanism is discontinued (4); the one-byte pair <code>RST</code> and <code>RRP</code> is added, with RST purging the receiver's NCP table entries from the sending Host and the sender free to proceed on either a RST or a RRP in return (5); connections remain simplex, the committee recommending against the full-duplex change suggested at Urbana (6); and messages are an integral number of bytes, with a 16-bit byte count after the leader and an 8-bit byte size field, marking abandoned and padding ignored, the flow-control bit count being the byte count times the byte size and excluding the leader and other fixed-format fields (7).</p>
+<p>The unresolved alternative checked here is the length of control messages: <strong>(a) no special limit, about 1000 bytes</strong>, or <strong>(b) 120 bytes</strong>. The committee reached no consensus. Every control message below therefore gets two verdicts, side by side, and neither is RFC 102's answer.</p>
+<h2>Results</h2>
+<p>Chosen alternative: <strong>(a) no special limit, about 1000 bytes</strong>, a limit of 1000 bytes &middot; Conforming to the settled recommendations: 2 &middot; Flagged: 4 &middot; Messages the two alternatives disagree about: 1</p>
+<table>
+<thead><tr><th scope="col">Message</th><th scope="col">Command</th><th scope="col">Stated bits</th><th scope="col">Recommended bits</th><th scope="col">Flow-control bits</th><th scope="col">Control bytes</th><th scope="col">Unresolved (a): &le;1000 bytes &mdash; chosen</th><th scope="col">Unresolved (b): &le;120 bytes</th><th scope="col">Settled-recommendation findings</th></tr></thead>
+<tbody>
+<tr><td>Echo probe to a newly reachable Host</td><td><code>ECO</code></td><td>8</td><td>8</td><td>&mdash;</td><td>1</td><td>within</td><td>within</td><td>conforms</td></tr>
+<tr><td>Echo reply from that Host</td><td><code>ERP</code></td><td>8</td><td>8</td><td>&mdash;</td><td>1</td><td>within</td><td>within</td><td>conforms</td></tr>
+<tr><td>Error report still using the pre-committee 95-bit length</td><td><code>ERR</code></td><td>95</td><td>96</td><td>&mdash;</td><td>12</td><td>within</td><td>within</td><td><ul><li>recommendation 2: ERR should be 96 bits long, not 95</li><li>recommendation 7: a control message should be an integral number of 8-bit bytes, and 95 bits is not</li></ul></td></tr>
+<tr><td>Cease sent by an NCP that has not read the committee output</td><td><code>CEASE</code></td><td>8</td><td>&mdash; none stated</td><td>&mdash;</td><td>1</td><td>within</td><td>within</td><td><ul><li>recommendation 4: the Cease mechanism should be discontinued</li></ul></td></tr>
+<tr><td>Teletype text block declaring a Message Data Type</td><td><code>DATA</code></td><td>2048</td><td>&mdash; none stated</td><td>256 &times; 8 = 2048</td><td>&mdash;</td><td>not applicable</td><td>not applicable</td><td><ul><li>recommendation 3: Message Data Types should be eliminated at this level, so data type &#34;transparent&#34; does not belong here; a third-level protocol may reinstate such a mechanism</li></ul></td></tr>
+<tr><td>Reconnection control batch asking for full-duplex links<br><em>alternatives disagree</em></td><td><code>ALL</code></td><td>3840</td><td>&mdash; none stated</td><td>&mdash;</td><td>480</td><td>within</td><td>over</td><td><ul><li>recommendation 6: connections should remain simplex; the committee recommends against the full-duplex change suggested at Urbana</li></ul></td></tr>
+</tbody>
+</table>
+<p>The two verdict columns are the whole point. A message can conform to every settled recommendation and still be legal under one alternative and illegal under the other; that is an open question in the record, not a defect in the message. The findings column never carries a limit verdict.</p>
+<h2>Reset exchanges</h2>
+<p>Recommendation 5 adds <code>RST</code> and <code>RRP</code>. The Host sending the RST may proceed after receiving <em>either</em> a RST or a RRP in return; a RST comes back when the second Host comes up after the first.</p>
+<table>
+<thead><tr><th scope="col">Exchange</th><th scope="col">Sent</th><th scope="col">Returned</th><th scope="col">May proceed</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>Host 12 resets Host 9 and is acknowledged</td><td><code>RST</code></td><td><code>RRP</code></td><td>yes</td><td>RRP acknowledges receipt of the RST, so the sending Host may proceed</td></tr>
+<tr><td>Host 9 had come up later and answers with its own reset</td><td><code>RST</code></td><td><code>RST</code></td><td>yes</td><td>a RST may be returned if the second Host comes up after the first, and the sending Host may proceed on either reply</td></tr>
+</tbody>
+</table>
+<h2>Boundaries</h2>
+<p>This is a conformance reading of stated lengths and fields. There is no NCP here: nothing opens a connection, allocates, purges a table or moves a byte. RFC 102's other unresolved alternatives, on where the first data byte begins and on the allocation mechanism, are recorded in the source but not checked, and recommendation 8 on console interrupt synchronization is third-level protocol matter the committee itself deferred. The sample input is ours, not the RFC's.</p>
+<p>Static saved Go output, not a live backend. Run the CLI for custom input.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc102.txt">Official RFC 102</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Go source, tests and run instructions</a></p>

@@ -1,0 +1,193 @@
+{
+  "as_of": "1971-02-19",
+  "sites": [
+    {
+      "name": "BBN, TENEX project",
+      "imp": "connected",
+      "ncp": "in progress",
+      "estimate": "1971-02-28",
+      "blocking_note": "final stage of incorporating the NCP in TENEX; a connection to Utah was attempted and bugs were found",
+      "transcribed": true
+    },
+    {
+      "name": "SDC (360/65, ADEPT)",
+      "imp": "connected",
+      "ncp": "in progress",
+      "estimate": "1971-04-02",
+      "blocking_note": "in the debug phase, expecting the NCP up in four to six weeks; IMP state not reported at the meeting",
+      "transcribed": false
+    },
+    {
+      "name": "Case Western Reserve University",
+      "imp": "connected",
+      "ncp": "none",
+      "estimate": "1971-05-19",
+      "blocking_note": "IMP connected about a month; no NCP yet, planning to use the Harvard NCP; up in two to three months",
+      "transcribed": true
+    },
+    {
+      "name": "Harvard",
+      "imp": "connected",
+      "ncp": "in progress",
+      "estimate": "1971-04-19",
+      "blocking_note": "PDP-1 and PDP-10 on the IMP; the PDP-10 NCP is in final debugging; up in one to two months",
+      "transcribed": true
+    },
+    {
+      "name": "SRI-ARC",
+      "imp": "connected",
+      "ncp": "in progress",
+      "estimate": "1971-03-19",
+      "exchanged_with": [
+        "Utah"
+      ],
+      "blocking_note": "converting from the XDS 940 to a PDP-10; will use the BBN TENEX NCP; up in three or four weeks",
+      "transcribed": true
+    },
+    {
+      "name": "MIT Dynamic Modeling (PDP-10)",
+      "imp": "connected",
+      "ncp": "in progress",
+      "estimate": "1971-03-31",
+      "blocking_note": "expects an NCP working by March; IMP state not reported at the meeting",
+      "transcribed": false
+    },
+    {
+      "name": "MIT Multics",
+      "imp": "connected",
+      "ncp": "in progress",
+      "estimate": "1971-03-19",
+      "blocking_note": "connected to the IMP; NCP in final debug in four weeks; as a service machine, checkout only at off hours",
+      "transcribed": true
+    },
+    {
+      "name": "Utah",
+      "imp": "connected",
+      "ncp": "in progress",
+      "estimate": "1971-03-19",
+      "exchanged_with": [
+        "SRI-ARC"
+      ],
+      "blocking_note": "NCP written in Euler and run interpretively, debugging with BBN; has connected to and logged into itself",
+      "transcribed": true
+    },
+    {
+      "name": "Lincoln Laboratory, TX-2",
+      "imp": "in progress",
+      "ncp": "none",
+      "estimate": "1971-04-15",
+      "blocking_note": "testing the IMP interface; errors found in Lincoln hardware, message-ID errors remain; NCP with logger by April 15",
+      "transcribed": true
+    },
+    {
+      "name": "Lincoln Laboratory, 360/67",
+      "imp": "connected",
+      "ncp": "working",
+      "blocking_note": "IMP interface completed last month; NCP and logger working; regular service planned for April",
+      "transcribed": true
+    },
+    {
+      "name": "UCSB",
+      "imp": "connected",
+      "ncp": "working",
+      "exchanged_with": [
+        "RAND"
+      ],
+      "blocking_note": "NCP since October, running as an independent batch job; some hardware interface bugs uncovered in normal-hours use",
+      "transcribed": true
+    },
+    {
+      "name": "RAND",
+      "imp": "connected",
+      "ncp": "working",
+      "exchanged_with": [
+        "UCSB"
+      ],
+      "blocking_note": "360/65; the NCP is a resident user process in 8K bytes and has no logger; using the UCSB 360/75 remote job entry",
+      "transcribed": true
+    },
+    {
+      "name": "UCLA, Sigma-7",
+      "imp": "connected",
+      "ncp": "in progress",
+      "estimate": "1971-03-01",
+      "blocking_note": "NCP in final debugging; expects NCP, logger and typewriter connection program by March 1",
+      "transcribed": true
+    },
+    {
+      "name": "University of Illinois (ILLIAC IV)",
+      "imp": "in progress",
+      "ncp": "none",
+      "blocking_note": "the IMP is not yet connected to their PDP-11; ILLIAC IV hardware and software expected in the fall",
+      "transcribed": true
+    },
+    {
+      "name": "CMU (PDP-10/50)",
+      "imp": "connected",
+      "ncp": "none",
+      "blocking_note": "IMP connected; planning to use the Harvard NCP; no representative at the meeting",
+      "transcribed": true
+    },
+    {
+      "name": "SRI-AI project",
+      "imp": "none",
+      "ncp": "none",
+      "blocking_note": "planning to run TENEX in the fall; no representative at the meeting",
+      "transcribed": true
+    },
+    {
+      "name": "Stanford-AI",
+      "imp": "none",
+      "ncp": "none",
+      "blocking_note": "not connected yet, expects to be on by summer; no representative at the meeting",
+      "transcribed": true
+    },
+    {
+      "name": "Computer Corporation of America",
+      "imp": "none",
+      "ncp": "none",
+      "blocking_note": "project just started on a node for the 10-12 bit laser store; installation planned during 1972",
+      "transcribed": true
+    },
+    {
+      "name": "Example node (constructed, not a 1971 site)",
+      "imp": "in progress",
+      "ncp": "working",
+      "estimate": "1971-03-15",
+      "exchanged_with": [
+        "UCSB"
+      ],
+      "blocking_note": "invented to exercise the register: it claims a working NCP over an unconnected IMP, and claims an exchange UCSB does not confirm",
+      "transcribed": false
+    }
+  ],
+  "milestones": [
+    {
+      "name": "RAND runs remote job entry on the UCSB 360/75",
+      "requires": "ncp working",
+      "sites": [
+        "UCSB",
+        "RAND"
+      ]
+    },
+    {
+      "name": "Logger protocol demonstration (constructed milestone)",
+      "requires": "ncp working",
+      "sites": [
+        "Lincoln Laboratory, 360/67",
+        "UCLA, Sigma-7",
+        "Harvard",
+        "Example node (constructed, not a 1971 site)"
+      ]
+    },
+    {
+      "name": "Every site still bringing up an IMP is connected (constructed milestone)",
+      "requires": "imp connected",
+      "sites": [
+        "University of Illinois (ILLIAC IV)",
+        "Lincoln Laboratory, TX-2",
+        "Stanford-AI"
+      ]
+    }
+  ]
+}

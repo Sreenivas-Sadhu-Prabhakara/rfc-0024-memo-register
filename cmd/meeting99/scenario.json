@@ -1,0 +1,97 @@
+{
+  "venue": "The Wicker Room, Dennis Hotel, Atlantic City, New Jersey (RFC 99)",
+  "booking": {
+    "start": "1971-05-16T20:00",
+    "end": "1971-05-20T18:00"
+  },
+  "sessions": [
+    {
+      "name": "Opening session and introductions",
+      "start": "1971-05-16T20:00",
+      "end": "1971-05-16T22:00"
+    },
+    {
+      "name": "Host-host protocol review",
+      "start": "1971-05-17T09:00",
+      "end": "1971-05-17T12:00"
+    },
+    {
+      "name": "Terminal handling discussion",
+      "start": "1971-05-17T11:00",
+      "end": "1971-05-17T13:00"
+    },
+    {
+      "name": "Data transfer and file access",
+      "start": "1971-05-18T09:00",
+      "end": "1971-05-18T12:30"
+    },
+    {
+      "name": "Graphics display protocol",
+      "start": "1971-05-19T14:00",
+      "end": "1971-05-19T17:00"
+    },
+    {
+      "name": "Closing plenary and action items",
+      "start": "1971-05-20T16:00",
+      "end": "1971-05-20T19:30"
+    }
+  ],
+  "attendees": [
+    {
+      "name": "Attendee A (meeting host)",
+      "arrival": "1971-05-16",
+      "departure": "1971-05-21",
+      "nights": 5,
+      "central_desk": true,
+      "expected_at": ["Opening session and introductions", "Closing plenary and action items"]
+    },
+    {
+      "name": "Attendee B",
+      "arrival": "1971-05-16",
+      "departure": "1971-05-20",
+      "nights": 4,
+      "central_desk": true,
+      "expected_at": ["Opening session and introductions", "Host-host protocol review"]
+    },
+    {
+      "name": "Attendee C",
+      "arrival": "1971-05-17",
+      "departure": "1971-05-20",
+      "nights": 3,
+      "central_desk": true,
+      "expected_at": ["Host-host protocol review", "Data transfer and file access"]
+    },
+    {
+      "name": "Attendee D",
+      "arrival": "1971-05-18",
+      "departure": "1971-05-21",
+      "nights": 3,
+      "central_desk": false,
+      "expected_at": ["Host-host protocol review", "Graphics display protocol"]
+    },
+    {
+      "name": "Attendee E",
+      "arrival": "1971-05-16",
+      "departure": "1971-05-18",
+      "nights": 2,
+      "central_desk": false,
+      "expected_at": ["Data transfer and file access", "Graphics display protocol"]
+    },
+    {
+      "name": "Attendee F (reservations secretary)",
+      "arrival": "1971-05-16",
+      "departure": "1971-05-21",
+      "nights": 5,
+      "central_desk": true,
+      "expected_at": ["Opening session and introductions"]
+    },
+    {
+      "name": "Attendee G",
+      "arrival": "1971-05-19",
+      "departure": "1971-05-20",
+      "nights": 1,
+      "central_desk": false,
+      "expected_at": ["Graphics display protocol", "Closing plenary and action items"]
+    }
+  ]
+}

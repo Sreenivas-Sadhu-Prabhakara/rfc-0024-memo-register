@@ -1,0 +1,20 @@
+{
+  "streams": [
+    {
+      "name": "Clean split: DIR typed, interrupt key, then QUIT to the supervisor",
+      "hex": "44 49 52 80 51 55 49 54"
+    },
+    {
+      "name": "No interrupt key pressed: the whole line stays with the user process",
+      "hex": "4c 4f 47 49 4e 0d"
+    },
+    {
+      "name": "Reserved codes on both sides of the sync are ignored, not delivered",
+      "hex": "48 49 81 80 ff 53 54 4f 50"
+    },
+    {
+      "name": "Two interrupt keys: the first switches, the second is reported",
+      "hex": "41 80 42 80 43"
+    }
+  ]
+}

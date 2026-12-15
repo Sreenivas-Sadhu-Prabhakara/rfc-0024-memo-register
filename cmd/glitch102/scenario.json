@@ -1,0 +1,51 @@
+{
+  "alternative": "a",
+  "messages": [
+    {
+      "name": "Echo probe to a newly reachable Host",
+      "command": "ECO",
+      "bits": 8
+    },
+    {
+      "name": "Echo reply from that Host",
+      "command": "ERP",
+      "bits": 8
+    },
+    {
+      "name": "Error report still using the pre-committee 95-bit length",
+      "command": "ERR",
+      "bits": 95
+    },
+    {
+      "name": "Cease sent by an NCP that has not read the committee output",
+      "command": "CEASE",
+      "bits": 8
+    },
+    {
+      "name": "Teletype text block declaring a Message Data Type",
+      "command": "DATA",
+      "bits": 2048,
+      "byte_count": 256,
+      "byte_size": 8,
+      "data_type": "transparent"
+    },
+    {
+      "name": "Reconnection control batch asking for full-duplex links",
+      "command": "ALL",
+      "bits": 3840,
+      "full_duplex": true
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "Host 12 resets Host 9 and is acknowledged",
+      "sent": "RST",
+      "reply": "RRP"
+    },
+    {
+      "name": "Host 9 had come up later and answers with its own reset",
+      "sent": "RST",
+      "reply": "RST"
+    }
+  ]
+}

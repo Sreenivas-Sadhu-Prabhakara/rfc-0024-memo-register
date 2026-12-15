@@ -1,0 +1,388 @@
+{
+  "categories": [
+    {
+      "name": "A. Administrative",
+      "notes": [
+        "NWG/RFC 18",
+        "NWG/RFC 25",
+        "NWG/RFC 48",
+        "NWG/RFC 69",
+        "NWG/RFC 77",
+        "NWG/RFC 82",
+        "NWG/RFC 84",
+        "NWG/RFC 85",
+        "NWG/RFC 95",
+        "NWG/RFC 99",
+        "NWG/RFC 100",
+        "NWG/RFC 102"
+      ]
+    },
+    {
+      "name": "B. Host/IMP Protocol (Level 1)",
+      "official_document": "BBN Memo No. 1822, latest revision February 1971",
+      "notes": [
+        "NWG/RFC 33",
+        "NWG/RFC 36",
+        "NWG/RFC 47",
+        "NWG/RFC 48",
+        "NWG/RFC 64",
+        "NWG/RFC 102"
+      ]
+    },
+    {
+      "name": "C. Host/Host Protocol (Level 2)",
+      "official_document": "Document No. 1, S. Crocker, 3 August 1970, with the modifications in NWG/RFC 102",
+      "notes": [
+        "NWG/RFC 9",
+        "NWG/RFC 11",
+        "NWG/RFC 33",
+        "NWG/RFC 36",
+        "NWG/RFC 47",
+        "NWG/RFC 48",
+        "NWG/RFC 74",
+        "NWG/RFC 102"
+      ]
+    },
+    {
+      "name": "D. Subsystem Level Protocol (Level 3)",
+      "notes": [
+        "NWG/RFC 33",
+        "NWG/RFC 74",
+        "NWG/RFC 77",
+        "NWG/RFC 82",
+        "NWG/RFC 89"
+      ]
+    },
+    {
+      "name": "E. Measurement on Network",
+      "notes": [
+        "NWG/RFC 28",
+        "NWG/RFC 34"
+      ]
+    },
+    {
+      "name": "F. Network Experience",
+      "notes": [
+        "NWG/RFC 89"
+      ]
+    },
+    {
+      "name": "G. Site Documentation",
+      "notes": [
+        "NWG/RFC 74",
+        "NWG/RFC 77",
+        "NWG/RFC 82"
+      ]
+    },
+    {
+      "name": "H. Accounting",
+      "notes": [
+        "NWG/RFC 77",
+        "NWG/RFC 82"
+      ]
+    },
+    {
+      "name": "I. Other",
+      "notes": [
+        "NWG/RFC 12",
+        "NWG/RFC 64",
+        "NWG/RFC 81"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "name": "NWG/RFC 9",
+      "status": "superseded",
+      "superseded_by": "NWG/RFC 11"
+    },
+    {
+      "name": "NWG/RFC 11",
+      "status": "superseded",
+      "superseded_by": "NWG/RFC 33"
+    },
+    {
+      "name": "NWG/RFC 12",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 18",
+      "status": "obsolete"
+    },
+    {
+      "name": "NWG/RFC 25",
+      "status": "superseded",
+      "superseded_by": "NWG/RFC 48"
+    },
+    {
+      "name": "NWG/RFC 28",
+      "status": "obsolete"
+    },
+    {
+      "name": "NWG/RFC 32",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 33",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 34",
+      "status": "obsolete"
+    },
+    {
+      "name": "NWG/RFC 36",
+      "status": "superseded",
+      "superseded_by": "NWG/RFC 54"
+    },
+    {
+      "name": "NWG/RFC 47",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 48",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 64",
+      "status": "superseded",
+      "superseded_by": "NWG/RFC 102"
+    },
+    {
+      "name": "NWG/RFC 69",
+      "status": "superseded",
+      "superseded_by": "NWG/RFC 95"
+    },
+    {
+      "name": "NWG/RFC 74",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 77",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 81",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 82",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 84",
+      "status": "superseded",
+      "superseded_by": "NWG/RFC 100"
+    },
+    {
+      "name": "NWG/RFC 85",
+      "status": "obsolete"
+    },
+    {
+      "name": "NWG/RFC 89",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 95",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 99",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 100",
+      "status": "current"
+    },
+    {
+      "name": "NWG/RFC 102",
+      "status": "current"
+    }
+  ],
+  "minimum_subset": [
+    "NWG/RFC 12",
+    "NWG/RFC 32",
+    "NWG/RFC 33",
+    "NWG/RFC 47",
+    "NWG/RFC 48",
+    "NWG/RFC 74",
+    "NWG/RFC 77",
+    "NWG/RFC 81",
+    "NWG/RFC 82",
+    "NWG/RFC 84",
+    "NWG/RFC 89",
+    "NWG/RFC 95",
+    "NWG/RFC 99",
+    "NWG/RFC 100",
+    "NWG/RFC 102"
+  ],
+  "by_number_index": [
+    {
+      "note": "NWG/RFC 9",
+      "categories": [
+        "C. Host/Host Protocol (Level 2)"
+      ]
+    },
+    {
+      "note": "NWG/RFC 11",
+      "categories": [
+        "C. Host/Host Protocol (Level 2)"
+      ]
+    },
+    {
+      "note": "NWG/RFC 12",
+      "categories": [
+        "I. Other"
+      ]
+    },
+    {
+      "note": "NWG/RFC 18",
+      "categories": [
+        "A. Administrative"
+      ]
+    },
+    {
+      "note": "NWG/RFC 25",
+      "categories": [
+        "A. Administrative"
+      ]
+    },
+    {
+      "note": "NWG/RFC 28",
+      "categories": [
+        "E. Measurement on Network"
+      ]
+    },
+    {
+      "note": "NWG/RFC 32",
+      "categories": [
+        "E. Measurement on Network"
+      ]
+    },
+    {
+      "note": "NWG/RFC 33",
+      "categories": [
+        "B. Host/IMP Protocol (Level 1)",
+        "C. Host/Host Protocol (Level 2)",
+        "D. Subsystem Level Protocol (Level 3)"
+      ]
+    },
+    {
+      "note": "NWG/RFC 34",
+      "categories": [
+        "E. Measurement on Network"
+      ]
+    },
+    {
+      "note": "NWG/RFC 36",
+      "categories": [
+        "B. Host/IMP Protocol (Level 1)",
+        "C. Host/Host Protocol (Level 2)"
+      ]
+    },
+    {
+      "note": "NWG/RFC 47",
+      "categories": [
+        "B. Host/IMP Protocol (Level 1)",
+        "C. Host/Host Protocol (Level 2)"
+      ]
+    },
+    {
+      "note": "NWG/RFC 48",
+      "categories": [
+        "A. Administrative",
+        "B. Host/IMP Protocol (Level 1)",
+        "C. Host/Host Protocol (Level 2)"
+      ]
+    },
+    {
+      "note": "NWG/RFC 64",
+      "categories": [
+        "B. Host/IMP Protocol (Level 1)",
+        "I. Other"
+      ]
+    },
+    {
+      "note": "NWG/RFC 69",
+      "categories": [
+        "A. Administrative"
+      ]
+    },
+    {
+      "note": "NWG/RFC 74",
+      "categories": [
+        "C. Host/Host Protocol (Level 2)",
+        "D. Subsystem Level Protocol (Level 3)",
+        "G. Site Documentation"
+      ]
+    },
+    {
+      "note": "NWG/RFC 77",
+      "categories": [
+        "A. Administrative",
+        "D. Subsystem Level Protocol (Level 3)",
+        "G. Site Documentation",
+        "H. Accounting"
+      ]
+    },
+    {
+      "note": "NWG/RFC 81",
+      "categories": [
+        "I. Other"
+      ]
+    },
+    {
+      "note": "NWG/RFC 82",
+      "categories": [
+        "A. Administrative",
+        "D. Subsystem Level Protocol (Level 3)",
+        "G. Site Documentation",
+        "H. Accounting"
+      ]
+    },
+    {
+      "note": "NWG/RFC 84",
+      "categories": [
+        "A. Administrative"
+      ]
+    },
+    {
+      "note": "NWG/RFC 85",
+      "categories": [
+        "A. Administrative"
+      ]
+    },
+    {
+      "note": "NWG/RFC 89",
+      "categories": [
+        "D. Subsystem Level Protocol (Level 3)"
+      ]
+    },
+    {
+      "note": "NWG/RFC 95",
+      "categories": [
+        "A. Administrative"
+      ]
+    },
+    {
+      "note": "NWG/RFC 99",
+      "categories": [
+        "A. Administrative"
+      ]
+    },
+    {
+      "note": "NWG/RFC 100",
+      "categories": [
+        "A. Administrative"
+      ]
+    },
+    {
+      "note": "NWG/RFC 102",
+      "categories": [
+        "A. Administrative",
+        "B. Host/IMP Protocol (Level 1)",
+        "C. Host/Host Protocol (Level 2)"
+      ]
+    }
+  ]
+}
