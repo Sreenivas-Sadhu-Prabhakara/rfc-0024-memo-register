@@ -1,18 +1,34 @@
-# RFC 68: acknowledgment scope
-Official text: https://www.rfc-editor.org/rfc/rfc68.txt
-Official record: https://www.rfc-editor.org/info/rfc68/
+# RFC 68: Comments on Memory Allocation Control Commands: CEASE, ALL, GVB, RET, and RFNM
 
-Elie (31 August 1970) questioned whether an IMP acknowledgment established complete, correct host receipt. He proposed host-driven continue/cease acknowledgments, negative acknowledgment and retransmission. This illustrates why transport receipt and business completion must be distinguished. The current official page lists Unknown, Legacy, with no update or obsoleting relationships displayed.
+Elie questioned whether IMP receipt proved complete, correct host receipt. He proposed host acknowledgments controlling continuation, pausing and repetition.
 
-Applications: banking API receipt-versus-commit teaching; cloud ingestion backpressure; distributed retry lifecycle inspection. Selected: a symbolic acknowledgment state model.
+## Official record
 
-The model permits one outstanding message, preserves pending status on repeat/timeout, pauses after acknowledged receipt with no capacity, and resumes on continue. A three-attempt budget is a modern teaching addition. Attempts count across the whole demo, not per-message. No payload, checksum, actual retransmission, sequence number, duplicate suppression or payment commit is implemented. No standards compliance or production safety is claimed.
+[Official text](https://www.rfc-editor.org/rfc/rfc68.txt); [RFC Editor metadata](https://www.rfc-editor.org/rfc/rfc68.json). Retrieved 15 December 2026. Status UNKNOWN, source Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed. All batch numbers are issued. These are historical documents, not production protocol recommendations.
 
-Run from repository root:
+## Applications and exercise
+
+Bank receipt-versus-commit teaching; cloud ingest backpressure; distributed retry inspection. Selected: One outstanding symbolic message, cease/continue and a three-attempt session budget.
+
+## Boundaries and tradeoffs
+
+No payload retention, checksum, duplicate suppression, real retransmission or payment commit. Budget across the demo is a modern choice. Educational model, not historical compliance. Fixed sample CLI inputs can be changed in source to explore alternatives.
+
+## Run from repository root with Go 1.22+
+
 ```sh
 go run ./cmd/receipt68
 go test -race ./cmd/receipt68
 go vet ./cmd/receipt68
 go build ./cmd/receipt68
 ```
-Tests cover the pause/resume lifecycle, retry budget and invalid events without state mutation. Local execution is unavailable in this turn; remote validation and hosting remain to be verified. RFC 68 is partial, not complete. Target batch 68–77; next unfinished number 68.
+
+Actual executed Go output:
+
+```json
+{"Pending":false,"Paused":true,"Attempts":2}
+```
+
+Tests are in main_test.go and exercise valid and invalid decisions. The batch ledger records executed checks and publication verification.
+
+[Hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc68/) is static saved Go output, not a live backend.
