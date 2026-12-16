@@ -1,22 +1,35 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>RFC 85 &middot; Meeting cadence planner</title>
-<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}</style>
-<h1>RFC 85 &middot; Meeting cadence planner</h1>
-<p>On 28 December 1970 Steve Crocker wrote down what the Network Working Group had agreed at its Houston meeting that November: general meetings would be held <em>approximately every three months</em>; the Spring and Fall ones would be synchronized to the Joint Computer Conferences; and the rest would be moved around, to spread the burden of hosting and to expose the group to the various sites. The next meeting was fixed for 17, 18 and 19 February at the Illini Union, University of Illinois, with prospective attendees asked to contact the secretary by the end of January and to arrive sometime on the seventeenth.</p>
-<p>Three sentences of policy, and every one of them is a scheduling rule. This planner treats them as such. It projects the next meetings forward at the target interval, snaps the Spring and Fall slots onto the conference dates supplied as input instead of the naive interval date, reports how many days that snap moved the meeting, derives each RSVP deadline from the start date and the lead requirement, checks each gap against the target interval, and proposes a host for every unanchored meeting by picking the candidate site that has hosted least recently &mdash; which is what &ldquo;spread the burden of hosting&rdquo; means once you have to write it down.</p>
-<p>Policy as of <strong>1971-01-15</strong>: target interval 3 months, tolerance &plusmn;7 days, RSVP lead 17 days. 2 scheduled meeting(s), 5 projected, 1 carrying at least one flag.</p>
-<table><thead><tr><th>#</th><th>Meeting</th><th>Start</th><th>End</th><th>Kind</th><th>Host</th><th>RSVP by</th><th>Naive date &amp; drift</th><th>Gap days (deviation)</th><th>Flags</th></tr></thead><tbody>
-<tr><td>1</td><td>Houston general meeting</td><td>1970-11-17</td><td>1970-11-19</td><td>scheduled</td><td>Fall Joint Computer Conference, Houston</td><td>1970-10-31</td><td>n/a</td><td>n/a</td><td>RSVP deadline passed</td></tr>
-<tr><td>2</td><td>Illini Union general meeting</td><td>1971-02-17</td><td>1971-02-19</td><td>scheduled</td><td>University of Illinois</td><td>1971-01-31</td><td>n/a</td><td>92 (&#43;0)</td><td>none</td></tr>
-<tr><td>3</td><td>Spring Joint Computer Conference 1971</td><td>1971-05-18</td><td>1971-05-20</td><td>projected, anchored</td><td>Atlantic City</td><td>1971-05-01</td><td>1971-05-17 &#43;1</td><td>90 (&#43;1)</td><td>none</td></tr>
-<tr><td>4</td><td>Projected meeting 4</td><td>1971-08-18</td><td>1971-08-20</td><td>projected, free</td><td>Massachusetts Institute of Technology (proposed)</td><td>1971-08-01</td><td>1971-08-18 &#43;0</td><td>92 (&#43;0)</td><td>none</td></tr>
-<tr><td>5</td><td>Fall Joint Computer Conference 1971</td><td>1971-11-16</td><td>1971-11-18</td><td>projected, anchored</td><td>Las Vegas</td><td>1971-10-30</td><td>1971-11-18 -2</td><td>90 (-2)</td><td>none</td></tr>
-<tr><td>6</td><td>Projected meeting 6</td><td>1972-02-16</td><td>1972-02-18</td><td>projected, free</td><td>University of Utah (proposed)</td><td>1972-01-30</td><td>1972-02-16 &#43;0</td><td>92 (&#43;0)</td><td>none</td></tr>
-<tr><td>7</td><td>Spring Joint Computer Conference 1972</td><td>1972-05-16</td><td>1972-05-18</td><td>projected, anchored</td><td>Atlantic City</td><td>1972-04-29</td><td>1972-05-16 &#43;0</td><td>90 (&#43;0)</td><td>none</td></tr>
-</tbody></table>
-<p>How to read it. <em>Kind</em> says whether a row was supplied as already scheduled, or projected by this tool, and whether the projection landed on a supplied conference anchor or was left free. <em>Naive date &amp; drift</em> shows, for projected rows, the date the plain interval arithmetic produced and how many days the anchor moved it. <em>Gap days</em> is the distance from the previous meeting's start, with the signed deviation from the target interval in brackets. A flag is a finding, never an error: the plan is still returned, with the problem named.</p>
-<p>Cadence runs from the date a meeting actually starts, so an anchored meeting's drift carries into the next interval rather than being corrected away. &ldquo;Approximately every three months&rdquo; is not a number, so the tolerance is an input and is stated above; the tool does not pick one for you. The conference anchor dates and the hosting record are input too &mdash; the tool knows nothing about any conference and treats the supplied hosting dates as illustrative, not as a historical record. The &ldquo;as of&rdquo; date is also an input and the system clock is never read, so the same input always produces this same report.</p>
-<p>RFC 85 is an administrative announcement, not a wire protocol; this is an educational model of its scheduling policy, not a claim about how the Network Working Group actually ran. Month arithmetic uses Go's calendar normalization, so an interval from the 31st into a shorter month lands in the following month.</p>
-<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
-<p><a href="https://www.rfc-editor.org/rfc/rfc85.txt">Official RFC 85</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Source, tests and instructions</a></p></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 85 lab</title><body><h1>RFC 85</h1><pre style="white-space:pre-wrap"># RFC 85: Network Working Group meeting
+
+Crocker announced approximately quarterly meetings and rotating venues to broaden exposure and share hosting effort. The next event would include prepared reports.
+
+## Official record
+
+[Official text](https://www.rfc-editor.org/rfc/rfc85.txt), [metadata](https://www.rfc-editor.org/rfc/rfc85.json), retrieved 16 December 2026. Status UNKNOWN, stream Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed.
+
+## Applications and selected exercise
+
+Bank architecture forums; cloud platform guilds; distributed team workshops. Selected: Choose the next host in a supplied unique cyclic roster.
+
+## Scope and tradeoffs
+
+Cyclic order is a modern teaching policy; no calendar, workload fairness metric, invitations or actual scheduling. Historical document, modern educational exercise; not historical standards compliance or a production recommendation. Fixed CLI samples can be changed in source.
+
+## Run (repository root, Go 1.22+)
+
+```sh
+go run ./cmd/rotation85
+go test -race ./cmd/rotation85
+go vet ./cmd/rotation85
+go build ./cmd/rotation85
+```
+
+Actual Go output:
+
+```json
+&quot;site-b&quot;
+```
+
+Meaningful positive/negative tests are in main_test.go. Executed validation and publication checks are recorded in the batch ledger.
+
+[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc85/): saved Go output, not a live Go backend.
+</pre></body></html>

@@ -1,53 +1,35 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>RFC 83 &middot; Form Machine priority algorithm</title>
-<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}code,pre{font:16px ui-monospace,monospace}ol{line-height:1.5}</style>
-<h1>RFC 83 &middot; Form Machine priority algorithm</h1>
-<p>RFC 83 (Anderson, Harslem and Heafner, RAND, 18 December 1970) proposes a syntax-driven interpreter for reconfiguring data between consoles and remote machines. Its grammar is a <em>form</em>: an ordered set of replacement rules, R1 highest priority, Rn lowest. The interesting part is the control algorithm, which is not the usual &ldquo;try each rule in turn&rdquo;.</p>
-<ol>
-<li>R1 is made the current rule.</li>
-<li>The current rule is applied to the input data.</li>
-<li>If the rule <strong>fails</strong>, the rule of priority one lower becomes current. If the rule <strong>succeeds</strong>, the rule of <strong>highest</strong> priority becomes current again. When the rule of <strong>lowest</strong> priority fails, the form fails and application terminates.</li>
-<li>Continue at step 2.</li>
-</ol>
-<p>So a success resets attention to the top of the form, and failure walks down one level at a time. A form stops in exactly one of three ways here: the lowest-priority rule fails, a rule fills the output area, or &mdash; our addition &mdash; the step guard fires. RFC 83 names the first two. It names no step limit, so the third is ours: a rule whose left-hand side is empty succeeds forever without consuming input, and something has to stop it.</p>
-<p>A rule is <code>left-hand-side -&gt; right-hand-side</code>, each side zero or more comma-separated terms. The left side is a pattern match at the current input position; on an exact match the input pointer advances over what matched, the right side emits, and the output pointer advances. If the remaining input cannot satisfy a rule, that rule fails and <strong>no partial result is emitted</strong> &mdash; in this model that is structural, because emission is built only after the whole left-hand side has matched.</p>
-<p>Terms carry a data type with an implied unit length: <code>D</code> decimal (1 bit), <code>O</code> octal (3 bits), <code>X</code> hexadecimal (4 bits), <code>A</code> ASCII (8 bits), <code>E</code> EBCDIC (8 bits), <code>B</code> binary (1 bit). This model works in units of one character each, not in bits, and writes a term as <code>name(TYPE:count)</code> or <code>(TYPE'literal':count)</code>, with <code>(name)</code> on the right meaning &ldquo;emit the term captured under that name&rdquo;.</p>
-<p><strong>Only a subset of the term grammar is implemented.</strong> A term here is a data type plus a replication count, optionally pinned to a literal and optionally named. Left out: value expressions and the <code>v()</code> and <code>L()</code> operators, the <code>#</code> arbitrary-replication terminal, separate length expressions, programming variables with their connectives and inter-rule binding, arithmetic over any of those, bit-level packing, and type conversion on emission (an <code>A</code> copied to an <code>E</code> field is carried through unchanged). The control loop, not the term language, is the exercise.</p>
-<article><h2>Literal insertion until the lowest rule fails</h2>
-<p>Input (6 units): <code>ABCDEF</code> &middot; Output area: 20 units &middot; Step guard: 200</p>
-<table><thead><tr><th>Priority</th><th>Rule</th></tr></thead><tbody>
-<tr><td>R1</td><td><code>a(A:2) -&gt; (a),(A&#39;-&#39;:1)</code></td></tr></tbody></table>
-<p>Steps: 4 &middot; Succeeded: 3 &middot; Failed: 1 &middot; Input consumed: 6 of 6 &middot; Output emitted: 9 of 20</p>
-<table><thead><tr><th>Step</th><th>Rule tried</th><th>Input position before</th><th>Verdict</th><th>Consumed</th><th>Emitted</th><th>Why it failed</th></tr></thead><tbody>
-<tr><td>1</td><td>R1</td><td>0</td><td>succeeded</td><td>2</td><td>3</td><td>&mdash;</td></tr><tr><td>2</td><td>R1</td><td>2</td><td>succeeded</td><td>2</td><td>3</td><td>&mdash;</td></tr><tr><td>3</td><td>R1</td><td>4</td><td>succeeded</td><td>2</td><td>3</td><td>&mdash;</td></tr><tr><td>4</td><td>R1</td><td>6</td><td>failed</td><td>0</td><td>0</td><td>term 1 needs 2 A unit(s), only 0 remain</td></tr></tbody></table>
-<p>Output: <code>AB-CD-EF-</code></p>
-<p>Termination: the rule of lowest priority failed, so the form fails &middot; Input left unconsumed: 0 &middot; Output area left unfilled: 11</p></article><article><h2>Priority returns to R1 after every success</h2>
-<p>Input (4 units): <code>FxFy</code> &middot; Output area: 16 units &middot; Step guard: 200</p>
-<table><thead><tr><th>Priority</th><th>Rule</th></tr></thead><tbody>
-<tr><td>R1</td><td><code>(X&#39;F&#39;:1) -&gt; (A&#39;!&#39;:1)</code></td></tr><tr><td>R2</td><td><code>a(A:1) -&gt; (a)</code></td></tr></tbody></table>
-<p>Steps: 8 &middot; Succeeded: 4 &middot; Failed: 4 &middot; Input consumed: 4 of 4 &middot; Output emitted: 4 of 16</p>
-<table><thead><tr><th>Step</th><th>Rule tried</th><th>Input position before</th><th>Verdict</th><th>Consumed</th><th>Emitted</th><th>Why it failed</th></tr></thead><tbody>
-<tr><td>1</td><td>R1</td><td>0</td><td>succeeded</td><td>1</td><td>1</td><td>&mdash;</td></tr><tr><td>2</td><td>R1</td><td>1</td><td>failed</td><td>0</td><td>0</td><td>term 1: &#34;x&#34; is not valid X data</td></tr><tr><td>3</td><td>R2</td><td>1</td><td>succeeded</td><td>1</td><td>1</td><td>&mdash;</td></tr><tr><td>4</td><td>R1</td><td>2</td><td>succeeded</td><td>1</td><td>1</td><td>&mdash;</td></tr><tr><td>5</td><td>R1</td><td>3</td><td>failed</td><td>0</td><td>0</td><td>term 1: &#34;y&#34; is not valid X data</td></tr><tr><td>6</td><td>R2</td><td>3</td><td>succeeded</td><td>1</td><td>1</td><td>&mdash;</td></tr><tr><td>7</td><td>R1</td><td>4</td><td>failed</td><td>0</td><td>0</td><td>term 1 needs 1 X unit(s), only 0 remain</td></tr><tr><td>8</td><td>R2</td><td>4</td><td>failed</td><td>0</td><td>0</td><td>term 1 needs 1 A unit(s), only 0 remain</td></tr></tbody></table>
-<p>Output: <code>!x!y</code></p>
-<p>Termination: the rule of lowest priority failed, so the form fails &middot; Input left unconsumed: 0 &middot; Output area left unfilled: 12</p></article><article><h2>A rule fills the output area</h2>
-<p>Input (4 units): <code>abcd</code> &middot; Output area: 5 units &middot; Step guard: 200</p>
-<table><thead><tr><th>Priority</th><th>Rule</th></tr></thead><tbody>
-<tr><td>R1</td><td><code>a(A:1) -&gt; (a),(a)</code></td></tr></tbody></table>
-<p>Steps: 3 &middot; Succeeded: 3 &middot; Failed: 0 &middot; Input consumed: 3 of 4 &middot; Output emitted: 5 of 5</p>
-<table><thead><tr><th>Step</th><th>Rule tried</th><th>Input position before</th><th>Verdict</th><th>Consumed</th><th>Emitted</th><th>Why it failed</th></tr></thead><tbody>
-<tr><td>1</td><td>R1</td><td>0</td><td>succeeded</td><td>1</td><td>2</td><td>&mdash;</td></tr><tr><td>2</td><td>R1</td><td>1</td><td>succeeded</td><td>1</td><td>2</td><td>&mdash;</td></tr><tr><td>3</td><td>R1</td><td>2</td><td>succeeded (emission truncated)</td><td>1</td><td>1</td><td>&mdash;</td></tr></tbody></table>
-<p>Output: <code>aabbc</code></p>
-<p>Termination: a rule filled the output string, so application terminates &middot; Input left unconsumed: 1 &middot; Output area left unfilled: 0</p></article><article><h2>Deletion discards a binary prefix</h2>
-<p>Input (6 units): <code>1010FF</code> &middot; Output area: 12 units &middot; Step guard: 200</p>
-<table><thead><tr><th>Priority</th><th>Rule</th></tr></thead><tbody>
-<tr><td>R1</td><td><code>(B:3),a(X:2) -&gt; (a)</code></td></tr></tbody></table>
-<p>Steps: 2 &middot; Succeeded: 1 &middot; Failed: 1 &middot; Input consumed: 5 of 6 &middot; Output emitted: 2 of 12</p>
-<table><thead><tr><th>Step</th><th>Rule tried</th><th>Input position before</th><th>Verdict</th><th>Consumed</th><th>Emitted</th><th>Why it failed</th></tr></thead><tbody>
-<tr><td>1</td><td>R1</td><td>0</td><td>succeeded</td><td>5</td><td>2</td><td>&mdash;</td></tr><tr><td>2</td><td>R1</td><td>5</td><td>failed</td><td>0</td><td>0</td><td>term 1 needs 3 B unit(s), only 1 remain</td></tr></tbody></table>
-<p>Output: <code>0F</code></p>
-<p>Termination: the rule of lowest priority failed, so the form fails &middot; Input left unconsumed: 1 &middot; Output area left unfilled: 10</p></article>
-<p>A form that fails is not an error. RFC 83 defines form failure as a normal outcome &mdash; the Protocol Manager example relies on it, where a close arriving with no preceding regular message satisfies no rule and the form fails to signal a refused call. Failure appears in these reports as a termination reason, not as a nonzero exit.</p>
-<p>This is an educational model of one algorithm from a 1970 design note, not historical compliance and not a production data-conversion engine. Unit widths, truncation, the input alphabet check and the step guard are conventions of this model. RFC 83 follows on from RFC 80 and its status is UNKNOWN; it was never a standard.</p>
-<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
-<p><a href="https://www.rfc-editor.org/rfc/rfc83.txt">Official RFC 83</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Source, tests and instructions</a></p></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 83 lab</title><body><h1>RFC 83</h1><pre style="white-space:pre-wrap"># RFC 83: Language-machine for data reconfiguration
+
+Anderson, Harslem and Heafner proposed a syntax-driven Form Machine using ordered replacement rules. Matching a rule consumes input and emits output; priority restarts at the highest rule after success.
+
+## Official record
+
+[Official text](https://www.rfc-editor.org/rfc/rfc83.txt), [metadata](https://www.rfc-editor.org/rfc/rfc83.json), retrieved 16 December 2026. Status UNKNOWN, stream Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed.
+
+## Applications and selected exercise
+
+Bank sandbox field conversion; cloud log transformation; distributed data adapters. Selected: Apply ordered literal-prefix replacements with input, rule and output bounds.
+
+## Scope and tradeoffs
+
+Byte-string subset only: no full grammar, EBCDIC, numeric terms or context variables. Empty patterns are rejected to guarantee input progress. Unmatched input fails closed and returns no partial output. Historical document, modern educational exercise; not historical standards compliance or a production recommendation. Fixed CLI samples can be changed in source.
+
+## Run (repository root, Go 1.22+)
+
+```sh
+go run ./cmd/rewrite83
+go test -race ./cmd/rewrite83
+go vet ./cmd/rewrite83
+go build ./cmd/rewrite83
+```
+
+Actual Go output:
+
+```json
+&quot;XBA&quot;
+```
+
+Meaningful positive/negative tests are in main_test.go. Executed validation and publication checks are recorded in the batch ledger.
+
+[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc83/): saved Go output, not a live Go backend.
+</pre></body></html>

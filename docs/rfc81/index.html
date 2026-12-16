@@ -1,32 +1,35 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>RFC 81 &middot; Reference-request intake register</title>
-<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}address{font-style:normal;background:white;border:1px solid #ccd6df;padding:.6rem;display:inline-block}</style>
-<h1>RFC 81 &middot; Reference-request intake register</h1>
-<p>RFC 81, <em>Request for Reference Information</em>, was a one-page note from J. Bouknight at the University of Illinois Center for Advanced Computation, dated December 1970. The whole of it is a request: would each site please ask its Technical Liaison Contact to send as many references as he can in the subject areas of data communications and communications theory, by post, to one address.</p>
-<address>Center for Advanced Computation<br>University of Illinois<br>168 Engineering Research Laboratory<br>Urbana, IL 61801</address>
-<p><strong>RFC 81 specifies no protocol.</strong> There is no message format, no state machine, no error handling and nothing on the wire to implement. It is an administrative note, and what it inspires is an administrative tool: a register for the replies to a call for references, which is where the real work of such a request lives. The register below counts what came back, flags what arrived outside the two subject areas that were asked for, spots the same reference sent in by two sites, and names the sites that have not written back at all.</p>
-<article><h2>Findings</h2>
-<p>Declared subject areas: data communications &middot; communications theory</p>
-<p>Invited sites: 5 &middot; Replied: 3 &middot; Entries received: 6 &middot; Out of scope: 1 &middot; Duplicated across sites: 1</p>
-<p>Still to chase: Site D, Site E</p></article>
-<article><h2>Entries received</h2>
-<table><thead><tr><th>Title</th><th>Author</th><th>Year</th><th>Identifier</th><th>Site</th><th>Liaison</th><th>Subject area</th><th>Cross-site duplicate</th></tr></thead><tbody>
-<tr><td>Error control on packet-switched links</td><td>J. Hale</td><td>1969</td><td>CAC-TR-11</td><td>Site A</td><td>Technical Liaison Contact, Site A</td><td>data communications</td><td>yes</td></tr><tr><td>A survey of channel capacity bounds</td><td>M. Ferris</td><td>1968</td><td>&mdash;</td><td>Site A</td><td>Technical Liaison Contact, Site A</td><td>communications theory</td><td>no</td></tr><tr><td>  Error Control On   Packet-Switched Links </td><td>J. Hale</td><td>1969</td><td>reprint, no number</td><td>Site B</td><td>Technical Liaison Contact, Site B</td><td>data communications</td><td>yes</td></tr><tr><td>Line disciplines for terminal concentrators</td><td>P. Varga</td><td>1970</td><td>&mdash;</td><td>Site B</td><td>Technical Liaison Contact, Site B</td><td>data communications</td><td>no</td></tr><tr><td>Noise and coding on leased telephone circuits</td><td>S. Idowu</td><td>1966</td><td>ERL-66-4</td><td>Site C</td><td>Technical Liaison Contact, Site C</td><td>communications theory</td><td>no</td></tr><tr><td>Time-sharing executive design notes</td><td>L. Boateng</td><td>1967</td><td>&mdash;</td><td>Site C</td><td>Technical Liaison Contact, Site C</td><td>out of scope (declared &#34;operating systems&#34;)</td><td>no</td></tr></tbody></table>
-<p>An entry whose declared subject area is not one of the declared areas is reported here, not discarded. A request that names two areas will attract a third; the sender still deserves an answer, and the register still has to show what arrived.</p></article>
-<article><h2>Duplicates across sites</h2>
-<table><thead><tr><th>Title</th><th>Year</th><th>Copies</th><th>Sent by</th></tr></thead><tbody>
-<tr><td>Error control on packet-switched links</td><td>1969</td><td>2</td><td>Site A, Site B</td></tr></tbody></table>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 81 lab</title><body><h1>RFC 81</h1><pre style="white-space:pre-wrap"># RFC 81: Request for Reference Information
 
-<p>Two entries match when their titles agree after lower-casing and collapsing runs of whitespace, and their years are equal. Nothing else is normalised: no punctuation stripping, no subtitle trimming, no author comparison. Two genuinely different works sharing a title and a year will be reported as one duplicate, and a title transcribed with a typo or a different subtitle will not match at all. A human settles both cases.</p></article>
-<article><h2>Per site</h2>
-<table><thead><tr><th>Site</th><th>Liaison</th><th>Reply</th><th>Entries</th><th>In scope</th><th>Out of scope</th></tr></thead><tbody>
-<tr><td>Site A</td><td>Technical Liaison Contact, Site A</td><td>replied</td><td>2</td><td>2</td><td>0</td></tr><tr><td>Site B</td><td>Technical Liaison Contact, Site B</td><td>replied</td><td>2</td><td>2</td><td>0</td></tr><tr><td>Site C</td><td>Technical Liaison Contact, Site C</td><td>replied</td><td>2</td><td>1</td><td>1</td></tr><tr><td>Site D</td><td>&mdash;</td><td>no reply</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Site E</td><td>&mdash;</td><td>no reply</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></article>
-<article><h2>Per subject area</h2>
-<table><thead><tr><th>Subject area</th><th>Entries</th></tr></thead><tbody>
-<tr><td>data communications</td><td>3</td></tr><tr><td>communications theory</td><td>2</td></tr>
-<tr><td>Out of scope</td><td>1</td></tr></tbody></table></article>
-<p>The sites, liaisons and bibliographic entries shown above are illustrative sample input, not a transcript of the replies Bouknight actually received; no record of those replies is reproduced here. Entry years are accepted only in 1900..1971, since a reference posted in answer to a December 1970 note could be in press for 1971 but no later. An out-of-scope subject area and a duplicate are findings, not errors; a contribution from an uninvited site, a blank site, liaison or title, and a year outside the bound are rejected outright.</p>
-<p>This is an educational model of an intake register, not historical compliance and not a reconstruction of how the Center for Advanced Computation kept its files.</p>
-<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
-<p><a href="https://www.rfc-editor.org/rfc/rfc81.txt">Official RFC 81</a> &middot; <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Source, tests and instructions</a></p></html>
+Bouknight requested data-communications and communications-theory references from technical liaisons. This administrative request illustrates the value of shared research catalogs.
+
+## Official record
+
+[Official text](https://www.rfc-editor.org/rfc/rfc81.txt), [metadata](https://www.rfc-editor.org/rfc/rfc81.json), retrieved 16 December 2026. Status UNKNOWN, stream Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed.
+
+## Applications and selected exercise
+
+Bank architecture bibliographies; cloud design reference audits; distributed systems reading lists. Selected: Flag duplicate titles and missing reference URLs in a fictional list.
+
+## Scope and tradeoffs
+
+URLs are not fetched or validated. Duplicate titles are warnings, not proof of duplicate works; missing titles fail. Historical document, modern educational exercise; not historical standards compliance or a production recommendation. Fixed CLI samples can be changed in source.
+
+## Run (repository root, Go 1.22+)
+
+```sh
+go run ./cmd/references81
+go test -race ./cmd/references81
+go vet ./cmd/references81
+go build ./cmd/references81
+```
+
+Actual Go output:
+
+```json
+[&quot;missing URL: Network study&quot;]
+```
+
+Meaningful positive/negative tests are in main_test.go. Executed validation and publication checks are recorded in the batch ledger.
+
+[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc81/): saved Go output, not a live Go backend.
+</pre></body></html>

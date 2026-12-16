@@ -1,25 +1,35 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>RFC 87 · Agenda feasibility for the April network graphics meeting</title>
-<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}</style>
-<h1>RFC 87 · Agenda feasibility for the April network graphics meeting</h1>
-<p>RFC 87 is a one-page note from A. Vezza of Project MAC, dated 12 January 1971, asking the Network Working Group to spend part of its February meeting in Urbana settling the shape of a network graphics meeting planned for April. It is not a protocol document; it is a meeting plan, and the plan is specific enough to check with arithmetic.</p>
-<p>Project MAC's plan, in plain language. The meeting is expected to run <em>two FULL days</em>. Every organization represented is expected to present at least one working paper, each consisting of a set of written working notes plus an oral presentation; how an organization divides that labour is its own business. The bulk of the two days is prepared oral presentations with discussion after each one. About three hours at the end of the second day are held back for open discussion: critiquing the meeting, planning the next one, and bidding for special assignments. Four kinds of paper are invited: a description of graphical facilities that are or will be on the network; a facility one would like to see the network support; a proposal on network graphic protocol, including proposals meant only to smoke out issues; and a sharing of network graphics "Historic Moments" — what went wrong, how it was solved or lived with, and what is still unanswered.</p>
-<p>This lab turns that plan into a feasibility check. It takes the day structure and the submitted working papers, packs the papers into the days in submission order, and reports whether the plan survives contact with the submissions: whether the reserved block at the end of the final day is still intact, how much time is left or missing, and — the finding RFC 87 cares about most — which represented organizations submitted no paper at all.</p>
-<p>Day structure: 2 day(s) of 480 usable minutes each, less a 180-minute open-discussion block reserved at the end of the final day, leaving 780 usable minutes for papers.</p>
-<h2>Running schedule</h2>
-<table><thead><tr><th>Day</th><th>Start</th><th>End</th><th>Working paper</th><th>Organization</th><th>Category</th><th>Presentation / discussion</th></tr></thead><tbody>
-<tr><td>1</td><td>0</td><td>65</td><td>Graphics on the Multics console: what a network user sees</td><td>MIT Project MAC</td><td>present or future facilities</td><td>45 / 20</td></tr><tr><td>1</td><td>65</td><td>125</td><td>A first cut at a network graphic protocol, offered to smoke out issues</td><td>MIT Project MAC</td><td>protocol proposal</td><td>40 / 20</td></tr><tr><td>1</td><td>125</td><td>200</td><td>Display facilities at UCLA and how they will attach to the network</td><td>UCLA</td><td>present or future facilities</td><td>50 / 25</td></tr><tr><td>1</td><td>200</td><td>265</td><td>The SRI on-line system display: present function, planned function</td><td>SRI</td><td>present or future facilities</td><td>45 / 20</td></tr><tr><td>1</td><td>265</td><td>325</td><td>A remote plotting service we would like the network to support</td><td>RAND</td><td>desired facility</td><td>40 / 20</td></tr><tr><td>1</td><td>325</td><td>375</td><td>Historic moments with the PLATO terminals: what broke and what we lived with</td><td>UI-CAC</td><td>historic moments</td><td>35 / 15</td></tr><tr><td>1</td><td>375</td><td>445</td><td>Device-independent picture descriptions as a protocol layer</td><td>MITRE</td><td>protocol proposal</td><td>45 / 25</td></tr><tr><td>2</td><td>0</td><td>45</td><td>Two years of cross-host display experiments, and the questions still open</td><td>Harvard</td><td>historic moments</td><td>30 / 15</td></tr><tr><td>2</td><td>45</td><td>105</td><td>A shared graphical scratchpad the network does not yet offer</td><td>Lincoln Laboratory</td><td>desired facility</td><td>40 / 20</td></tr><tr><td>2</td><td>105</td><td>180</td><td>Echo, attention and interrupt handling in a graphics protocol</td><td>UCLA</td><td>protocol proposal</td><td>50 / 25</td></tr></tbody></table>
-<p>Start and end are minute offsets inside their own day, counted from the start of that day's usable time.</p>
-<h2>Findings</h2>
-<p>Presentation time: 420 minutes · Discussion time: 205 minutes · Scheduled: 625 minutes · Usable time remaining: 155 minutes · Overflow: 0 minutes</p>
-<p>Reserved open-discussion block preserved intact: yes</p>
-<p><strong>Organizations that submitted no working paper: System Development Corporation; University of Utah.</strong> RFC 87 expects every represented organization to present one or more working papers, so a silent organization is the headline finding, not a rounding error.</p>
-<p>Content categories covered: present or future facilities; desired facility; protocol proposal; historic moments · Categories missing: none</p>
-<table><thead><tr><th>Organization</th><th>Working papers</th></tr></thead><tbody>
-<tr><td>MIT Project MAC</td><td>2</td></tr><tr><td>UCLA</td><td>2</td></tr><tr><td>SRI</td><td>1</td></tr><tr><td>RAND</td><td>1</td></tr><tr><td>UI-CAC</td><td>1</td></tr><tr><td>MITRE</td><td>1</td></tr><tr><td>Harvard</td><td>1</td></tr><tr><td>Lincoln Laboratory</td><td>1</td></tr><tr><td>System Development Corporation</td><td>0</td></tr><tr><td>University of Utah</td><td>0</td></tr></tbody></table>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 87 lab</title><body><h1>RFC 87</h1><pre style="white-space:pre-wrap"># RFC 87: Topic for Discussion at the Next Network Working Group Meeting
 
-<p>Accounting identity: presentation + discussion = scheduled + overflow. Remaining minutes count usable time that no paper occupies, including the unused tail of a day that the next paper was too long to enter; a meeting can therefore show both remaining minutes and overflow at once.</p>
-<p>RFC 87 says "two FULL days" and "about three hours", which are not numbers a program can use. The concrete day length and reserved block come from the input and are documented choices, not quantities the memo states. Papers are packed in submission order, never reordered; optimal packing is deliberately not attempted, so a different submission order can change the outcome. A paper too long for any single day is reported as unplaced rather than split across a day boundary. This is an educational administrative model of a 1971 meeting plan, not historical compliance and not a wire protocol.</p>
-<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
-<p><a href="https://www.rfc-editor.org/rfc/rfc87.txt">Official RFC 87</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Source, tests and instructions</a></p></html>
+Vezza proposed a two-day network-graphics workshop with working papers, prepared presentations and about three hours at the end for discussion, critique and future work.
+
+## Official record
+
+[Official text](https://www.rfc-editor.org/rfc/rfc87.txt), [metadata](https://www.rfc-editor.org/rfc/rfc87.json), retrieved 16 December 2026. Status UNKNOWN, stream Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed.
+
+## Applications and selected exercise
+
+Bank architecture workshop plans; cloud design reviews; distributed graphics seminars. Selected: Check talk durations against a total minute budget while reserving discussion time.
+
+## Scope and tradeoffs
+
+Assumes two eight-hour days in the sample; the RFC does not define daily hours. No calendar placement, breaks or attendance management; overbooking fails. Historical document, modern educational exercise; not historical standards compliance or a production recommendation. Fixed CLI samples can be changed in source.
+
+## Run (repository root, Go 1.22+)
+
+```sh
+go run ./cmd/workshop87
+go test -race ./cmd/workshop87
+go vet ./cmd/workshop87
+go build ./cmd/workshop87
+```
+
+Actual Go output:
+
+```json
+540
+```
+
+Meaningful positive/negative tests are in main_test.go. Executed validation and publication checks are recorded in the batch ledger.
+
+[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc87/): saved Go output, not a live Go backend.
+</pre></body></html>

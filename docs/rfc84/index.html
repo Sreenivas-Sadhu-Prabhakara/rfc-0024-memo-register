@@ -1,45 +1,35 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>RFC 84 · Index integrity audit of a 1970 catalogue</title>
-<style>body{font:18px system-ui;max-width:1250px;margin:3rem auto;padding:0 1rem;background:#f4f7fb;color:#172d44}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border:1px solid #ccd6df}td{overflow-wrap:anywhere}a{color:#075fa3}article{margin:2rem 0}</style>
-<h1>RFC 84 · Index integrity audit of a 1970 catalogue</h1>
-<p>On 23 December 1970 J. B. North published <em>List of NWG/RFC's 1-80</em>: the first catalogue of the series, giving each note a number, a date, a NIC accession number, a title and an author with their site. This page audits that catalogue against itself. It checks nothing about the notes' contents; it only asks whether the index is internally consistent.</p>
-<p>Declared coverage: RFC 1 to 80 (80 numbers) · Entries transcribed: 78 · Distinct numbers present in range: 78 · Dated: 75 · Undated: 3 · Findings: 32</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC 84 lab</title><body><h1>RFC 84</h1><pre style="white-space:pre-wrap"># RFC 84: List of NWG/RFC&#x27;s 1-80
 
-<article><h2>Gaps in the declared range</h2>
-<p>Numbers the title claims to cover for which no entry is listed.</p>
-<p>2 missing: 14, 26</p></article>
+North cataloged early RFCs with titles, authors, dates and NIC identifiers. A catalog is a historical inventory, not evidence that every numeric position is issued or a modern status authority.
 
-<article><h2>Numbers listed more than once</h2>
-<p>None: no number appears twice.</p></article>
+## Official record
 
-<article><h2>Numbers outside the declared range</h2>
-<p>None: every listed number falls inside the declared range.</p></article>
+[Official text](https://www.rfc-editor.org/rfc/rfc84.txt), [metadata](https://www.rfc-editor.org/rfc/rfc84.json), retrieved 16 December 2026. Status UNKNOWN, stream Legacy; updates: none; updated_by: none; obsoletes: none; obsoleted_by: none. No errata URL is listed.
 
-<article><h2>NIC numbers claimed by more than one RFC</h2>
-<p>A NIC accession number is the archive's own handle for a document. One handle pointing at two documents breaks the cross-reference, so it is reported separately from a repeated RFC number.</p>
-<p>None: each NIC number belongs to one RFC.</p></article>
+## Applications and selected exercise
 
-<article><h2>Dates out of order</h2>
-<p>The catalogue is ordered by number, not by date, so an entry dated before the one above it or after the one below it is flagged rather than corrected. Undated entries are skipped and do not anchor their neighbours. One genuinely misplaced date flags two rows: itself and the neighbour it disagrees with.</p>
-<table><thead><tr><th>RFC</th><th>Date as printed</th><th>Previous dated entry</th><th>Next dated entry</th><th>Why flagged</th></tr></thead><tbody>
-<tr><td>3</td><td>1969-04-09</td><td>RFC 2 (1969-04-09)</td><td>RFC 4 (1969-03-24)</td><td>later than the entry after it</td></tr><tr><td>4</td><td>1969-03-24</td><td>RFC 3 (1969-04-09)</td><td>RFC 5 (1969-06-02)</td><td>earlier than the entry before it</td></tr><tr><td>5</td><td>1969-06-02</td><td>RFC 4 (1969-03-24)</td><td>RFC 6 (1969-04-10)</td><td>later than the entry after it</td></tr><tr><td>6</td><td>1969-04-10</td><td>RFC 5 (1969-06-02)</td><td>RFC 7 (1969-05-05)</td><td>earlier than the entry before it</td></tr><tr><td>8</td><td>1969-05-05</td><td>RFC 7 (1969-05-05)</td><td>RFC 9 (1969-05-01)</td><td>later than the entry after it</td></tr><tr><td>9</td><td>1969-05-01</td><td>RFC 8 (1969-05-05)</td><td>RFC 10 (1969-07-29)</td><td>earlier than the entry before it</td></tr><tr><td>12</td><td>1969-08-26</td><td>RFC 11 (1969-08-01)</td><td>RFC 13 (1969-08-20)</td><td>later than the entry after it</td></tr><tr><td>13</td><td>1969-08-20</td><td>RFC 12 (1969-08-26)</td><td>RFC 15 (1969-09-25)</td><td>earlier than the entry before it</td></tr><tr><td>15</td><td>1969-09-25</td><td>RFC 13 (1969-08-20)</td><td>RFC 16 (1969-08-27)</td><td>later than the entry after it</td></tr><tr><td>16</td><td>1969-08-27</td><td>RFC 15 (1969-09-25)</td><td>RFC 17 (1969-08-27)</td><td>earlier than the entry before it</td></tr><tr><td>22</td><td>1969-10-17</td><td>RFC 21 (1969-10-17)</td><td>RFC 23 (1969-10-16)</td><td>later than the entry after it</td></tr><tr><td>23</td><td>1969-10-16</td><td>RFC 22 (1969-10-17)</td><td>RFC 24 (1969-11-21)</td><td>earlier than the entry before it</td></tr><tr><td>24</td><td>1969-11-21</td><td>RFC 23 (1969-10-16)</td><td>RFC 25 (1969-10-30)</td><td>later than the entry after it</td></tr><tr><td>25</td><td>1969-10-30</td><td>RFC 24 (1969-11-21)</td><td>RFC 27 (1969-12-06)</td><td>earlier than the entry before it</td></tr><tr><td>30</td><td>1970-02-04</td><td>RFC 29 (1970-01-19)</td><td>RFC 31 (1968-02)</td><td>later than the entry after it</td></tr><tr><td>31</td><td>1968-02</td><td>RFC 30 (1970-02-04)</td><td>RFC 32 (1969-01-31)</td><td>earlier than the entry before it</td></tr><tr><td>52</td><td>1970-07-01</td><td>RFC 51 (1970-05-04)</td><td>RFC 53 (1970-06-09)</td><td>later than the entry after it</td></tr><tr><td>53</td><td>1970-06-09</td><td>RFC 52 (1970-07-01)</td><td>RFC 54 (1970-06-18)</td><td>earlier than the entry before it</td></tr><tr><td>62</td><td>1970-08-03</td><td>RFC 61 (1970-07-17)</td><td>RFC 63 (1970-07-31)</td><td>later than the entry after it</td></tr><tr><td>63</td><td>1970-07-31</td><td>RFC 62 (1970-08-03)</td><td>RFC 65 (1970-08-29)</td><td>earlier than the entry before it</td></tr><tr><td>65</td><td>1970-08-29</td><td>RFC 63 (1970-07-31)</td><td>RFC 66 (1970-08-26)</td><td>later than the entry after it</td></tr><tr><td>66</td><td>1970-08-26</td><td>RFC 65 (1970-08-29)</td><td>RFC 68 (1970-08-31)</td><td>earlier than the entry before it</td></tr><tr><td>70</td><td>1970-10-15</td><td>RFC 69 (1970-09-22)</td><td>RFC 71 (1970-09-25)</td><td>later than the entry after it</td></tr><tr><td>71</td><td>1970-09-25</td><td>RFC 70 (1970-10-15)</td><td>RFC 72 (1970-09-28)</td><td>earlier than the entry before it</td></tr><tr><td>72</td><td>1970-09-28</td><td>RFC 71 (1970-09-25)</td><td>RFC 73 (1970-09-25)</td><td>later than the entry after it</td></tr><tr><td>73</td><td>1970-09-25</td><td>RFC 72 (1970-09-28)</td><td>RFC 74 (1970-10-16)</td><td>earlier than the entry before it</td></tr><tr><td>74</td><td>1970-10-16</td><td>RFC 73 (1970-09-25)</td><td>RFC 75 (1970-10-14)</td><td>later than the entry after it</td></tr><tr><td>75</td><td>1970-10-14</td><td>RFC 74 (1970-10-16)</td><td>RFC 76 (1970-10-28)</td><td>earlier than the entry before it</td></tr><tr><td>77</td><td>1970-11-20</td><td>RFC 76 (1970-10-28)</td><td>RFC 79 (1970-11-16)</td><td>later than the entry after it</td></tr><tr><td>79</td><td>1970-11-16</td><td>RFC 77 (1970-11-20)</td><td>RFC 80 (1970-12-01)</td><td>earlier than the entry before it</td></tr></tbody></table></article>
+Bank document inventory; cloud standards coverage; distributed knowledge catalogs. Selected: Report missing numbers in a supplied bounded integer inventory.
 
-<article><h2>Busiest sites</h2>
-<table><thead><tr><th>Site</th><th>Entries</th></tr></thead><tbody>
-<tr><td>UCLA</td><td>41</td></tr><tr><td>MAC</td><td>7</td></tr><tr><td>BBN</td><td>6</td></tr></tbody></table></article>
+## Scope and tradeoffs
 
-<article><h2>Entries per site</h2>
-<p>An entry counts once for a site however many of its authors work there.</p>
-<table><thead><tr><th>Site</th><th>Entries</th></tr></thead><tbody>
-<tr><td>UCLA</td><td>41</td></tr><tr><td>MAC</td><td>7</td></tr><tr><td>BBN</td><td>6</td></tr><tr><td>RAND</td><td>5</td></tr><tr><td>HARV</td><td>4</td></tr><tr><td>LINC</td><td>4</td></tr><tr><td>ARC</td><td>3</td></tr><tr><td>SDC</td><td>3</td></tr><tr><td>SRI</td><td>3</td></tr><tr><td>UCSB</td><td>3</td></tr><tr><td>UTAH</td><td>2</td></tr><tr><td>ILL</td><td>1</td></tr><tr><td>unstated</td><td>1</td></tr></tbody></table></article>
+Gaps mean absent inventory entries, not unissued RFCs. Modern RFC status must be verified separately; no historical index parser or RFC 84 completeness claim. Historical document, modern educational exercise; not historical standards compliance or a production recommendation. Fixed CLI samples can be changed in source.
 
-<article><h2>Entries per author</h2>
-<p>Names are counted exactly as the catalogue prints them, so a person who appears as both an initial and a first name is counted twice. That inconsistency is itself a register-hygiene finding, and the tool does not merge it away.</p>
-<table><thead><tr><th>Author</th><th>Entries</th></tr></thead><tbody>
-<tr><td>S. Crocker (UCLA)</td><td>14</td></tr><tr><td>Steve Crocker (UCLA)</td><td>10</td></tr><tr><td>J. Postel (UCLA)</td><td>6</td></tr><tr><td>E. Harslem (RAND)</td><td>5</td></tr><tr><td>J. Heafner (RAND)</td><td>5</td></tr><tr><td>Vint Cerf (UCLA)</td><td>5</td></tr><tr><td>G. Deloche (UCLA)</td><td>4</td></tr><tr><td>Dave Walden (BBN)</td><td>3</td></tr><tr><td>M. Elie (UCLA)</td><td>3</td></tr><tr><td>Bill English (ARC)</td><td>2</td></tr><tr><td>J. White (UCSB)</td><td>2</td></tr><tr><td>John E. Kreznar (SDC)</td><td>2</td></tr><tr><td>John Newkirk (HARV)</td><td>2</td></tr><tr><td>Mike Kraley (HARV)</td><td>2</td></tr><tr><td>A. Bhushan (MAC)</td><td>1</td></tr><tr><td>A. G. Nemeth (LINC)</td><td>1</td></tr><tr><td>A. Kandsberg (SDC)</td><td>1</td></tr><tr><td>A. Shohani (SDC)</td><td>1</td></tr><tr><td>B. Duvall (SRI)</td><td>1</td></tr><tr><td>Bob Flegal (UTAH)</td><td>1</td></tr><tr><td>C. Stephen Carr (UTAH)</td><td>1</td></tr><tr><td>Daniel Borrow (BBN)</td><td>1</td></tr><tr><td>Dave Black (HARV)</td><td>1</td></tr><tr><td>Dietrich Vedder (MAC)</td><td>1</td></tr><tr><td>E. I. Ancona (LINC)</td><td>1</td></tr><tr><td>E. Shapiro (SRI)</td><td>1</td></tr><tr><td>E. W. Meyer Jr. (MAC)</td><td>1</td></tr><tr><td>Ed Belove (HARV)</td><td>1</td></tr><tr><td>Edwin W. Meyer Jr. (MAC)</td><td>1</td></tr><tr><td>Edwin W. Meyer Jr. (unstated)</td><td>1</td></tr><tr><td>Edwin W. Meyer, Jr. (MAC)</td><td>1</td></tr><tr><td>G. Gregg (UCSB)</td><td>1</td></tr><tr><td>G. Grossman (ILL)</td><td>1</td></tr><tr><td>J. Bouknight (ILL)</td><td>1</td></tr><tr><td>J. Madden (ILL)</td><td>1</td></tr><tr><td>J. Newkirk (HARV)</td><td>1</td></tr><tr><td>J. Rulifson (SRI)</td><td>1</td></tr><tr><td>John Melvin (ARC)</td><td>1</td></tr><tr><td>Jon Postel (UCLA)</td><td>1</td></tr><tr><td>Lamar G. Farquar (UTAH)</td><td>1</td></tr><tr><td>M. Kraley (HARV)</td><td>1</td></tr><tr><td>M. Wingfield (UCLA)</td><td>1</td></tr><tr><td>R. Long (SDC)</td><td>1</td></tr><tr><td>R.D. Bressler (MAC)</td><td>1</td></tr><tr><td>Richard Kalin (LINC)</td><td>1</td></tr><tr><td>Robert Kahn (BBN)</td><td>1</td></tr><tr><td>Stephen M. Wolfe (UCLA)</td><td>1</td></tr><tr><td>T. P. Skinner (MAC)</td><td>1</td></tr><tr><td>Tjaart Schipper (UCLA)</td><td>1</td></tr><tr><td>V. Cerf (UCLA)</td><td>1</td></tr><tr><td>W. Crowther (BBN)</td><td>1</td></tr><tr><td>William R. Sutherland (LINC)</td><td>1</td></tr></tbody></table></article>
+## Run (repository root, Go 1.22+)
 
-<p>Gaps, repeats, out-of-range numbers and shared NIC numbers are findings, not errors: the tool exists to print them. Only a structurally unusable catalogue (no entries, a range that ends before it starts, a blank title, author or site, a non-positive RFC or NIC number) is rejected outright.</p>
-<p>RFC 84 is a historical administrative document, not a protocol. This audit is an educational model of index integrity, not a verdict on the 1970 archive: a finding here may be a transcription artefact, a printing quirk, or a note that genuinely was never issued.</p>
-<p>Static Go-generated report; no live backend. Run the CLI for custom input.</p>
-<p><a href="https://www.rfc-editor.org/rfc/rfc84.txt">Official RFC 84</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/rfc-0024-memo-register">Source, tests and instructions</a></p></html>
+```sh
+go run ./cmd/catalog84
+go test -race ./cmd/catalog84
+go vet ./cmd/catalog84
+go build ./cmd/catalog84
+```
+
+Actual Go output:
+
+```json
+[2]
+```
+
+Meaningful positive/negative tests are in main_test.go. Executed validation and publication checks are recorded in the batch ledger.
+
+[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc84/): saved Go output, not a live Go backend.
+</pre></body></html>
