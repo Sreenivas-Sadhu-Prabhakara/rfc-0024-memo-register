@@ -31,4 +31,4 @@ true
 
 Meaningful positive/negative tests are in main_test.go. Executed validation and publication checks are recorded in the batch ledger.
 
-[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc79/): saved Go output, not a live Go backend.
+[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc79-example/): saved Go output, not a live Go backend.
