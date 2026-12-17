@@ -1,3 +1,5 @@
+> **Verified series progress — 17 December 2026:** complete through RFC 128. Next RFC **129**, next batch **129–138**. [Current progress](research/series-progress.json) · [RFC 119–128 completion ledger](research/batch-0119-0128.md). Historical “next” statements below describe earlier snapshots.
+
 # RFC 24 memo register
 
 RFC 24 revised the early Network Working Group's memo-writing and circulation procedures. Its dispatch rule called for one copy per listed recipient from the author's site, leaving further reproduction to recipients.
