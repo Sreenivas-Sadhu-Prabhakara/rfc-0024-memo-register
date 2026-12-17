@@ -1,0 +1,342 @@
+[
+  {
+    "number": 119,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC119",
+      "title": "Network Fortran Subprograms",
+      "authors": [
+        "M. Krilanovich"
+      ],
+      "format": [
+        "TEXT",
+        "HTML",
+        "PDF"
+      ],
+      "page_count": "19",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC119",
+      "errata_url": null
+    },
+    "text_sha256": "b4a28730f93a391827b60717b5727466804b2be77dedb517f6cf1ba99b9f4a94",
+    "text_bytes": 39140
+  },
+  {
+    "number": 120,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC120",
+      "title": "Network PL1 subprograms",
+      "authors": [
+        "M. Krilanovich"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "16",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC120",
+      "errata_url": null
+    },
+    "text_sha256": "bad82e4acd4742bd9eb83e7b312afc764b14ab477b76ddf9dc00a6d567eba573",
+    "text_bytes": 37192
+  },
+  {
+    "number": 121,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC121",
+      "title": "Network on-line operators",
+      "authors": [
+        "M. Krilanovich"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "13",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC121",
+      "errata_url": null
+    },
+    "text_sha256": "e2d420cf1ed4dcc385eedc504bc01f4d1264ca662d317cf56a238a78add2f910",
+    "text_bytes": 29419
+  },
+  {
+    "number": 122,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC122",
+      "title": "Network specifications for UCSB's Simple-Minded File System",
+      "authors": [
+        "J.E. White"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "21",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [
+        "RFC217",
+        "RFC269",
+        "RFC399",
+        "RFC431"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC122",
+      "errata_url": null
+    },
+    "text_sha256": "c1ae77df7af31f3775f4e8a94dfea0e2124d0b79740675a154322795fafd28d1",
+    "text_bytes": 47638
+  },
+  {
+    "number": 123,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC123",
+      "title": "Proffered Official ICP",
+      "authors": [
+        "S.D. Crocker"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "3",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [
+        "RFC66",
+        "RFC80"
+      ],
+      "obsoleted_by": [
+        "RFC165"
+      ],
+      "updates": [
+        "RFC98",
+        "RFC101"
+      ],
+      "updated_by": [
+        "RFC127",
+        "RFC143",
+        "RFC148"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC123",
+      "errata_url": null
+    },
+    "text_sha256": "627ab3494c85f3e0cc7b7c0838b7dd89d14ab33a7c1003419a8425bad321de74",
+    "text_bytes": 4812
+  },
+  {
+    "number": 124,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC124",
+      "title": "Typographical error in RFC 107",
+      "authors": [
+        "J.T. Melvin"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC107"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC124",
+      "errata_url": "https://www.rfc-editor.org/errata/rfc124"
+    },
+    "text_sha256": "9d974cf5b687f00a8df4c339e19850d8919d0185e8d1ef8abd09822b9fdbb0e2",
+    "text_bytes": 659
+  },
+  {
+    "number": 125,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC125",
+      "title": "Response to RFC 86: Proposal for Network Standard Format for a Graphics Data Stream",
+      "authors": [
+        "J. McConnell"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC86"
+      ],
+      "updated_by": [
+        "RFC177"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC125",
+      "errata_url": null
+    },
+    "text_sha256": "55064bd45e29de52e53d1d92372a87fe731f16e11008e9ddb369ee2757acd0d1",
+    "text_bytes": 8133
+  },
+  {
+    "number": 126,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC126",
+      "title": "Graphics Facilities at Ames Research Center",
+      "authors": [
+        "J. McConnell"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC126",
+      "errata_url": null
+    },
+    "text_sha256": "0bbedf4640ee73a042ebaa18a9e178266d8ecd119508ee851ca8bbb066f9667a",
+    "text_bytes": 1974
+  },
+  {
+    "number": 127,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC127",
+      "title": "Comments on RFC 123",
+      "authors": [
+        "J. Postel"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC145"
+      ],
+      "updates": [
+        "RFC123"
+      ],
+      "updated_by": [
+        "RFC151"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC127",
+      "errata_url": "https://www.rfc-editor.org/errata/rfc127"
+    },
+    "text_sha256": "80d4959c2a90f94fe0c27c04424f5f16837796d4c98d81832f61e6ef51eef8e5",
+    "text_bytes": 2305
+  },
+  {
+    "number": 128,
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC128",
+      "title": "Bytes",
+      "authors": [
+        "J. Postel"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC128",
+      "errata_url": null
+    },
+    "text_sha256": "d447d3a97b417d62e31026509f62f68b265a5f5a897990e0141909aaa3540f40",
+    "text_bytes": 2745
+  }
+]
