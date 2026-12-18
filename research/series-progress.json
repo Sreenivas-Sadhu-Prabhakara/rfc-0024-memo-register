@@ -1,15 +1,15 @@
 {
-  "verified_through": 128,
-  "next_number": 129,
+  "verified_through": 138,
+  "next_number": 139,
   "next_batch": [
-    129,
-    138
+    139,
+    148
   ],
-  "verified_at": "2026-12-17",
-  "source_commit": "03e21ec1e5f08ea2f8c75bdc6e1ddc5910d616cb",
-  "completion_ledger": "research/batch-0119-0128.md",
-  "ci_run": 49942170474,
-  "pages_run": 49942168169,
+  "verified_at": "2026-12-18",
+  "source_commit": "15c325cd9a857898c177e4caea241a63618fa3c0",
+  "completion_ledger": "research/batch-0129-0138.md",
+  "ci_run": 50194288187,
+  "pages_run": 50194285834,
   "hosting": "static saved Go output; no live backend",
   "instruction": "Read the latest tree, root README and completion ledgers before selecting a batch. Cover ten consecutive numbers, explicitly flag unissued numbers, and resume the first unfinished number."
 }
