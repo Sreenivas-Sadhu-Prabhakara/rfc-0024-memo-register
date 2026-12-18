@@ -106,3 +106,4 @@ jobs:
       - run: go run ./cmd/phases116 -html < cmd/phases116/scenario.json | diff -u docs/rfc116/index.html -
       - run: go run ./cmd/errcmd117 -html < cmd/errcmd117/scenario.json | diff -u docs/rfc117/index.html -
       - run: go run ./cmd/facdoc118 -html < cmd/facdoc118/scenario.json | diff -u docs/rfc118/index.html -
+      - run: bash scripts/check-batch-0129-0138.sh

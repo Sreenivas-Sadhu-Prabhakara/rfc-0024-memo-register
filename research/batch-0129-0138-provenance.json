@@ -1,0 +1,351 @@
+[
+  {
+    "number": 129,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC129",
+      "title": "Request for comments on socket name structure",
+      "authors": [
+        "E. Harslem",
+        "J. Heafner",
+        "E. Meyer"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "6",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [
+        "RFC147"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC129",
+      "errata_url": null
+    },
+    "text_sha256": "d5eb98953d1d1ed742e7545e6b2ade0203fde9f9d0d5f2aece4f13f26a4b9db3",
+    "text_bytes": 11175
+  },
+  {
+    "number": 130,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC130",
+      "title": "Response to RFC 111: Pressure from the chairman",
+      "authors": [
+        "J.F. Heafner"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC111"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC130",
+      "errata_url": null
+    },
+    "text_sha256": "b593dd955d65947b20269116a5d03e372869fb4e8cd87dd9695ec508bcc63284",
+    "text_bytes": 2580
+  },
+  {
+    "number": 131,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC131",
+      "title": "Response to RFC 116: May NWG meeting",
+      "authors": [
+        "E. Harslem",
+        "J.F. Heafner"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "3",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC116"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC131",
+      "errata_url": null
+    },
+    "text_sha256": "5a185926fb0f81dc64a27be47791edc236da8907310f34b3654ddbcd402120f2",
+    "text_bytes": 5375
+  },
+  {
+    "number": 132,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC132",
+      "title": "Typographical Error in RFC 107",
+      "authors": [
+        "J.E. White"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC154"
+      ],
+      "updates": [
+        "RFC107"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC132",
+      "errata_url": null
+    },
+    "text_sha256": "1965e12b747fd55aabfdb320161d9d0716a6a9afbc0e1d2823ae96f82da6a84b",
+    "text_bytes": 1058
+  },
+  {
+    "number": 133,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC133",
+      "title": "File Transfer and Error Recovery",
+      "authors": [
+        "R.L. Sunberg"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [
+        "FTP"
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC114"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC133",
+      "errata_url": null
+    },
+    "text_sha256": "244b4df2b3ee78dcad30fcac0e39db51845647368c8a822faea36a222401d494",
+    "text_bytes": 8322
+  },
+  {
+    "number": 134,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC134",
+      "title": "Network Graphics meeting",
+      "authors": [
+        "A. Vezza"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC134",
+      "errata_url": null
+    },
+    "text_sha256": "430d3fe77588feb8fcd9618bb0f255a9655da34fbb4081bada1a37976f2a4919",
+    "text_bytes": 2684
+  },
+  {
+    "number": 135,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC135",
+      "title": "Response to NWG/RFC 110",
+      "authors": [
+        "W. Hathaway"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "3",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC110"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC135",
+      "errata_url": null
+    },
+    "text_sha256": "8359c7fb84cf9795cc2a9da4c043bf4d9481dcec53c0f5fe3b319122e22308f3",
+    "text_bytes": 5784
+  },
+  {
+    "number": 136,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC136",
+      "title": "Host accounting and administrative procedures",
+      "authors": [
+        "R.E. Kahn"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC136",
+      "errata_url": null
+    },
+    "text_sha256": "5319b9f60d00dc929a7a343d3578d8eccecafaf3a6e473f1e3bc42031076aa26",
+    "text_bytes": 8016
+  },
+  {
+    "number": 137,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC137",
+      "title": "Telnet Protocol - a proposed document",
+      "authors": [
+        "T.C. O'Sullivan"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "11",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [
+        "RFC139"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC137",
+      "errata_url": null
+    },
+    "text_sha256": "588758aa7a1370fe2d7ef65965e638c8147acfa0ae2b2e74b04ff36d2fc11753",
+    "text_bytes": 19725
+  },
+  {
+    "number": 138,
+    "retrieved": "2026-12-18",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC138",
+      "title": "Status report on proposed Data Reconfiguration Service",
+      "authors": [
+        "R.H. Anderson",
+        "V.G. Cerf",
+        "E. Harslem",
+        "J.F. Heafner",
+        "J. Madden",
+        "R.M. Metcalfe",
+        "A. Shoshani",
+        "J.E. White",
+        "D.C.M. Wood"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "23",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC138",
+      "errata_url": null
+    },
+    "text_sha256": "5a75c3355f6ff652ff595307584b7f2d91f7b0d857a2acbc0d9dad0252e3825d",
+    "text_bytes": 46641
+  }
+]
