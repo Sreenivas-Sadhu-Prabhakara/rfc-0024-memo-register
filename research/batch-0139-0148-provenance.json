@@ -1,0 +1,345 @@
+[
+  {
+    "number": 139,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC139",
+      "title": "Discussion of Telnet Protocol",
+      "authors": [
+        "T.C. O'Sullivan"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "11",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC137"
+      ],
+      "updated_by": [
+        "RFC158"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC139",
+      "errata_url": null
+    },
+    "text_sha256": "9baf784906663285d6744e70e9cd7ac2b6205d426e8f357995e9e869f16aa238"
+  },
+  {
+    "number": 140,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC140",
+      "title": "Agenda for the May NWG meeting",
+      "authors": [
+        "S.D. Crocker"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [
+        "RFC149"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC140",
+      "errata_url": null
+    },
+    "text_sha256": "407fb0815bf22670cd8a81ecb174558db87e7354a8bb10bc329d28ee2f133d10"
+  },
+  {
+    "number": 141,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC141",
+      "title": "Comments on RFC 114: A File Transfer Protocol",
+      "authors": [
+        "E. Harslem",
+        "J.F. Heafner"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [
+        "FTP"
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC114"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC141",
+      "errata_url": null
+    },
+    "text_sha256": "f2ccb290cbb21e65466c8622ed70dce13e06bcaacd8b303ea6de2a30cdf155d0"
+  },
+  {
+    "number": 142,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC142",
+      "title": "Time-Out Mechanism in the Host-Host Protocol",
+      "authors": [
+        "C. Kline",
+        "J. Wong"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC142",
+      "errata_url": null
+    },
+    "text_sha256": "9a41f3f12a1375f1e210279bf8c4db641f0ebaf48e276b10392c7d633a07a4b1"
+  },
+  {
+    "number": 143,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC143",
+      "title": "Regarding proffered official ICP",
+      "authors": [
+        "W. Naylor",
+        "J. Wong",
+        "C. Kline",
+        "J. Postel"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC165"
+      ],
+      "updates": [
+        "RFC123",
+        "RFC145"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC143",
+      "errata_url": null
+    },
+    "text_sha256": "3499a4233a5ddcf5223dd248e7bc63d4d063f4f4e31d708e3ef262bcf7873935"
+  },
+  {
+    "number": 144,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC144",
+      "title": "Data sharing on computer networks",
+      "authors": [
+        "A. Shoshani"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "6",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC144",
+      "errata_url": null
+    },
+    "text_sha256": "be72c8b1b6649d59438038fd7b8d5af455b91ed751847b089bdf9fb48b7d7ecf"
+  },
+  {
+    "number": 145,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC145",
+      "title": "Initial Connection Protocol Control Commands",
+      "authors": [
+        "J. Postel"
+      ],
+      "format": [
+        "TEXT",
+        "HTML",
+        "PDF"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [
+        "RFC127"
+      ],
+      "obsoleted_by": [
+        "RFC165"
+      ],
+      "updates": [],
+      "updated_by": [
+        "RFC143"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC145",
+      "errata_url": null
+    },
+    "text_sha256": "47e71525bd1c5f3aa5e1a1b9b3c6cc80e115760c29db518c3ffaab963983d210"
+  },
+  {
+    "number": 146,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC146",
+      "title": "Views on issues relevant to data sharing on computer networks",
+      "authors": [
+        "P.M. Karp",
+        "D.B. McKay",
+        "D.C.M. Wood"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "6",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC146",
+      "errata_url": null
+    },
+    "text_sha256": "2b902457bdba36e34b3e4c4f0933edfa605f2b4a4e9795f5b1faeffb73b997fd"
+  },
+  {
+    "number": 147,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC147",
+      "title": "Definition of a socket",
+      "authors": [
+        "J.M. Winett"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "3",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC129"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC147",
+      "errata_url": null
+    },
+    "text_sha256": "6a4558e654ffe745136e6776cb01fbb866dd2105287fcbe8466844e5bb97d329"
+  },
+  {
+    "number": 148,
+    "retrieved": "2026-12-20",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC148",
+      "title": "Comments on RFC 123",
+      "authors": [
+        "A.K. Bhushan"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC123"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC148",
+      "errata_url": null
+    },
+    "text_sha256": "97c951072d38fa4ee1df05908a8d6b24add4ab7022ca03d36f0b7852e68b6954"
+  }
+]
