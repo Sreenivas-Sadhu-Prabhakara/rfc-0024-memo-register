@@ -1,0 +1,334 @@
+[
+  {
+    "number": 149,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC149",
+      "title": "Best Laid Plans",
+      "authors": [
+        "S.D. Crocker"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC140"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC149",
+      "errata_url": null
+    },
+    "text_sha256": "6310d3db880f7401148ba3fe63bd2a1ae243f1c88eb8d418eb167571813c17a6"
+  },
+  {
+    "number": 150,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC150",
+      "title": "Use of IPC Facilities: A Working Paper",
+      "authors": [
+        "R.B. Kalin"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "11",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC150",
+      "errata_url": null
+    },
+    "text_sha256": "a50f42a8cf3a85705c5ddeb5c23148687d4a50a95b9faaabd9fd584e43161b94"
+  },
+  {
+    "number": 151,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC151",
+      "title": "Comments on a proffered official ICP: RFCs 123, 127",
+      "authors": [
+        "A. Shoshani"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC127"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC151",
+      "errata_url": null
+    },
+    "text_sha256": "a95d51c3dea57b3c97f59e83828fb99f48c35e8bb7fd56c54dff72a33011c3e4"
+  },
+  {
+    "number": 152,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC152",
+      "title": "SRI Artificial Intelligence status report",
+      "authors": [
+        "M. Wilber"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC152",
+      "errata_url": null
+    },
+    "text_sha256": "8b0f23264fd6dd936970e65c0baea970cb5bf0aadefca14c1dfe210b5f02e32c"
+  },
+  {
+    "number": 153,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC153",
+      "title": "SRI ARC-NIC status",
+      "authors": [
+        "J.T. Melvin",
+        "R.W. Watson"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC153",
+      "errata_url": null
+    },
+    "text_sha256": "244d6391852eda2f2afbf965d2b1f1a8de82cb99c652cb919611cfb71394b742"
+  },
+  {
+    "number": 154,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC154",
+      "title": "Exposition Style",
+      "authors": [
+        "S.D. Crocker"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [
+        "RFC132"
+      ],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC107"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC154",
+      "errata_url": null
+    },
+    "text_sha256": "31f7dedaf8a8633c20af7d1b2a8daff9e3192044b1ad5e0efa8fcf7a1756626f"
+  },
+  {
+    "number": 155,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC155",
+      "title": "ARPA Network mailing lists",
+      "authors": [
+        "J.B. North"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "13",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [
+        "RFC95"
+      ],
+      "obsoleted_by": [
+        "RFC168"
+      ],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC155",
+      "errata_url": null
+    },
+    "text_sha256": "d3573b9bb61c99df7993d94ffa02d98d8dc4d4bfecfdd0c27d705d4b0c27a90f"
+  },
+  {
+    "number": 156,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC156",
+      "title": "Status of the Illinois site: Response to RFC 116",
+      "authors": [
+        "J. Bouknight"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "April 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC116"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC156",
+      "errata_url": null
+    },
+    "text_sha256": "b4636e0d8dbaeb334c7b337a6c51feac74a8eb02c7efd11b5c903ec343614dc7"
+  },
+  {
+    "number": 157,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC157",
+      "title": "Invitation to the Second Symposium on Problems in the Optimization of Data Communications Systems",
+      "authors": [
+        "V.G. Cerf"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC157",
+      "errata_url": null
+    },
+    "text_sha256": "9d9a2b239b6d3d32f04094a045b617f139621df040c3979d55a7c3f048d57a11"
+  },
+  {
+    "number": 158,
+    "retrieved": "2026-12-21",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC158",
+      "title": "Telnet Protocol: A Proposed Document",
+      "authors": [
+        "T.C. O'Sullivan"
+      ],
+      "format": [
+        "TEXT",
+        "HTML",
+        "PDF"
+      ],
+      "page_count": "11",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC495"
+      ],
+      "updates": [
+        "RFC139"
+      ],
+      "updated_by": [
+        "RFC318"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC158",
+      "errata_url": null
+    },
+    "text_sha256": "7c6e10cd7e9e9b474786416301a7414c3b71baf1e23113ea607047ecb6461fd3"
+  }
+]

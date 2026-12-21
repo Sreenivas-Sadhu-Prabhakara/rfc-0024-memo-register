@@ -108,3 +108,4 @@ jobs:
       - run: go run ./cmd/facdoc118 -html < cmd/facdoc118/scenario.json | diff -u docs/rfc118/index.html -
       - run: bash scripts/check-batch-0129-0138.sh
       - run: bash scripts/check-batch-0139-0148.sh
+      - run: bash scripts/check-batch-0149-0158.sh
