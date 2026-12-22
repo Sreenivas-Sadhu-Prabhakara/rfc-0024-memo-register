@@ -1,15 +1,20 @@
 {
-  "verified_through": 158,
-  "next_number": 159,
+  "verified_through": 168,
+  "next_number": 169,
   "next_batch": [
-    159,
-    168
+    169,
+    178
   ],
-  "verified_at": "2026-12-21",
-  "source_commit": "6a99f14d59b0467bb86884a6c350fed2a6935b43",
-  "completion_ledger": "research/batch-0149-0158.md",
-  "ci_run": 50701166101,
-  "pages_run": 50701165011,
-  "hosting": "static saved Go output; no live backend",
-  "instruction": "Read latest source and ledgers before choosing each ten-number batch. Resume first unfinished RFC; never skip unissued numbers."
+  "verified_at": "2026-12-22",
+  "source_commit": "02dd39c66b62f73621d13e7784ff63ba131b85fc",
+  "completion_ledger": "research/batch-0159-0168.md",
+  "ci_run": 50936718530,
+  "pages_run": 50936715398,
+  "explicit_gap": {
+    "number": 159,
+    "status": "Not Issued",
+    "official_record": "https://www.rfc-editor.org/info/rfc159"
+  },
+  "hosting": "static saved Go output and gap explanation; no live backend",
+  "instruction": "Read latest source and ledgers before choosing each ten-number batch. Resume first unfinished RFC; count unissued numbers explicitly."
 }
