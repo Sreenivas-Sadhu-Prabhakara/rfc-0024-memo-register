@@ -1,0 +1,308 @@
+[
+  {
+    "number": 160,
+    "retrieved": "2026-12-22",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC160",
+      "title": "RFC brief list",
+      "authors": [
+        "Network Information Center. Stanford Research Institute"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC200",
+        "RFC999"
+      ],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC160",
+      "errata_url": null
+    },
+    "text_sha256": "b3164faf408e44e003d27a3ebda4afdd976d794b96b6a5476d54ce385c1d19c6"
+  },
+  {
+    "number": 161,
+    "retrieved": "2026-12-22",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC161",
+      "title": "Solution to the race condition in the ICP",
+      "authors": [
+        "A. Shoshani"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC161",
+      "errata_url": null
+    },
+    "text_sha256": "036fb330b54f0313b45447c8bd2941c90bc3e1d08ba486092b3ea99f4b949b29"
+  },
+  {
+    "number": 162,
+    "retrieved": "2026-12-22",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC162",
+      "title": "NETBUGGER3",
+      "authors": [
+        "M. Kampe"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC162",
+      "errata_url": "https://www.rfc-editor.org/errata/rfc162"
+    },
+    "text_sha256": "8a0f9015a666553ed8c2a4f78a2b8f7ee0e1594a6d653037f74c6e027f4a06df"
+  },
+  {
+    "number": 163,
+    "retrieved": "2026-12-22",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC163",
+      "title": "Data transfer protocols",
+      "authors": [
+        "V.G. Cerf"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "3",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [
+        "FTP",
+        "DTP",
+        "data",
+        "manager"
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC163",
+      "errata_url": null
+    },
+    "text_sha256": "576958ab7701f5144921b1ea73ff866c67137e953b4eda39d048905274a0255c"
+  },
+  {
+    "number": 164,
+    "retrieved": "2026-12-22",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC164",
+      "title": "Minutes of Network Working Group meeting, 5/16 through 5/19/71",
+      "authors": [
+        "J.F. Heafner"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "32",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC164",
+      "errata_url": null
+    },
+    "text_sha256": "1fd66fc7ef298240a8739d3154bef52d99bec20bbe314b3793aadb5ab834008a"
+  },
+  {
+    "number": 165,
+    "retrieved": "2026-12-22",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC165",
+      "title": "Proffered Official Initial Connection Protocol",
+      "authors": [
+        "J. Postel"
+      ],
+      "format": [
+        "TEXT",
+        "HTML",
+        "PDF"
+      ],
+      "page_count": "5",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [
+        "RFC123",
+        "RFC143",
+        "RFC145"
+      ],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC165",
+      "errata_url": null
+    },
+    "text_sha256": "add13dcd757ff702a6fb9de4397744d4f93e070b92f2395ff3ceed7dbe5e983e"
+  },
+  {
+    "number": 166,
+    "retrieved": "2026-12-22",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC166",
+      "title": "Data Reconfiguration Service: An implementation specification",
+      "authors": [
+        "R.H. Anderson",
+        "V.G. Cerf",
+        "E. Harslem",
+        "J.F. Heafner",
+        "J. Madden",
+        "R.M. Metcalfe",
+        "A. Shoshani",
+        "J.E. White",
+        "D.C.M. Wood"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "20",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC166",
+      "errata_url": null
+    },
+    "text_sha256": "d06510f5a934e68a1b6bdd3fd6d9e0215ae36f2dd0b21d16cd9c0ea73da2c44f"
+  },
+  {
+    "number": 167,
+    "retrieved": "2026-12-22",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC167",
+      "title": "Socket conventions reconsidered",
+      "authors": [
+        "A.K. Bhushan",
+        "R.M. Metcalfe",
+        "J.M. Winett"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC167",
+      "errata_url": null
+    },
+    "text_sha256": "e63f286c90fccc598a210bc84ace1a1aa8fab596b9685311230f7125ed0b8424"
+  },
+  {
+    "number": 168,
+    "retrieved": "2026-12-22",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC168",
+      "title": "ARPA Network mailing lists",
+      "authors": [
+        "J.B. North"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "7",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [
+        "RFC155"
+      ],
+      "obsoleted_by": [
+        "RFC211"
+      ],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC168",
+      "errata_url": null
+    },
+    "text_sha256": "381a42a5204fe8e627b7a8acdca103a3aa0dea15cf68348e53ff54f68f896b03"
+  }
+]
