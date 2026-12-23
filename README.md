@@ -1,4 +1,4 @@
-> **Verified series progress — 22 December 2026:** complete through number 168. RFC 159 is **Not Issued** and explicitly counted; nine Go labs cover 160–168. Next RFC **169**, next batch **169–178**. [Current progress](research/series-progress.json) · [RFC 159–168 ledger](research/batch-0159-0168.md). Historical “next” statements below describe earlier snapshots.
+> **Verified series progress — 23 December 2026:** complete through RFC 178. Next RFC **179**, next batch **179–188**. [Current progress](research/series-progress.json) · [RFC 169–178 ledger](research/batch-0169-0178.md). Historical “next” statements below describe earlier snapshots.
 
 # RFC 24 memo register
 
