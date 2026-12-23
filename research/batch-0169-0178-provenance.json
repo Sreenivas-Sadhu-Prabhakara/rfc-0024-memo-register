@@ -1,0 +1,370 @@
+[
+  {
+    "number": 169,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC169",
+      "title": "COMPUTER NETWORKS",
+      "authors": [
+        "S.D. Crocker"
+      ],
+      "format": [
+        "TEXT",
+        "HTML",
+        "PDF"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "May 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC169",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "295fadcf72b47973777b7341f6db8201e7467a797e7867bf8c151c87e9e0170b"
+  },
+  {
+    "number": 170,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC170",
+      "title": "RFC List by Number",
+      "authors": [
+        "Network Information Center. Stanford Research Institute"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "6",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC200"
+      ],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC170",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "c4f5537c75d2832f2f1a20e4095dc79c00c38e4ca8723e8fa8f389af457ac31f"
+  },
+  {
+    "number": 171,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC171",
+      "title": "The Data Transfer Protocol",
+      "authors": [
+        "A. Bhushan",
+        "B. Braden",
+        "W. Crowther",
+        "E. Harslem",
+        "J. Heafner",
+        "A. McKenize",
+        "J. Melvin",
+        "B. Sundberg",
+        "D. Watson",
+        "J. White"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "9",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [
+        "FTP",
+        "DTP"
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC264"
+      ],
+      "updates": [
+        "RFC114"
+      ],
+      "updated_by": [
+        "RFC238"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC171",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "2b5b6e4694174696fc19aef14c361e87dcf3ea67bea04a1173ce7038a0f07251"
+  },
+  {
+    "number": 172,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC172",
+      "title": "The File Transfer Protocol",
+      "authors": [
+        "A. Bhushan",
+        "B. Braden",
+        "W. Crowther",
+        "E. Harslem",
+        "J. Heafner",
+        "A. McKenzie",
+        "J. Melvin",
+        "B. Sundberg",
+        "D. Watson",
+        "J. White"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "12",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [
+        "FTP"
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC265"
+      ],
+      "updates": [
+        "RFC114"
+      ],
+      "updated_by": [
+        "RFC238"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC172",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "160564edc3160cd4b1c81768d4e25867085608d200155e915ddcc738332eb394"
+  },
+  {
+    "number": 173,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC173",
+      "title": "Network Data Management Committee Meeting Announcement",
+      "authors": [
+        "P.M. Karp",
+        "D.B. McKay"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC173",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "9e896921cb626f47d739703a6d23ae4317da18a98e51c0003da7b44a896355f7"
+  },
+  {
+    "number": 174,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC174",
+      "title": "UCLA - Computer Science Graphics Overview",
+      "authors": [
+        "J. Postel",
+        "V.G. Cerf"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "3",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC174",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "068897dbc9303aa31f333b3c633432b4edbc9c0bb0e1d19b027987a048874a6d"
+  },
+  {
+    "number": 175,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC175",
+      "title": "Comments on \"Socket Conventions Reconsidered\"",
+      "authors": [
+        "E. Harslem",
+        "J.F. Heafner"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC175",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "3c6b875e5f87ac3b07569c57d70d486516e2df68eb666d954769901019fa855e"
+  },
+  {
+    "number": 176,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC176",
+      "title": "Comments on \"Byte size for connections\"",
+      "authors": [
+        "A.K. Bhushan",
+        "R. Kanodia",
+        "R.M. Metcalfe",
+        "J. Postel"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "5",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC176",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "79d3fdec4e99644362247f994a42e6bedc4993c78685d68f9a2d9b4cf7b7e04b"
+  },
+  {
+    "number": 177,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC177",
+      "title": "Device independent graphical display description",
+      "authors": [
+        "J. McConnell"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "9",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC125"
+      ],
+      "updated_by": [
+        "RFC181"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC177",
+      "errata_url": null
+    },
+    "text_encoding": "latin1",
+    "text_sha256": "fc5f02b4c6028e03b77856968882823f6ad582875765b99a82f06c3019d61b72"
+  },
+  {
+    "number": 178,
+    "retrieved": "2026-12-23",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC178",
+      "title": "Network graphic attention handling",
+      "authors": [
+        "I.W. Cotton"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "11",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC178",
+      "errata_url": null
+    },
+    "text_encoding": "latin1",
+    "text_sha256": "ede9997a362f97064555d7d6389695e36573697e1000439e36864fb6571efc7a"
+  }
+]
