@@ -1,0 +1,329 @@
+[
+  {
+    "number": 179,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC179",
+      "title": "Link Number Assignments",
+      "authors": [
+        "A.M. McKenzie"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC107"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC179",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "f68e8552027076d627126c4fc131634bacd0635ccb7b3807ebf62d3d7ddf9069"
+  },
+  {
+    "number": 180,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC180",
+      "title": "File system questionnaire",
+      "authors": [
+        "A.M. McKenzie"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC180",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "d09b24552911a23b98bba3d8f67255d813e398c13aadd30e04db0ef419f38548"
+  },
+  {
+    "number": 181,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC181",
+      "title": "Modifications to RFC 177",
+      "authors": [
+        "J. McConnell"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "3",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [
+        "RFC177"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC181",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "c3584b12760d068d3203a896cc309317e2b3830812af7a1d57fb3bdc7461f587"
+  },
+  {
+    "number": 182,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC182",
+      "title": "Compilation of list of relevant site reports",
+      "authors": [
+        "J.B. North"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "June 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC182",
+      "errata_url": null
+    },
+    "text_encoding": "latin1",
+    "text_sha256": "89fd822e440cc3adf2bf5aacfa17ab0797882e062d6c82b665ce907f796c243b"
+  },
+  {
+    "number": 183,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC183",
+      "title": "EBCDIC Codes and Their Mapping to ASCII",
+      "authors": [
+        "J.M. Winett"
+      ],
+      "format": [
+        "TEXT",
+        "HTML",
+        "PDF"
+      ],
+      "page_count": "12",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC183",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "af18b925e5f3a147277f51976599c4770db34b28958706887fca2e86a153e47d"
+  },
+  {
+    "number": 184,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC184",
+      "title": "Proposed graphic display modes",
+      "authors": [
+        "K.C. Kelley"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "7",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC184",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "d2345b712eac737991fe79ee0ae78a62fecc84e4c9a1f0a430a8b8957d7381fa"
+  },
+  {
+    "number": 185,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC185",
+      "title": "NIC distribution of manuals and handbooks",
+      "authors": [
+        "J.B. North"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC185",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "1d1843a2204bd3c826c4f76618a71a937845662f1853e065f03186cd7cc001ca"
+  },
+  {
+    "number": 186,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC186",
+      "title": "Network graphics loader",
+      "authors": [
+        "J.C. Michener"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "17",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC186",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "dc9fcd801eacbe603632d58ba6dfe1fa856f741ddf20bcf81d284fd7dc5a564f"
+  },
+  {
+    "number": 187,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC187",
+      "title": "Network/440 Protocol Concept",
+      "authors": [
+        "D.B. McKay",
+        "D.P. Karp"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "11",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC187",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "55cc5e15ccd41d576e11cbb1f77d685c643c7381b9725b199152f4d607c04e96"
+  },
+  {
+    "number": 188,
+    "retrieved": "2026-12-24",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC188",
+      "title": "Data management meeting announcement",
+      "authors": [
+        "P.M. Karp",
+        "D.B. McKay"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "January 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC188",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "10902cf67df9d7239d763638a0302aae18d5f0a0fde7060a4551351497922e97"
+  }
+]
