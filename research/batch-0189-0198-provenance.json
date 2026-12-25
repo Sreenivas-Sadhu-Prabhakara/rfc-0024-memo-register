@@ -1,0 +1,342 @@
+[
+  {
+    "number": 189,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC189",
+      "title": "Interim NETRJS specifications",
+      "authors": [
+        "R.T. Braden"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "19",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [
+        "RFC88"
+      ],
+      "obsoleted_by": [
+        "RFC599"
+      ],
+      "updates": [],
+      "updated_by": [
+        "RFC283"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC189",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "e06d55c9a7f5c557ecb6f5f45381925e62ba8b8b28268866efb658b53e7dfbf6"
+  },
+  {
+    "number": 190,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC190",
+      "title": "DEC PDP-10-IMLAC communications system",
+      "authors": [
+        "L.P. Deutsch"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "16",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC190",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "15d7eff9a3b3698ebfd7e9ea7be5f8cf979cc08030f515f26d9dbe97a6edc42f"
+  },
+  {
+    "number": 191,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC191",
+      "title": "Graphics implementation and conceptualization at Augmentation Research Center",
+      "authors": [
+        "C.H. Irby"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC191",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "c05e035f362751a1316caa6f109c5b4bbc9665265fa9ffbab974f7d36762ee5a"
+  },
+  {
+    "number": 192,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC192",
+      "title": "Some factors which a Network Graphics Protocol must consider",
+      "authors": [
+        "R.W. Watson"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "19",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC192",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "2bf63eb803c41c81289fbd02e26eb73c7640d383a8838b94775f1c0396770050"
+  },
+  {
+    "number": 193,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC193",
+      "title": "NETWORK CHECKOUT",
+      "authors": [
+        "E. Harslem",
+        "J.F. Heafner"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "2",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [
+        "RFC198"
+      ],
+      "see_also": [],
+      "doi": "10.17487/RFC193",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "f3b6a5c126f2102333b8fd1ff17d62f56302c1e0c40638dd4971a7e2cc214a3f"
+  },
+  {
+    "number": 194,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC194",
+      "title": "The Data Reconfiguration Service -- Compiler/Interpreter Implementation Notes",
+      "authors": [
+        "V. Cerf",
+        "E. Harslem",
+        "J. Heafner",
+        "B. Metcalfe",
+        "J. White"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "18",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC194",
+      "errata_url": "https://www.rfc-editor.org/errata/rfc194"
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "992d3cf5c1d3834a87858dd226205fc512bebd7ce8a4e8a01864047f5548f15e"
+  },
+  {
+    "number": 195,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC195",
+      "title": "Data computers-data descriptions and access language",
+      "authors": [
+        "G.H. Mealy"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC195",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "9ccbb54a21473b5e683ef07761c286d51305b0a26c13cb99b3c5e591982ba71b"
+  },
+  {
+    "number": 196,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC196",
+      "title": "Mail Box Protocol",
+      "authors": [
+        "R.W. Watson"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "4",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC221"
+      ],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC196",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "1b62aa7d122518017dbac32bee3bf7e42b1d69d760ea35d1a2dc625c4abdde2b"
+  },
+  {
+    "number": 197,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC197",
+      "title": "Initial Connection Protocol - Reviewed",
+      "authors": [
+        "A. Shoshani",
+        "E. Harslem"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "5",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "updates": [],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC197",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "8769f9f521515cf97b3874d93e816a6ce38ec4e8e76e842f0cd52eedf4936c85"
+  },
+  {
+    "number": 198,
+    "retrieved": "2026-12-25",
+    "metadata": {
+      "draft": null,
+      "doc_id": "RFC198",
+      "title": "Site Certification - Lincoln Labs 360/67",
+      "authors": [
+        "J.F. Heafner"
+      ],
+      "format": [
+        "TEXT",
+        "HTML"
+      ],
+      "page_count": "1",
+      "pub_status": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "Legacy",
+      "abstract": "",
+      "pub_date": "July 1971",
+      "keywords": [],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC214"
+      ],
+      "updates": [
+        "RFC193"
+      ],
+      "updated_by": [],
+      "see_also": [],
+      "doi": "10.17487/RFC198",
+      "errata_url": null
+    },
+    "text_encoding": "utf-8",
+    "text_sha256": "4704be984852f1bc95401decb242f8994ee84700722b66003329c10a88ba9fc7"
+  }
+]
