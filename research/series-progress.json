@@ -1,15 +1,15 @@
 {
-  "verified_through": 188,
-  "next_number": 189,
+  "verified_through": 198,
+  "next_number": 199,
   "next_batch": [
-    189,
-    198
+    199,
+    208
   ],
-  "verified_at": "2026-12-24",
-  "source_commit": "7d6dff7401551956e84d55cc3d0925a3821cdc39",
-  "completion_ledger": "research/batch-0179-0188.md",
-  "ci_run": 51475091971,
-  "pages_run": 51475089526,
+  "verified_at": "2026-12-25",
+  "source_commit": "5afc2f85746b313b10c54b2875b370f2729ba6df",
+  "completion_ledger": "research/batch-0189-0198.md",
+  "ci_run": 51695688792,
+  "pages_run": 51695687945,
   "hosting": "static saved Go output; no live backend",
   "instruction": "Read latest source and ledgers before choosing each ten-number batch. Resume first unfinished RFC; count unissued numbers explicitly."
 }
