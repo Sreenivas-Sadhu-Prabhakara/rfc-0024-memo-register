@@ -1,0 +1,315 @@
+{
+  "retrieved_at": "2026-12-26",
+  "range": [
+    199,
+    208
+  ],
+  "records": [
+    {
+      "number": 199,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC199",
+        "title": "Suggestions for a Network Data-Tablet Graphics Protocol",
+        "authors": [
+          "T. Williams"
+        ],
+        "format": [
+          "TEXT",
+          "HTML",
+          "PDF"
+        ],
+        "page_count": "10",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "July 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC199",
+        "errata_url": null
+      },
+      "text_url": "https://www.rfc-editor.org/rfc/rfc199.txt",
+      "text_sha256": "4849330084205690a5fdac63723586dde26c4ae0ead61c3f7ffed098723134a1",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 200,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC200",
+        "title": "RFC list by number",
+        "authors": [
+          "J.B. North"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "7",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [
+          "RFC160",
+          "RFC170"
+        ],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC200",
+        "errata_url": null
+      },
+      "text_url": "https://www.rfc-editor.org/rfc/rfc200.txt",
+      "text_sha256": "76aa559910608a31c0d78837a8d122bc8185cbddb158e1ee3914d74bbc0f3ce9",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 201,
+      "disposition": "Not Issued",
+      "index_url": "https://www.rfc-editor.org/rfc-index.txt",
+      "verified_line": "201 Not Issued.",
+      "index_sha256": "5c93755ed76a638436db3dcfa8baa5daa371c24329d275971a6dcf09f9138b42",
+      "text_json_info_http_status": 404
+    },
+    {
+      "number": 202,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC202",
+        "title": "Possible Deadlock in ICP",
+        "authors": [
+          "S.M. Wolfe",
+          "J. Postel"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "2",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "July 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC202",
+        "errata_url": null
+      },
+      "text_url": "https://www.rfc-editor.org/rfc/rfc202.txt",
+      "text_sha256": "2b39b7aa521609d56a9492f2119ce9a02bd32a4118dddfd8449ac3501ded35d0",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 203,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC203",
+        "title": "Achieving reliable communication",
+        "authors": [
+          "R.B. Kalin"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "4",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC203",
+        "errata_url": null
+      },
+      "text_url": "https://www.rfc-editor.org/rfc/rfc203.txt",
+      "text_sha256": "6deeaddab994de4ad43cbeccf39d86f31a790fc056426564c499ac394a8e562f",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 204,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC204",
+        "title": "Sockets in use",
+        "authors": [
+          "J. Postel"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "1",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [
+          "RFC234"
+        ],
+        "see_also": [],
+        "doi": "10.17487/RFC204",
+        "errata_url": null
+      },
+      "text_url": "https://www.rfc-editor.org/rfc/rfc204.txt",
+      "text_sha256": "3c49bdc0b8e385bf740fbb62aebd181942677d84e6568b55d66d9aab79436e9c",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 205,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC205",
+        "title": "NETCRT - a character display protocol",
+        "authors": [
+          "R.T. Braden"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "13",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC205",
+        "errata_url": null
+      },
+      "text_url": "https://www.rfc-editor.org/rfc/rfc205.txt",
+      "text_sha256": "5eaa9ab068ebc5a949944ebc2fcc6a060caf43f7d5dccc1ad7848b6ed3064a6d",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 206,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC206",
+        "title": "A User TELNET Description of an Initial Implementation",
+        "authors": [
+          "J. White"
+        ],
+        "format": [
+          "TEXT",
+          "HTML",
+          "PDF"
+        ],
+        "page_count": "14",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC206",
+        "errata_url": null
+      },
+      "text_url": "https://www.rfc-editor.org/rfc/rfc206.txt",
+      "text_sha256": "318d4587f642ea857268939c1ff710e0a50efb1d8e4542d174316a8b074902fe",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 207,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC207",
+        "title": "September Network Working Group meeting",
+        "authors": [
+          "A. Vezza"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "2",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [
+          "RFC212"
+        ],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC207",
+        "errata_url": null
+      },
+      "text_url": "https://www.rfc-editor.org/rfc/rfc207.txt",
+      "text_sha256": "19c1b00bfdecbf271d0bacb8e855f274dcb2368e585d4f5744084209ff389abc",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 208,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC208",
+        "title": "Address tables",
+        "authors": [
+          "A.M. McKenzie"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "3",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC208",
+        "errata_url": null
+      },
+      "text_url": "https://www.rfc-editor.org/rfc/rfc208.txt",
+      "text_sha256": "8de9ac52fa7a9699a1666bf2c51e1bf392b58a54c053d2eb5ca5ac5a2b85fa17",
+      "encoding": "utf-8"
+    }
+  ]
+}
