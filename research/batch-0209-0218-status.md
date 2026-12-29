@@ -1,5 +1,7 @@
-# RFC 209–218 partial implementation checkpoint — 28 December 2026
+# Interrupted batch 209–218 — verification checkpoint 29 December 2026
 
-Canonical verified progress remains through 208; first unfinished position 209. RFC 209 source, explanation, three applications, tests and static report source are present in cmd/contract209 and docs/rfc209. Targeted race tests, vet and build passed locally. Full repository CI and live hosting verification remain pending. RFCs 210–218 remain research-only, without Go implementations. Do not advance to 219 or claim this batch complete. Resume by verifying RFC 209 publication and then implementing 210–218.
+RFC 209 is verified complete: source and targeted local tests from 28 December, GitHub full repository CI run 52195469549 success, Pages deployment 52195467377 success, and live /rfc209/ HTML byte-matched current repository source on 29 December. Source commit: 91f41b87e31c15cfeafc6e150f1af43215d42848. This is an educational offline contract assessor, with static hosting rather than a live backend.
 
-Official RFC 209 metadata was freshly checked: UNKNOWN, Legacy; updates, updated_by, obsoletes and obsoleted_by empty; errata_url null. Educational contract audit, not an IMP implementation. Existing public MIT repository reused; no new repository creation capability is available. Static report source is not a live backend.
+RFC 210 official text and metadata freshly read: Improvement of Flow Control, August 1971, UNKNOWN / Legacy; all update and obsoleting arrays empty, errata URL null. It proposes reporting remaining allocation, serializing give-back/reply exchanges, draining outstanding data before replying, and nonnegative absolute decrements. Modern relevance: explicit credit accounting and race avoidance. Candidate exercises: banking worker-credit reconciliation, cloud queue backpressure, or a deterministic networking credit-state simulator. No implementation is yet present.
+
+RFCs 211–218 remain research-only. The ten-position batch is NOT complete. Resume at RFC 210, finish through 218; do not silently shift the batch boundary. Canonical verified progress is through 209.
