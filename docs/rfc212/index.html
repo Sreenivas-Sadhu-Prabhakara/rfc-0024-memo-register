@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RFC 212 learning lab</title><main><h1>RFC 212 learning lab</h1><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># RFC 212 — NWG meeting on network usage
+
+The August 1971 announcement moves the NWG meeting two weeks because of conflicts and shifts attention from protocol implementation to network usage, demonstrations, tutorials and service access. It retains three phases. The printed text contains a weekday/date inconsistency; a modern planner should surface inconsistent records rather than silently infer a correction. Administrative announcements are not protocols. Versioned schedules remain useful in cloud rollout coordination.
+
+## Applications
+
+- Validate banking release notices.
+- Lint cloud workshop agendas.
+- Audit historical meeting transcriptions.
+
+## Selected exercise and tradeoffs
+
+Offline date/weekday consistency lint. Accept ISO dates and explicit English weekdays; reject malformed dates and report mismatches. No historical schedule is silently corrected. No timezone, invitations or calendar integration; fictional examples use exact dates. Gregorian date validation uses Go time, not free-form language interpretation.
+
+Educational model, not historical compliance or production recommendation. MIT license inherited from root. All examples are fictional.
+
+## Official status
+
+Checked 31 December 2026: UNKNOWN / Legacy; no modern standards-track category listed. Printed text says Updates 207, whereas current metadata records obsoletes RFC207 and updated_by RFC222. The weekday/date inconsistency is preserved as an exercise, not silently resolved.
+
+```json
+{
+  &quot;draft&quot;: null,
+  &quot;doc_id&quot;: &quot;RFC212&quot;,
+  &quot;title&quot;: &quot;NWG meeting on network usage&quot;,
+  &quot;authors&quot;: [
+    &quot;Information Sciences Institute University of Southern California&quot;
+  ],
+  &quot;format&quot;: [
+    &quot;TEXT&quot;,
+    &quot;HTML&quot;
+  ],
+  &quot;page_count&quot;: &quot;2&quot;,
+  &quot;pub_status&quot;: &quot;UNKNOWN&quot;,
+  &quot;status&quot;: &quot;UNKNOWN&quot;,
+  &quot;source&quot;: &quot;Legacy&quot;,
+  &quot;abstract&quot;: &quot;&quot;,
+  &quot;pub_date&quot;: &quot;August 1971&quot;,
+  &quot;keywords&quot;: [],
+  &quot;obsoletes&quot;: [
+    &quot;RFC207&quot;
+  ],
+  &quot;obsoleted_by&quot;: [],
+  &quot;updates&quot;: [],
+  &quot;updated_by&quot;: [
+    &quot;RFC222&quot;
+  ],
+  &quot;see_also&quot;: [],
+  &quot;doi&quot;: &quot;10.17487/RFC212&quot;,
+  &quot;errata_url&quot;: null
+}
+```
+
+[Official text](https://www.rfc-editor.org/rfc/rfc212.txt) · [Official metadata](https://www.rfc-editor.org/rfc/rfc212.json). No errata URL is listed.
+
+## Run
+
+Go 1.22+, standard library only. From repository root:
+
+```sh
+go run ./cmd/revision212
+go test -race ./cmd/revision212
+go vet ./cmd/revision212
+```
+
+The CLI runs a fixed example. Modify demo() for alternatives. Tests cover valid cases and invalid boundaries. Saved executable output:
+
+```json
+[&quot;1971-10-14: expected Thursday, recorded Wednesday&quot;]
+```
+
+[Static hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc212/). This is saved output and explanation, not a live backend. Next numerical RFC: **213**.
+</pre></main></html>

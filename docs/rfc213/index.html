@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RFC 213 learning lab</title><main><h1>RFC 213 learning lab</h1><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># RFC 213 — IMP System change notification
+
+IMP Version 2505 expanded host capacity from three to four, added richer host statistics and changed round-trip statistics from 100 to 800 microsecond units. Even a change intended to be transparent can break telemetry consumers that assume units or fixed record length. Today schema and unit versioning matter in cloud observability.
+
+## Applications
+
+- Normalize banking API telemetry.
+- Check cloud monitoring unit migrations.
+- Teach versioned statistic interpretation.
+
+## Selected exercise and tradeoffs
+
+Offline version-aware conversion of a nonnegative statistic to integer microseconds. Lab versions old/new represent the two units, not a full IMP release parser. Check multiplication overflow; reject unknown versions. No inference of latency percentiles, live measurement or packet decoding. Explicit units prevent an eightfold interpretation error but cannot validate measurement quality.
+
+Educational model, not historical compliance or production recommendation. MIT license inherited from root. All examples are fictional.
+
+## Official status
+
+Checked 31 December 2026: UNKNOWN / Legacy; no modern standards-track category listed. 
+
+```json
+{
+  &quot;draft&quot;: null,
+  &quot;doc_id&quot;: &quot;RFC213&quot;,
+  &quot;title&quot;: &quot;IMP System change notification&quot;,
+  &quot;authors&quot;: [
+    &quot;B. Cosell&quot;
+  ],
+  &quot;format&quot;: [
+    &quot;TEXT&quot;,
+    &quot;HTML&quot;
+  ],
+  &quot;page_count&quot;: &quot;1&quot;,
+  &quot;pub_status&quot;: &quot;UNKNOWN&quot;,
+  &quot;status&quot;: &quot;UNKNOWN&quot;,
+  &quot;source&quot;: &quot;Legacy&quot;,
+  &quot;abstract&quot;: &quot;&quot;,
+  &quot;pub_date&quot;: &quot;August 1971&quot;,
+  &quot;keywords&quot;: [],
+  &quot;obsoletes&quot;: [],
+  &quot;obsoleted_by&quot;: [],
+  &quot;updates&quot;: [],
+  &quot;updated_by&quot;: [],
+  &quot;see_also&quot;: [],
+  &quot;doi&quot;: &quot;10.17487/RFC213&quot;,
+  &quot;errata_url&quot;: null
+}
+```
+
+[Official text](https://www.rfc-editor.org/rfc/rfc213.txt) · [Official metadata](https://www.rfc-editor.org/rfc/rfc213.json). No errata URL is listed.
+
+## Run
+
+Go 1.22+, standard library only. From repository root:
+
+```sh
+go run ./cmd/units213
+go test -race ./cmd/units213
+go vet ./cmd/units213
+```
+
+The CLI runs a fixed example. Modify demo() for alternatives. Tests cover valid cases and invalid boundaries. Saved executable output:
+
+```json
+4000
+```
+
+[Static hosted report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc213/). This is saved output and explanation, not a live backend. Next numerical RFC: **214**.
+</pre></main></html>

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>RFC211 distribution planner</title><main><h1>RFC211 distribution planner</h1><pre style="white-space:pre-wrap"># RFC 211 — ARPA Network Mailing Lists
+
+This August 1971 administrative directory separates initial liaison distribution (A), additional NIC participants (B), and NIC station agents (C). Sites send their own documents to A; NIC handles the wider distribution. Station agents received periodic collections. It reflects the operational need to distinguish immediate technical coordination from wider archival distribution as ARPANET grew. Its postal names and addresses are historical, not current contact recommendations.
+
+Applications: bank API change stakeholder planning; cloud release audience auditing; networking documentation distribution exercises.
+
+Selected exercise: a pure offline audience planner using fictional recipient IDs. Site-origin documents select A; a simplified NIC-wide distribution selects A/B/C. This merges NIC audiences for the exercise and does not model document-specific timing, catalog selection, aliases, postal addresses or delivery. Exact recipient IDs are deduplicated and sorted. All records are validated, even excluded groups; a 1000-record limit is a lab resource policy. Explicit audience groups make omissions visible, but real deployments require ownership, consent, access controls and delivery evidence. The tool sends no messages and makes no network calls. This is not a new protocol, historical compliance or production mailing software. MIT license inherited from repository root.
+
+Go 1.22+, standard library only. From repository root:
+
+```sh
+go run ./cmd/distribution211
+go test -race ./cmd/distribution211
+go vet ./cmd/distribution211
+go build -buildvcs=false ./cmd/distribution211
+```
+
+Expected demo: [&quot;bank-liaison&quot;,&quot;cloud-liaison&quot;]. Tests cover role selection, deduplication, ordering, invalid records in excluded lists, limits and empty input. Static report only; no live Go backend.
+
+Official metadata checked 31 December 2026:
+
+{
+  &quot;draft&quot;: null,
+  &quot;doc_id&quot;: &quot;RFC211&quot;,
+  &quot;title&quot;: &quot;ARPA Network Mailing Lists&quot;,
+  &quot;authors&quot;: [
+    &quot;J.B. North&quot;
+  ],
+  &quot;format&quot;: [
+    &quot;TEXT&quot;,
+    &quot;HTML&quot;,
+    &quot;PDF&quot;
+  ],
+  &quot;page_count&quot;: &quot;13&quot;,
+  &quot;pub_status&quot;: &quot;UNKNOWN&quot;,
+  &quot;status&quot;: &quot;UNKNOWN&quot;,
+  &quot;source&quot;: &quot;Legacy&quot;,
+  &quot;abstract&quot;: &quot;&quot;,
+  &quot;pub_date&quot;: &quot;August 1971&quot;,
+  &quot;keywords&quot;: [],
+  &quot;obsoletes&quot;: [
+    &quot;RFC168&quot;
+  ],
+  &quot;obsoleted_by&quot;: [
+    &quot;RFC300&quot;
+  ],
+  &quot;updates&quot;: [],
+  &quot;updated_by&quot;: [],
+  &quot;see_also&quot;: [],
+  &quot;doi&quot;: &quot;10.17487/RFC211&quot;,
+  &quot;errata_url&quot;: null
+}
+
+Legacy source and UNKNOWN status; no modern standards category listed. The metadata above preserves all update and obsoleting relationships and the errata URL.
+
+[Official text](https://www.rfc-editor.org/rfc/rfc211.txt) · [Metadata](https://www.rfc-editor.org/rfc/rfc211.json).
+
+Next numerical RFC: 212. Batch 209–218 remains incomplete.
+</pre></main></html>

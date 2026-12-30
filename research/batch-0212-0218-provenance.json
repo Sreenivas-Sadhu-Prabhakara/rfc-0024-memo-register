@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-31",
+  "records": [
+    {
+      "number": 212,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC212",
+        "title": "NWG meeting on network usage",
+        "authors": [
+          "Information Sciences Institute University of Southern California"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "2",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [
+          "RFC207"
+        ],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [
+          "RFC222"
+        ],
+        "see_also": [],
+        "doi": "10.17487/RFC212",
+        "errata_url": null
+      },
+      "text_sha256": "9569b30b2a929db9f59e19c04fb30968f5a784aec313a927151fdb883e62d20e"
+    },
+    {
+      "number": 213,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC213",
+        "title": "IMP System change notification",
+        "authors": [
+          "B. Cosell"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "1",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC213",
+        "errata_url": null
+      },
+      "text_sha256": "5d1253d1459f94067df58c91ccab2dd5a166bde37d3e6380285de7557e4b31c9"
+    },
+    {
+      "number": 214,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC214",
+        "title": "Network checkpoint",
+        "authors": [
+          "E. Harslem"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "2",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [
+          "RFC198"
+        ],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC214",
+        "errata_url": null
+      },
+      "text_sha256": "04e514c5257b2f1a8368919ed3c7906dd11067e4d835ce4870d8ad4676bcccb4"
+    },
+    {
+      "number": 215,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC215",
+        "title": "NCP, ICP, and Telnet: The Terminal IMP implementation",
+        "authors": [
+          "A.M. McKenzie"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "7",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC215",
+        "errata_url": null
+      },
+      "text_sha256": "965d92b5d44b12148e314d377b7f76de2bdbd473ca56ab6a909bf5b6509de8c7"
+    },
+    {
+      "number": 216,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC216",
+        "title": "Telnet Access to UCSB's On-Line System",
+        "authors": [
+          "J.E. White"
+        ],
+        "format": [
+          "TEXT",
+          "HTML",
+          "PDF"
+        ],
+        "page_count": "16",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC216",
+        "errata_url": null
+      },
+      "text_sha256": "0cd26747f285199072f6f45380499df0c05b1238fb9e78fbfaf4d1d38bf5ba98"
+    },
+    {
+      "number": 217,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC217",
+        "title": "Specifications changes for OLS, RJE/RJOR, and SMFS",
+        "authors": [
+          "J.E. White"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "2",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [
+          "RFC74",
+          "RFC105",
+          "RFC122"
+        ],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC217",
+        "errata_url": null
+      },
+      "text_sha256": "979d0e42fade653a7e4b15374eb18bd8065e96da5aa0f98711c28edb0594bb8f"
+    },
+    {
+      "number": 218,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC218",
+        "title": "Changing the IMP status reporting facility",
+        "authors": [
+          "B. Cosell"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "1",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC218",
+        "errata_url": null
+      },
+      "text_sha256": "d78977439aefd7f959552cda961ca476054dcfa2e9b8443fe52087508e6596bb"
+    }
+  ]
+}

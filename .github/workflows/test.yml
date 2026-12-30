@@ -114,3 +114,4 @@ jobs:
       - run: bash scripts/check-batch-0179-0188.sh
       - run: bash scripts/check-batch-0189-0198.sh
       - run: bash scripts/check-batch-0199-0208.sh
+      - run: bash scripts/check-batch-0209-0218.sh
