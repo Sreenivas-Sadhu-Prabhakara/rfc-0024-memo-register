@@ -1,1 +1,3 @@
-RFC 210 Go implementation and static report source published 30 December 2026. Targeted local race tests, vet, build and demo passed. Full CI and live hosting verification pending. Canonical progress remains through 209; resume at 210 to verify publication, then implement 211–218. Interrupted batch 209–218 is not complete. Existing public MIT repository reused; no repository-creation operation available.
+# RFC 210 — complete
+
+This former partial checkpoint is superseded by the verified [209–218 completion ledger](batch-0209-0218-completion.md). Source, tests, GitHub CI and live static report are verified.

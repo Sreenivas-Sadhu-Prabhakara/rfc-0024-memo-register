@@ -1,15 +1,15 @@
 {
-  "verified_through": 209,
-  "next_number": 210,
+  "verified_through": 218,
+  "next_number": 219,
   "next_batch": [
-    209,
-    218
+    219,
+    228
   ],
-  "verified_at": "2026-12-29",
-  "source_commit": "91f41b87e31c15cfeafc6e150f1af43215d42848",
-  "completion_ledger": "research/batch-0209-0218-status.md",
-  "ci_run": 52195469549,
-  "pages_run": 52195467377,
+  "verified_at": "2026-12-31",
+  "source_commit": "61c205e068ce5cedd30fdc58c2f9c6bd841baebb",
+  "completion_ledger": "research/batch-0209-0218-completion.md",
+  "ci_run": 52866286563,
+  "pages_run": 52866284898,
   "hosting": "static saved Go output; no live backend",
-  "instruction": "Finish the interrupted batch 209\u2013218, starting at 210. Do not advance to 219 until all ten positions are complete."
+  "instruction": "Read latest source and ledgers before selecting each ten-number batch. Resume the first unfinished RFC if interrupted; explicitly count unissued numbers."
 }
