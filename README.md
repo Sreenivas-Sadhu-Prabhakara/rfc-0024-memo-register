@@ -1,4 +1,4 @@
-> **Verified series progress — 31 December 2026:** complete through RFC 218. Next RFC **219**, next batch **219–228**. [Current progress](research/series-progress.json) · [RFC 209–218 completion ledger](research/batch-0209-0218-completion.md). Historical status notes below describe earlier snapshots.
+> **Verified series progress — 31 December 2026:** complete through RFC 228, including explicit Not Issued position 220. Next RFC **229**, next batch **229–238**. [Current progress](research/series-progress.json) · [RFC 219–228 ledger](research/batch-0219-0228.md). Historical status notes below describe earlier snapshots.
 
 # RFC 24 memo register
 
