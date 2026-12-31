@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RFC 226 learning lab</title><main><h1>RFC 226 learning lab</h1><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># RFC 226 — Standardization of host mnemonics
+
+Different TELNET implementations used incompatible host mnemonic lists. RFC 226 proposes shared designators of up to six characters to reduce confusion when chaining through hosts. It was superseded by RFC247. Modern service catalogs still need unique canonical names and conflict checking; the historical table is not DNS or a current host directory.
+
+## Applications
+
+- Lint bank integration service aliases.
+- Normalize cloud lab inventories.
+- Demonstrate ambiguous naming across adapters.
+
+## Selected exercise and tradeoffs
+
+Offline mnemonic registry builder. Normalize ASCII alphanumeric names to uppercase, require length 1..6, unique canonical names and unique numeric addresses in 0..255. These character and uniqueness rules are explicit lab policies inspired by the list, not full historic requirements or DNS compliance. Return sorted canonical mappings, no resolver, network access or current host assignments. Canonicalization prevents case collisions but cannot reconcile external registries.
+
+Educational offline exercise, not standards compliance or a production recommendation. All examples are fictional. MIT license inherited from repository root. No external messages, jobs or network sessions are created.
+
+## Official status
+
+Checked 31 December 2026: UNKNOWN / Legacy; no modern standards-track category listed. Full current RFC Editor relationships follow. No errata URL is listed. Absence of an obsoleting relationship is not evidence of modern suitability.
+
+```json
+{
+  &quot;draft&quot;: null,
+  &quot;doc_id&quot;: &quot;RFC226&quot;,
+  &quot;title&quot;: &quot;Standardization of host mnemonics&quot;,
+  &quot;authors&quot;: [
+    &quot;P.M. Karp&quot;
+  ],
+  &quot;format&quot;: [
+    &quot;TEXT&quot;,
+    &quot;HTML&quot;
+  ],
+  &quot;page_count&quot;: &quot;1&quot;,
+  &quot;pub_status&quot;: &quot;UNKNOWN&quot;,
+  &quot;status&quot;: &quot;UNKNOWN&quot;,
+  &quot;source&quot;: &quot;Legacy&quot;,
+  &quot;abstract&quot;: &quot;&quot;,
+  &quot;pub_date&quot;: &quot;September 1971&quot;,
+  &quot;keywords&quot;: [],
+  &quot;obsoletes&quot;: [],
+  &quot;obsoleted_by&quot;: [
+    &quot;RFC247&quot;
+  ],
+  &quot;updates&quot;: [],
+  &quot;updated_by&quot;: [],
+  &quot;see_also&quot;: [],
+  &quot;doi&quot;: &quot;10.17487/RFC226&quot;,
+  &quot;errata_url&quot;: null
+}
+```
+
+[Official text](https://www.rfc-editor.org/rfc/rfc226.txt) · [Official metadata](https://www.rfc-editor.org/rfc/rfc226.json).
+
+## Run
+
+Go 1.22+, standard library only. From repository root:
+
+```sh
+go run ./cmd/mnemonic226
+go test -race ./cmd/mnemonic226
+go vet ./cmd/mnemonic226
+bash scripts/check-batch-0219-0228.sh
+```
+
+The CLI runs demo(); edit demo inputs to explore alternatives. Tests cover valid behavior, invalid inputs and meaningful boundaries. Saved executable output:
+
+```json
+[{&quot;Name&quot;:&quot;BANK1&quot;,&quot;Address&quot;:1},{&quot;Name&quot;:&quot;CLOUD1&quot;,&quot;Address&quot;:2}]
+```
+
+[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc226/). Saved output and explanation only; no live Go backend. Next numerical RFC: **227**.
+</pre></main></html>

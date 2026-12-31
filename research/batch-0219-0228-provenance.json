@@ -1,0 +1,309 @@
+{
+  "retrieved": "2026-12-31",
+  "records": [
+    {
+      "number": 219,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC219",
+        "title": "User's View of the Datacomputer",
+        "authors": [
+          "R. Winter"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "7",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC219",
+        "errata_url": null
+      },
+      "text_sha256": "2c11d2b4b1f90d6b6cbb7290c816158138817440120248145b085418b7197b74",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 221,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC221",
+        "title": "Mail Box Protocol: Version 2",
+        "authors": [
+          "R.W. Watson"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "5",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "August 1971",
+        "keywords": [],
+        "obsoletes": [
+          "RFC196"
+        ],
+        "obsoleted_by": [
+          "RFC278"
+        ],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC221",
+        "errata_url": null
+      },
+      "text_sha256": "8b1948777f278e4d692c8b0ef0c0c7c3018e3f116dade6166f21fa508a0f717d",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 222,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC222",
+        "title": "Subject: System programmer's workshop",
+        "authors": [
+          "R.M. Metcalfe"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "2",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [
+          "RFC212"
+        ],
+        "updated_by": [
+          "RFC234"
+        ],
+        "see_also": [],
+        "doi": "10.17487/RFC222",
+        "errata_url": null
+      },
+      "text_sha256": "b1b4c4c539b76afd6dde97c7f4238836f38977d3f38a5431dbabd97b943862e8",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 223,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC223",
+        "title": "Network Information Center schedule for network users",
+        "authors": [
+          "J.T. Melvin",
+          "R.W. Watson"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "4",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC223",
+        "errata_url": null
+      },
+      "text_sha256": "1a9f4d4c53e80d01e5f32bd04c314c418ed46933db0bad55d34b62ed1ed27bc3",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 224,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC224",
+        "title": "Comments on Mailbox Protocol",
+        "authors": [
+          "A.M. McKenzie"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "2",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC224",
+        "errata_url": null
+      },
+      "text_sha256": "870b247f171ee6255b2a5bed1002544489c00a5108b6057638b3d98170f31d6a",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 225,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC225",
+        "title": "Rand/UCSB network graphics experiment",
+        "authors": [
+          "E. Harslem",
+          "R. Stoughton"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "5",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [
+          "RFC74"
+        ],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC225",
+        "errata_url": null
+      },
+      "text_sha256": "ec1a773351ceddf09644e2d360dedd6879cb27c64c5d54a639ff3ca28d60bf09",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 226,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC226",
+        "title": "Standardization of host mnemonics",
+        "authors": [
+          "P.M. Karp"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "1",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [
+          "RFC247"
+        ],
+        "updates": [],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC226",
+        "errata_url": null
+      },
+      "text_sha256": "ac793de89815e1a361fa2bfa55f386b0715bb64b7f3b6805a26bf34eff95fbd7",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 227,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC227",
+        "title": "Data transfer rates (Rand/UCLA)",
+        "authors": [
+          "J.F. Heafner",
+          "E. Harslem"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "2",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [
+          "RFC113"
+        ],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC227",
+        "errata_url": null
+      },
+      "text_sha256": "8058b5794086fc8b62bd68821964de310c2e80215e035b9ae3baf0936127ed56",
+      "encoding": "latin-1"
+    },
+    {
+      "number": 228,
+      "metadata": {
+        "draft": null,
+        "doc_id": "RFC228",
+        "title": "Clarification",
+        "authors": [
+          "D.C. Walden"
+        ],
+        "format": [
+          "TEXT",
+          "HTML"
+        ],
+        "page_count": "1",
+        "pub_status": "UNKNOWN",
+        "status": "UNKNOWN",
+        "source": "Legacy",
+        "abstract": "",
+        "pub_date": "September 1971",
+        "keywords": [],
+        "obsoletes": [],
+        "obsoleted_by": [],
+        "updates": [
+          "RFC70"
+        ],
+        "updated_by": [],
+        "see_also": [],
+        "doi": "10.17487/RFC228",
+        "errata_url": null
+      },
+      "text_sha256": "2e76799b3fe76cc49ad32e42acad523ee92f0933bc5fa10561f0b2b2e4fa2096",
+      "encoding": "utf-8"
+    },
+    {
+      "number": 220,
+      "disposition": "Not Issued",
+      "index_line": "220 Not Issued.",
+      "index_sha256": "55ad5e8001f72c15ff09b7284e3c67e1219535fac0a29689fa8b726fde3f4896"
+    }
+  ]
+}

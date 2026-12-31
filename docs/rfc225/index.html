@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RFC 225 learning lab</title><main><h1>RFC 225 learning lab</h1><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># RFC 225 — Rand/UCSB network graphics experiment
+
+The Rand/UCSB experiment connected tablet-driven graphical consoles to OLS, separating feedback/output areas from connection controls, operator buttons and character input. It reports an experiment still being refined, not a finalized graphics protocol. Modern adapters need clear coordinate and action boundaries before invoking any remote function.
+
+## Applications
+
+- Test banking operations console button geometry.
+- Lint cloud dashboard action maps.
+- Teach tablet-to-command adapters.
+
+## Selected exercise and tradeoffs
+
+Offline rectangular button hit tester over a fictional 1000 by 1000 coordinate canvas. Validate every nonempty unique button and all nonoverlapping half-open rectangles before selecting the action at a point. Reject out-of-bounds points and overlapping layouts. No display generation, tablet driver, OLS byte mapping or network actions. Rejecting overlap avoids order-dependent action selection but disallows layered UI controls.
+
+Educational offline exercise, not standards compliance or a production recommendation. All examples are fictional. MIT license inherited from repository root. No external messages, jobs or network sessions are created.
+
+## Official status
+
+Checked 31 December 2026: UNKNOWN / Legacy; no modern standards-track category listed. Full current RFC Editor relationships follow. No errata URL is listed. Absence of an obsoleting relationship is not evidence of modern suitability.
+
+```json
+{
+  &quot;draft&quot;: null,
+  &quot;doc_id&quot;: &quot;RFC225&quot;,
+  &quot;title&quot;: &quot;Rand/UCSB network graphics experiment&quot;,
+  &quot;authors&quot;: [
+    &quot;E. Harslem&quot;,
+    &quot;R. Stoughton&quot;
+  ],
+  &quot;format&quot;: [
+    &quot;TEXT&quot;,
+    &quot;HTML&quot;
+  ],
+  &quot;page_count&quot;: &quot;5&quot;,
+  &quot;pub_status&quot;: &quot;UNKNOWN&quot;,
+  &quot;status&quot;: &quot;UNKNOWN&quot;,
+  &quot;source&quot;: &quot;Legacy&quot;,
+  &quot;abstract&quot;: &quot;&quot;,
+  &quot;pub_date&quot;: &quot;September 1971&quot;,
+  &quot;keywords&quot;: [],
+  &quot;obsoletes&quot;: [],
+  &quot;obsoleted_by&quot;: [],
+  &quot;updates&quot;: [
+    &quot;RFC74&quot;
+  ],
+  &quot;updated_by&quot;: [],
+  &quot;see_also&quot;: [],
+  &quot;doi&quot;: &quot;10.17487/RFC225&quot;,
+  &quot;errata_url&quot;: null
+}
+```
+
+[Official text](https://www.rfc-editor.org/rfc/rfc225.txt) · [Official metadata](https://www.rfc-editor.org/rfc/rfc225.json).
+
+## Run
+
+Go 1.22+, standard library only. From repository root:
+
+```sh
+go run ./cmd/buttons225
+go test -race ./cmd/buttons225
+go vet ./cmd/buttons225
+bash scripts/check-batch-0219-0228.sh
+```
+
+The CLI runs demo(); edit demo inputs to explore alternatives. Tests cover valid behavior, invalid inputs and meaningful boundaries. Saved executable output:
+
+```json
+&quot;CONNECT-DEMO&quot;
+```
+
+[Hosted static report](https://sreenivas-sadhu-prabhakara.github.io/rfc-0024-memo-register/rfc225/). Saved output and explanation only; no live Go backend. Next numerical RFC: **226**.
+</pre></main></html>
